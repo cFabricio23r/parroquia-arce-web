@@ -28,7 +28,7 @@ export default async function HorariosPage() {
         crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Horarios y sacramentos' }]}
         title="Horarios y"
         emphasis="sacramentos"
-        lead="Misas, devociones y la preparación de cada sacramento, con la información que la parroquia mantiene al día."
+        lead="La Eucaristía y los sacramentos alimentan nuestra vida cristiana. Consultá los horarios de las celebraciones y la información para prepararte."
       />
       <ScheduleSections
         schedule={deriveSchedule(contact)}

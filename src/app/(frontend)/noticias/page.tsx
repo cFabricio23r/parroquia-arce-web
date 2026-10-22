@@ -62,7 +62,7 @@ export default async function NoticiasPage() {
               Noticias y <em className="italic text-blue">formación</em>
             </h1>
             <p className="mt-4 max-w-[60ch] text-[19px] text-muted">
-              Avisos oficiales, historias de nuestra comunidad y recursos para crecer en la fe.
+              Compartimos la vida de nuestra parroquia y recursos para conocer mejor la fe católica y vivir el Evangelio cada día.
             </p>
           </div>
         </Container>

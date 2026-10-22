@@ -27,7 +27,7 @@ export default async function SectoresPage() {
         crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Sectores y ermitas' }]}
         title="Sectores y"
         emphasis="ermitas"
-        lead="La parroquia vive en sus comunidades. Encontrá tu sector, su ermita, horarios de misa, responsables y actividades cercanas."
+        lead="Vivimos la fe católica en las comunidades de nuestra parroquia. Encontrá tu sector y conocé sus ermitas, celebraciones y espacios de encuentro."
       />
 
       <section className="py-[clamp(36px,6vw,72px)]">

@@ -40,7 +40,7 @@ export default async function ContactoPage() {
         crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Contacto' }]}
         title="Estamos para"
         emphasis="servirte"
-        lead="Encontrá cómo comunicarte con la parroquia, el horario de oficina y cómo llegar."
+        lead="Estamos para escucharte y orientarte. Comunicate con la parroquia para consultar sobre sacramentos, celebraciones o cómo participar en nuestra comunidad."
       />
       <section className="py-[clamp(36px,6vw,72px)]">
         <Container>
