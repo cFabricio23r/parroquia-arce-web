@@ -1,0 +1,84 @@
+# Entregables para redes — App y Web
+
+Todo sale de fotos reales de la página de Facebook y de capturas reales del sitio y de la app.
+
+## App (`app/`)
+
+| Archivo | Formato | Duración | Dónde se publica |
+|---|---|---|---|
+| `app-reel-con-voz.mp4` / `-sin-voz` | 1080×1920 | 43 s | Instagram Reels, Facebook Reels, TikTok |
+| `app-historia-con-voz.mp4` / `-sin-voz` | 1080×1920 | 15 s | Historias de Instagram y Facebook, TikTok |
+| `app-facebook-4x5-con-voz.mp4` / `-sin-voz` | 1080×1350 | 59 s | Publicación normal de Facebook |
+| `app-portada.jpg` | 1080×1920 | imagen | Portada del reel |
+
+## Web (`web/`)
+
+| Archivo | Formato | Duración | Dónde se publica |
+|---|---|---|---|
+| `web-reel-con-voz.mp4` / `-sin-voz` | 1080×1920 | 44 s | Instagram Reels, Facebook Reels, TikTok |
+| `web-historia-con-voz.mp4` / `-sin-voz` | 1080×1920 | 15 s | Historias de Instagram y Facebook, TikTok |
+| `web-facebook-4x5-con-voz.mp4` / `-sin-voz` | 1080×1350 | 51,5 s | Publicación normal de Facebook |
+| `web-portada.jpg` | 1080×1920 | imagen | Portada del reel |
+
+Las piezas web muestran el sitio **en versión de escritorio**: primero la página entera con el menú y después un zoom a la parte que se nombra. Las capturas están en `../capturas-web/escritorio-video/` (1280 px de ancho, tomadas el 1/11/2026).
+
+## Audio
+
+- **Con voz:** voz guía y efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
+- **Sin voz:** solo efectos, para el audio del párroco. Los tiempos están abajo.
+- Los videos de Facebook llevan **subtítulos quemados** en las dos versiones. Si el párroco cambia las frases, hay que regenerarlos.
+
+## Historias
+
+La tarjeta final deja libre el espacio debajo de "Tocá el enlace". Ahí va el sticker de enlace:
+- App: parroquiaciudadarce.org/app
+- Web: parroquiaciudadarce.org
+
+## Tiempos del guion para el audio del párroco
+
+### Web · reel (44 s)
+| Inicio | Frase |
+|---|---|
+| 0,25 s | ¿Buscás horarios de misa, tu ermita o las próximas actividades? |
+| 4,3 s | Nuestra parroquia vive en veintidós sectores y veinticuatro grupos y ministerios. |
+| 12 s | Ahora, todo está en un solo lugar. |
+| 14,45 s | Consultá los horarios de misa y cómo pedir los sacramentos. |
+| 19,45 s | Encontrá tu sector, su ermita y sus horarios. |
+| 24,45 s | Mirá la agenda de celebraciones y actividades. |
+| 29,45 s | Seguí las noticias, fotos y transmisiones en vivo. |
+| 34,45 s | Y escuchá la radio de la parroquia. |
+| 37,8 s | Visitá parroquia ciudad arce punto org. |
+
+### Web · Facebook 4:5 (51,5 s)
+Mismas frases, en: 0,5 · 5,4 · 12,8 · 16 · 22,5 · 28,5 · 34,5 · 40,5 · 46 s.
+
+### App · Facebook 4:5 (59 s)
+Frases del reel de la app (`../DECISIONES.md`), en: 0,5 · 5,4 · 14,3 · 17,3 · 21 · 28 · 35 · 41,5 · 47,9 · 53 s.
+
+### Historias (15 s)
+| Inicio | Web | App |
+|---|---|---|
+| 0,3 s | ¿Buscás información de tu parroquia? | Tu parroquia, también en tu bolsillo. |
+| 3,3 s | Horarios de misa y sacramentos. | Conocé tu sector y su ermita. |
+| 7,3 s | Tu sector y su ermita. | Escuchá la radio parroquial, en vivo. |
+| 11,5 s | Todo en parroquia ciudad arce punto org. | Descargá la app. Tocá el enlace. |
+
+## Volver a generar
+
+`../piezas-redes/build.cjs` arma los proyectos de `../video-web/` y `../piezas-redes/`. `../piezas-redes/portadas.cjs` arma las portadas.
+
+La voz guía está en `../piezas-redes/voz/`: `node build.cjs voz` desde `../piezas-redes/`.
+
+## Estado y pendientes
+
+Comprobado en los MP4 finales: tamaño, duración, pista de audio y fotogramas. La mezcla con voz queda cerca de −18 LUFS, con pico máximo de −1,4 dBTP (medido).
+
+**Antes de publicar:**
+- **Nadie escuchó todavía los audios.** Hay que oír la pronunciación de la voz guía, sobre todo "parroquia ciudad arce punto org".
+- **Fechas en pantalla.** La agenda del sitio muestra el 1 de noviembre como evento destacado y la de la app muestra "Octubre 2026". Si se publica más adelante, conviene renovar las capturas.
+- **Menores.** Falta la confirmación de permisos de la parroquia. Revisar sobre todo `m83-26` (gancho del reel, la historia y el video de Facebook de la app) y `m130-14` (Pastoral Juvenil, video web). No se comprobó la edad de las personas.
+- **"Aviso de prueba".** Sigue publicado en `/` y `/noticias` del sitio. Estos videos no muestran esas páginas, pero quien entre a la web lo verá; hay que borrarlo en el CMS.
+- **Títulos genéricos en `/actividad`.** "Publicación de la parroquia" alcanza a verse un momento.
+- **Cifras.** 22 sectores y 24 grupos salen de la auditoría del CMS del 6/10/2026; no se volvieron a comprobar.
+- **QR.** No se volvió a escanear; es la misma imagen del reel de la app.
+- **Música.** Ninguna pieza lleva.

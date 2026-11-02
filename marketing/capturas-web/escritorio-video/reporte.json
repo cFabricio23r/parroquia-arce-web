@@ -1,0 +1,314 @@
+{
+  "horarios": {
+    "overflowX": false,
+    "height": 2726,
+    "heads": [
+      [
+        "Horarios y sacramentos",
+        96,
+        216,
+        1088
+      ],
+      [
+        "Misas de la semana",
+        96,
+        489,
+        1088
+      ],
+      [
+        "Durante la semana",
+        96,
+        905,
+        1088
+      ],
+      [
+        "Confesiones",
+        121,
+        1064,
+        299
+      ],
+      [
+        "Exposición del Santísimo",
+        490,
+        1064,
+        299
+      ],
+      [
+        "Hora Santa",
+        860,
+        1064,
+        299
+      ],
+      [
+        "Oficina parroquial",
+        123,
+        1339,
+        506
+      ],
+      [
+        "¿Necesitás preparar un sacramento?",
+        127,
+        1947,
+        513
+      ],
+      [
+        "Vida parroquial",
+        487,
+        2174,
+        291
+      ],
+      [
+        "Encontranos",
+        834,
+        2174,
+        350
+      ]
+    ]
+  },
+  "sectores": {
+    "overflowX": false,
+    "height": 4016,
+    "heads": [
+      [
+        "Sectores y ermitas",
+        96,
+        216,
+        1088
+      ],
+      [
+        "Sector 1, Barrio El Centro",
+        121,
+        679,
+        298
+      ],
+      [
+        "Sector 2, Barrio La Esperanza",
+        491,
+        562,
+        298
+      ],
+      [
+        "Sector 3, Barrio El Rosario",
+        861,
+        562,
+        298
+      ],
+      [
+        "Sector 4, Barrio San José",
+        121,
+        925,
+        298
+      ],
+      [
+        "Sector 5, Barrio San Jacinto, Pasa",
+        491,
+        925,
+        298
+      ],
+      [
+        "Sector 6, Colonia El Tepeyac",
+        861,
+        925,
+        298
+      ],
+      [
+        "Sector 7, Colonia Las Vegas",
+        121,
+        1196,
+        298
+      ],
+      [
+        "Sector 8, Las Cruces, Las Acostas ",
+        491,
+        1312,
+        298
+      ],
+      [
+        "Sector 9, Cantón La Nueva Esperanz",
+        861,
+        1196,
+        298
+      ],
+      [
+        "Sector 10, Cantón La Joyita, Prime",
+        121,
+        1774,
+        298
+      ],
+      [
+        "Sector 11, Colonia San Carlos II",
+        491,
+        1657,
+        298
+      ],
+      [
+        "Sector 12, Cantón La Reforma",
+        861,
+        1774,
+        298
+      ],
+      [
+        "Sector 13, Colonia Italia",
+        121,
+        2212,
+        298
+      ]
+    ]
+  },
+  "eventos": {
+    "overflowX": false,
+    "height": 14333,
+    "heads": [
+      [
+        "Agenda parroquial",
+        96,
+        216,
+        1088
+      ],
+      [
+        "Día de la Misericordia",
+        132,
+        719,
+        538
+      ],
+      [
+        "Vida parroquial",
+        487,
+        13781,
+        291
+      ],
+      [
+        "Encontranos",
+        834,
+        13781,
+        350
+      ]
+    ]
+  },
+  "actividad": {
+    "overflowX": false,
+    "height": 2834,
+    "heads": [
+      [
+        "La vida de la parroquia",
+        96,
+        215,
+        1088
+      ],
+      [
+        "Publicaciones de la comunidad",
+        96,
+        452,
+        194
+      ],
+      [
+        "Compartimos imágenes de la Santa M",
+        125,
+        880,
+        379
+      ],
+      [
+        "Publicación de la parroquia",
+        574,
+        666,
+        307
+      ],
+      [
+        "¡Nuestra familia misionera tiene m",
+        574,
+        1002,
+        307
+      ],
+      [
+        "🌍💙 ¡Nuestra familia misionera si",
+        117,
+        1379,
+        213
+      ],
+      [
+        "Vicaria Monseñor Valladares, Comun",
+        392,
+        1379,
+        213
+      ],
+      [
+        "Campaña Pro-Obras Arquidiocesanas",
+        668,
+        1379,
+        213
+      ],
+      [
+        "Ángelus 1 de noviembre de 2026 - P",
+        117,
+        1808,
+        213
+      ],
+      [
+        "Campaña Pro-Obras Arquidiocesanas,",
+        392,
+        1808,
+        213
+      ],
+      [
+        "✝️ Aviso Parroquial: Intenciones p",
+        668,
+        1808,
+        213
+      ],
+      [
+        "Sigamos en contacto",
+        959,
+        506,
+        200
+      ],
+      [
+        "Vida parroquial",
+        487,
+        2282,
+        291
+      ],
+      [
+        "Encontranos",
+        834,
+        2282,
+        350
+      ]
+    ]
+  },
+  "radio": {
+    "overflowX": false,
+    "height": 2484,
+    "heads": [
+      [
+        "Música católica",
+        320,
+        276,
+        640
+      ],
+      [
+        "Programación de la semana",
+        96,
+        650,
+        581
+      ],
+      [
+        "Envía tu saludo o intención de ora",
+        144,
+        1552,
+        992
+      ],
+      [
+        "Vida parroquial",
+        487,
+        1931,
+        291
+      ],
+      [
+        "Encontranos",
+        834,
+        1931,
+        350
+      ]
+    ]
+  }
+}

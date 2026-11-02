@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es" data-resolution="custom">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Newsreader"; font-weight: 600; font-style: normal; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-style: normal; src: url("assets/fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Hanken Grotesk"; font-weight: 700; font-style: normal; src: url("assets/fonts/hanken-grotesk-latin-700-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #09203e; }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #09203e; }
+      .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; overflow: hidden; }
+      .ph img { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; object-fit: cover; }
+      .scrim-top { position: absolute; left: 0; top: 0; width: 1080px; height: 567px; background: linear-gradient(rgba(5,23,51,0.82), rgba(5,23,51,0)); }
+      .scrim-bot { position: absolute; left: 0; top: 675px; width: 1080px; height: 675px; background: linear-gradient(rgba(5,23,51,0), rgba(5,23,51,0.85)); }
+      .dark { position: absolute; inset: 0; width: 1080px; height: 1350px; background: rgba(5,23,51,0.72); }
+      .endbg { position: absolute; inset: 0; width: 1080px; height: 1350px; background: #09203e; }
+      .cap { position: absolute; left: 64px; top: 1010px; padding-left: 22px; border-left: 6px solid #e88f21; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: #fff; }
+      .label { position: absolute; left: 50px; top: 52px; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; color: #e88f21; }
+      .line { position: absolute; left: 50px; top: 94px; width: 980px; font-family: "Newsreader", serif; font-weight: 600; font-size: 62px; line-height: 1.06; letter-spacing: -0.01em; color: #fff; text-shadow: 0 2px 18px rgba(5,23,51,0.75); }
+      .line.big { font-size: 81px; }
+      .w { display: inline-block; }
+      .stat { position: absolute; left: 50px; width: 980px; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 45px; color: #fff; transform-origin: 0% 50%; text-shadow: 0 2px 14px rgba(5,23,51,0.9); }
+      .stat b { font-family: "Newsreader", serif; font-weight: 600; font-size: 105px; color: #e88f21; }
+      .stat0 { top: 52px; }
+      .stat1 { top: 170px; }
+      .statement { position: absolute; left: 90px; width: 900px; top: 486px; text-align: center; font-family: "Newsreader", serif; font-weight: 600; font-size: 88px; line-height: 1.08; letter-spacing: -0.01em; color: #fff; }
+      .statement.small { font-size: 69px; top: 405px; }
+      .vp { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; overflow: hidden; }
+      .browser { position: absolute; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px rgba(97,194,230,0.35), 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+      .bar { position: relative; height: 76px; background: #e7eef5; display: flex; align-items: center; padding: 0 22px; gap: 10px; }
+      .bar i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #b6c4d3; }
+      .addr { flex: 1; margin-left: 14px; height: 50px; border-radius: 25px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 20px; font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: 28px; color: #09203e; white-space: nowrap; overflow: hidden; }
+      .page { position: relative; height: calc(100% - 76px); overflow: hidden; background: #fff; }
+      .page img { display: block; width: 880px; }
+      .phone { position: absolute; width: 528px; height: 1041px; padding: 14px; border-radius: 60px; background: #051733; box-shadow: 0 0 0 2px rgba(97,194,230,0.35), 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+      .screen { position: relative; width: 500px; height: 1013px; border-radius: 46px; overflow: hidden; background: #f4fbff; }
+      .screen img { width: 500px; height: 1013px; object-fit: cover; display: block; }
+      .end-mark { position: absolute; left: 390px; width: 300px; height: 205px; }
+      .end-name { position: absolute; left: 40px; width: 1000px; text-align: center; font-family: "Newsreader", serif; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+      .end-parish { position: absolute; left: 90px; width: 900px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: 36px; line-height: 1.3; color: #61c2e6; }
+      .end-qr { position: absolute; left: 370px; width: 340px; height: 340px; padding: 20px; border-radius: 28px; background: #fff; transform-origin: 50% 50%; }
+      .end-qr img { width: 300px; height: 300px; display: block; }
+      .end-url { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 44px; color: #e88f21; }
+      .end-url.big { font-size: 72px; }
+      .end-hint { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 46px; color: #fff; }
+      .sub { position: absolute; left: 50px; width: 980px; top: 1096px; height: 220px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 46px; line-height: 1.22; color: #fff; }
+      .sub span { background: rgba(5,23,51,0.88); border-radius: 18px; padding: 14px 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59" data-width="1080" data-height="1350">
+      <div id="b0-ph" class="clip ph" data-start="0" data-duration="5" style="z-index:5"><img id="b0-ph-img" src="assets/photos/m83-26.jpg" alt="Misa dominical · Templo parroquial" /></div>
+      <div id="b0-st" class="clip scrim-top" data-start="0" data-duration="5" style="z-index:6"></div>
+      <div id="b0-sb" class="clip scrim-bot" data-start="0" data-duration="5" style="z-index:6"></div>
+      <div id="b0-cap" class="clip cap" data-start="0" data-duration="5" style="z-index:7">Misa dominical · Templo parroquial</div>
+      <h2 id="b0-line" class="clip line big" data-start="0" data-duration="5" style="z-index:8"><span class="w b0-w">Así</span> <span class="w b0-w">se</span> <span class="w b0-w">vive</span> <span class="w b0-w">la</span> <span class="w b0-w">fe</span> <span class="w b0-w">en</span> <span class="w b0-w">Ciudad</span> <span class="w b0-w">Arce.</span></h2>
+      <div id="b1-0-ph" class="clip ph" data-start="5" data-duration="2.65" style="z-index:5"><img id="b1-0-ph-img" src="assets/photos/m7-25.jpg" alt="Sector 15 · Flor Amarilla" /></div>
+      <div id="b1-0-sb" class="clip scrim-bot" data-start="5" data-duration="2.25" style="z-index:6"></div>
+      <div id="b1-0-cap" class="clip cap" data-start="5" data-duration="2.25" style="z-index:7">Sector 15 · Flor Amarilla</div>
+      <div id="b1-1-ph" class="clip ph" data-start="7.25" data-duration="2.65" style="z-index:5"><img id="b1-1-ph-img" src="assets/photos/m48-1.jpg" alt="Sector 8 · Las Cruces" /></div>
+      <div id="b1-1-sb" class="clip scrim-bot" data-start="7.25" data-duration="2.25" style="z-index:6"></div>
+      <div id="b1-1-cap" class="clip cap" data-start="7.25" data-duration="2.25" style="z-index:7">Sector 8 · Las Cruces</div>
+      <div id="b1-2-ph" class="clip ph" data-start="9.5" data-duration="2.65" style="z-index:5"><img id="b1-2-ph-img" src="assets/photos/r13-4.jpg" alt="Renovación Carismática Católica" /></div>
+      <div id="b1-2-sb" class="clip scrim-bot" data-start="9.5" data-duration="2.25" style="z-index:6"></div>
+      <div id="b1-2-cap" class="clip cap" data-start="9.5" data-duration="2.25" style="z-index:7">Renovación Carismática Católica</div>
+      <div id="b1-3-ph" class="clip ph" data-start="11.75" data-duration="2.25" style="z-index:5"><img id="b1-3-ph-img" src="assets/photos/m110-36.jpg" alt="Sector 10" /></div>
+      <div id="b1-3-sb" class="clip scrim-bot" data-start="11.75" data-duration="2.25" style="z-index:6"></div>
+      <div id="b1-3-cap" class="clip cap" data-start="11.75" data-duration="2.25" style="z-index:7">Sector 10</div>
+      <div id="b1-st" class="clip scrim-top" data-start="5" data-duration="9" style="z-index:6"></div>
+      <div id="b1-stat0" class="clip stat stat0" data-start="5.5" data-duration="8.5" style="z-index:8"><b>22</b> sectores</div>
+      <div id="b1-stat1" class="clip stat stat1" data-start="7" data-duration="7" style="z-index:8"><b>24</b> grupos y ministerios</div>
+      <div id="b2-ph" class="clip ph" data-start="14" data-duration="3" style="z-index:5"><img id="b2-ph-img" src="assets/photos/o172-13.jpg" alt="¿Cómo enterarte de todo lo que pasa?" /></div>
+      <div id="b2-dark" class="clip dark" data-start="14" data-duration="3" style="z-index:6"></div>
+      <h2 id="b2-line" class="clip statement" data-start="14" data-duration="3" style="z-index:8"><span class="w b2-w">¿Cómo</span> <span class="w b2-w">enterarte</span> <span class="w b2-w">de</span> <span class="w b2-w">todo</span> <span class="w b2-w">lo</span> <span class="w b2-w">que</span> <span class="w b2-w">pasa?</span></h2>
+      <div id="b3-ph" class="clip ph" data-start="17" data-duration="3.5" style="z-index:5"><img id="b3-ph-img" src="assets/photos/m69-2.jpg" alt="Toda la parroquia cabe en tu teléfono." /></div>
+      <div id="b3-dark" class="clip dark" data-start="17" data-duration="3.5" style="z-index:6"></div>
+      <h2 id="b3-line" class="clip statement" data-start="17" data-duration="3.5" style="z-index:8"><span class="w b3-w">Toda</span> <span class="w b3-w">la</span> <span class="w b3-w">parroquia</span> <span class="w b3-w">cabe</span> <span class="w b3-w">en</span> <span class="w b3-w">tu</span> <span class="w b3-w">teléfono.</span></h2>
+      <div id="b4-vp" class="clip vp" data-start="20.5" data-duration="7" data-layout-allow-overflow data-layout-allow-overlap style="top:0px; z-index:4"><div id="b4-dev" class="phone" style="left:516px; top:40px"><div class="screen"><img src="assets/app/sectores.jpg" alt="Pantalla Sectores y ermitas de la app" /></div></div></div>
+      <div id="b4-ph" class="clip ph" data-start="20.5" data-duration="2.65" style="z-index:5"><img id="b4-ph-img" src="assets/photos/m40-5.jpg" alt="Sector 14 · Divina Providencia" /></div>
+      <div id="b4-st" class="clip dark" data-start="20.5" data-duration="1.9" style="z-index:6"></div>
+      <div id="b4-cap" class="clip cap" data-start="20.5" data-duration="1.8" style="z-index:7">Sector 14 · Divina Providencia</div>
+      <div id="b4-label" class="clip label" data-start="20.5" data-duration="7" style="z-index:8; top:330px; left:50px;">Sectores y ermitas</div>
+      <h2 id="b4-line" class="clip line" data-start="20.5" data-duration="7" style="z-index:8; top:372px; left:50px; width:440px;"><span class="w b4-w">Conocé</span> <span class="w b4-w">tu</span> <span class="w b4-w">sector</span> <span class="w b4-w">y</span> <span class="w b4-w">su</span> <span class="w b4-w">ermita.</span></h2>
+      <div id="b5-vp" class="clip vp" data-start="27.5" data-duration="7" data-layout-allow-overflow data-layout-allow-overlap style="top:0px; z-index:4"><div id="b5-dev" class="phone" style="left:516px; top:40px"><div class="screen"><img src="assets/app/agenda.jpg" alt="Pantalla Agenda de la app" /></div></div></div>
+      <div id="b5-ph" class="clip ph" data-start="27.5" data-duration="2.65" style="z-index:5"><img id="b5-ph-img" src="assets/photos/m83-19.jpg" alt="Misa dominical" /></div>
+      <div id="b5-st" class="clip dark" data-start="27.5" data-duration="1.9" style="z-index:6"></div>
+      <div id="b5-cap" class="clip cap" data-start="27.5" data-duration="1.8" style="z-index:7">Misa dominical</div>
+      <div id="b5-label" class="clip label" data-start="27.5" data-duration="7" style="z-index:8; top:330px; left:50px;">Agenda</div>
+      <h2 id="b5-line" class="clip line" data-start="27.5" data-duration="7" style="z-index:8; top:372px; left:50px; width:440px;"><span class="w b5-w">Misas</span> <span class="w b5-w">y</span> <span class="w b5-w">actividades</span> <span class="w b5-w">del</span> <span class="w b5-w">mes.</span></h2>
+      <div id="b6-vp" class="clip vp" data-start="34.5" data-duration="6.5" data-layout-allow-overflow data-layout-allow-overlap style="top:0px; z-index:4"><div id="b6-dev" class="phone" style="left:516px; top:40px"><div class="screen"><img src="assets/app/rezar.jpg" alt="Pantalla Rezar de la app" /></div></div></div>
+      <div id="b6-ph" class="clip ph" data-start="34.5" data-duration="2.65" style="z-index:5"><img id="b6-ph-img" src="assets/photos/m61-1.jpg" alt="Templo parroquial" /></div>
+      <div id="b6-st" class="clip dark" data-start="34.5" data-duration="1.9" style="z-index:6"></div>
+      <div id="b6-cap" class="clip cap" data-start="34.5" data-duration="1.8" style="z-index:7">Templo parroquial</div>
+      <div id="b6-label" class="clip label" data-start="34.5" data-duration="6.5" style="z-index:8; top:330px; left:50px;">Rezar</div>
+      <h2 id="b6-line" class="clip line" data-start="34.5" data-duration="6.5" style="z-index:8; top:372px; left:50px; width:440px;"><span class="w b6-w">Evangelio</span> <span class="w b6-w">del</span> <span class="w b6-w">día</span> <span class="w b6-w">y</span> <span class="w b6-w">Rosario.</span></h2>
+      <div id="b7-vp" class="clip vp" data-start="41" data-duration="6.5" data-layout-allow-overflow data-layout-allow-overlap style="top:0px; z-index:4"><div id="b7-dev" class="phone" style="left:516px; top:40px"><div class="screen"><img src="assets/app/radio.jpg" alt="Pantalla Radio de la app" /></div></div></div>
+      <div id="b7-ph" class="clip ph" data-start="41" data-duration="2.65" style="z-index:5"><img id="b7-ph-img" src="assets/photos/o82-3.jpg" alt="Ministerio de Alabanza Shalom" /></div>
+      <div id="b7-st" class="clip dark" data-start="41" data-duration="1.9" style="z-index:6"></div>
+      <div id="b7-cap" class="clip cap" data-start="41" data-duration="1.8" style="z-index:7">Ministerio de Alabanza Shalom</div>
+      <div id="b7-label" class="clip label" data-start="41" data-duration="6.5" style="z-index:8; top:330px; left:50px;">Radio</div>
+      <h2 id="b7-line" class="clip line" data-start="41" data-duration="6.5" style="z-index:8; top:372px; left:50px; width:440px;"><span class="w b7-w">La</span> <span class="w b7-w">radio</span> <span class="w b7-w">parroquial,</span> <span class="w b7-w">en</span> <span class="w b7-w">vivo.</span></h2>
+      <div id="b8-ph" class="clip ph" data-start="47.5" data-duration="5" style="z-index:5"><img id="b8-ph-img" src="assets/photos/m69-1.jpg" alt="La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo." /></div>
+      <div id="b8-dark" class="clip dark" data-start="47.5" data-duration="5" style="z-index:6"></div>
+      <h2 id="b8-line" class="clip statement small" data-start="47.5" data-duration="5" style="z-index:8"><span class="w b8-w">La</span> <span class="w b8-w">parroquia</span> <span class="w b8-w">vive</span> <span class="w b8-w">en</span> <span class="w b8-w">sus</span> <span class="w b8-w">comunidades.</span> <span class="w b8-w">Y</span> <span class="w b8-w">ahora,</span> <span class="w b8-w">también</span> <span class="w b8-w">en</span> <span class="w b8-w">tu</span> <span class="w b8-w">bolsillo.</span></h2>
+      <div id="b9-bg" class="clip endbg" data-start="52.5" data-duration="6.5" style="z-index:3"></div>
+      <img id="b9-mark" class="clip end-mark" data-start="52.7" data-duration="6.3" src="assets/app/parroquia-isotipo.svg" alt="Logo de la parroquia" style="top:70px; z-index:8" />
+      <h2 id="b9-name" class="clip end-name" data-start="52.5" data-duration="6.5" style="top:280px; font-size:76px; z-index:8">App de la parroquia</h2>
+      <p id="b9-parish" class="clip end-parish" data-start="52.5" data-duration="6.5" style="top:384px; z-index:8">Inmaculada Concepción de María · Ciudad Arce</p>
+      <div id="b9-qr" class="clip end-qr" data-start="52.5" data-duration="6.5" style="top:462px; z-index:8"><img src="assets/app/qr-app.png" alt="Código QR a parroquiaciudadarce.org/app" /></div>
+      <p id="b9-url" class="clip end-url" data-start="52.5" data-duration="6.5" style="top:824px; z-index:8">parroquiaciudadarce.org/app</p>
+      <div id="sub-v0" class="clip sub" data-start="0.5" data-duration="2.83" style="z-index:20"><span>En Ciudad Arce, la fe se vive en comunidad.</span></div>
+      <div id="sub-v1" class="clip sub" data-start="5.4" data-duration="4.95" style="z-index:20"><span>Veintidós sectores y veinticuatro grupos que celebran, rezan y sirven juntos.</span></div>
+      <div id="sub-v2" class="clip sub" data-start="14.3" data-duration="2.68" style="z-index:20"><span>Pero, ¿cómo enterarte de todo lo que pasa?</span></div>
+      <div id="sub-v3" class="clip sub" data-start="17.3" data-duration="2.7" style="z-index:20"><span>Ahora, toda la parroquia cabe en tu teléfono.</span></div>
+      <div id="sub-v4" class="clip sub" data-start="21" data-duration="2.66" style="z-index:20"><span>Conocé tu sector, su ermita y sus grupos.</span></div>
+      <div id="sub-v5" class="clip sub" data-start="28" data-duration="2.7" style="z-index:20"><span>Mirá las misas y actividades de cada mes.</span></div>
+      <div id="sub-v6" class="clip sub" data-start="35" data-duration="2.77" style="z-index:20"><span>Rezá con el Evangelio del día y el Rosario.</span></div>
+      <div id="sub-v7" class="clip sub" data-start="41.5" data-duration="2.68" style="z-index:20"><span>Y escuchá la radio de la parroquia, en vivo.</span></div>
+      <div id="sub-v8" class="clip sub" data-start="47.9" data-duration="4.05" style="z-index:20"><span>La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo.</span></div>
+      <div id="sub-v9" class="clip sub" data-start="53" data-duration="4.45" style="z-index:20"><span>Escaneá el código, o entrá a parroquiaciudadarce.org/app.</span></div>
+
+      <audio id="vo-v0" class="clip" src="assets/voice/v0.m4a" data-start="0.5" data-duration="2.58" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v1" class="clip" src="assets/voice/v1.m4a" data-start="5.4" data-duration="4.7" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v2" class="clip" src="assets/voice/v2.m4a" data-start="14.3" data-duration="2.43" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v3" class="clip" src="assets/voice/v3.m4a" data-start="17.3" data-duration="2.45" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v4" class="clip" src="assets/voice/v4.m4a" data-start="21" data-duration="2.41" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v5" class="clip" src="assets/voice/v5.m4a" data-start="28" data-duration="2.45" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v6" class="clip" src="assets/voice/v6.m4a" data-start="35" data-duration="2.52" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v7" class="clip" src="assets/voice/v7.m4a" data-start="41.5" data-duration="2.43" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v8" class="clip" src="assets/voice/v8.m4a" data-start="47.9" data-duration="3.8" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-v9" class="clip" src="assets/voice/v9.m4a" data-start="53" data-duration="4.2" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="7.15" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.4" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.65" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/pop.mp3" data-start="5.5" data-duration="0.72" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/pop.mp3" data-start="7" data-duration="0.72" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/whoosh.mp3" data-start="27.1" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="34.1" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/whoosh.mp3" data-start="40.6" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="47.1" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-9" class="clip" src="assets/sfx/chime.mp3" data-start="52.7" data-duration="2.5" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx/pop.mp3" data-start="53.7" data-duration="0.72" data-track-index="4" data-volume="0.25"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b0-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 5, ease: "none" }, 0);
+      tl.fromTo("#b0-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.3);
+      tl.fromTo(".b0-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 0.25);
+      tl.fromTo("#b1-0-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.25, ease: "none" }, 5);
+      tl.fromTo("#b1-0-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 5.34);
+      tl.fromTo("#b1-1-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.25, ease: "none" }, 7.25);
+      tl.fromTo("#b1-1-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 7.25);
+      tl.fromTo("#b1-1-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 7.59);
+      tl.fromTo("#b1-2-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.25, ease: "none" }, 9.5);
+      tl.fromTo("#b1-2-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 9.5);
+      tl.fromTo("#b1-2-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 9.84);
+      tl.fromTo("#b1-3-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.25, ease: "none" }, 11.75);
+      tl.fromTo("#b1-3-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 11.75);
+      tl.fromTo("#b1-3-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 12.09);
+      tl.fromTo("#b1-stat0", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 5.5);
+      tl.fromTo("#b1-stat1", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 7);
+      tl.fromTo("#b2-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 3, ease: "none" }, 14);
+      tl.fromTo("#b2-dark", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 14);
+      tl.fromTo(".b2-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 14.12);
+      tl.fromTo("#b3-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 3.5, ease: "none" }, 17);
+      tl.fromTo("#b3-dark", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 17);
+      tl.fromTo(".b3-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 17.12);
+      tl.fromTo("#b4-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.35, ease: "none" }, 20.5);
+      tl.fromTo("#b4-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 20.65);
+      tl.fromTo("#b4-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 20.7);
+      tl.fromTo(".b4-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 20.8);
+      tl.to("#b4-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 22.15);
+      tl.set("#b4-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 20.5);
+      tl.to("#b4-ph", { clipPath: "inset(40px 36px 269px 516px round 46px)", duration: 0.55, ease: "power3.inOut" }, 22.3);
+      tl.fromTo("#b4-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 22.3);
+      tl.to("#b4-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 22.85);
+      tl.to("#b4-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 27.08);
+      tl.to(["#b4-label", ".b4-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 27.05);
+      tl.fromTo("#b5-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.35, ease: "none" }, 27.5);
+      tl.fromTo("#b5-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 27.65);
+      tl.fromTo("#b5-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 27.7);
+      tl.fromTo(".b5-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 27.8);
+      tl.to("#b5-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 29.15);
+      tl.set("#b5-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 27.5);
+      tl.to("#b5-ph", { clipPath: "inset(40px 36px 269px 516px round 46px)", duration: 0.55, ease: "power3.inOut" }, 29.3);
+      tl.fromTo("#b5-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 29.3);
+      tl.to("#b5-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 29.85);
+      tl.to("#b5-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 34.08);
+      tl.to(["#b5-label", ".b5-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 34.05);
+      tl.fromTo("#b6-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.35, ease: "none" }, 34.5);
+      tl.fromTo("#b6-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 34.65);
+      tl.fromTo("#b6-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 34.7);
+      tl.fromTo(".b6-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 34.8);
+      tl.to("#b6-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 36.15);
+      tl.set("#b6-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 34.5);
+      tl.to("#b6-ph", { clipPath: "inset(40px 36px 269px 516px round 46px)", duration: 0.55, ease: "power3.inOut" }, 36.3);
+      tl.fromTo("#b6-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 36.3);
+      tl.to("#b6-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 36.85);
+      tl.to("#b6-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 40.58);
+      tl.to(["#b6-label", ".b6-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 40.55);
+      tl.fromTo("#b7-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2.35, ease: "none" }, 41);
+      tl.fromTo("#b7-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 41.15);
+      tl.fromTo("#b7-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 41.2);
+      tl.fromTo(".b7-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 41.3);
+      tl.to("#b7-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 42.65);
+      tl.set("#b7-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 41);
+      tl.to("#b7-ph", { clipPath: "inset(40px 36px 269px 516px round 46px)", duration: 0.55, ease: "power3.inOut" }, 42.8);
+      tl.fromTo("#b7-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 42.8);
+      tl.to("#b7-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 43.35);
+      tl.to("#b7-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 47.08);
+      tl.to(["#b7-label", ".b7-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 47.05);
+      tl.fromTo("#b8-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 5, ease: "none" }, 47.5);
+      tl.fromTo("#b8-dark", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 47.5);
+      tl.fromTo(".b8-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 47.62);
+      tl.fromTo("#b9-qr", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 53.5);
+      tl.fromTo("#b9-mark", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 52.7);
+      tl.fromTo("#b9-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 52.95);
+      tl.fromTo("#b9-parish", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 53.2);
+      tl.fromTo("#b9-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 53.7);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

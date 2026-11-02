@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Newsreader"; font-weight: 600; font-style: normal; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-style: normal; src: url("assets/fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Hanken Grotesk"; font-weight: 700; font-style: normal; src: url("assets/fonts/hanken-grotesk-latin-700-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #09203e; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #09203e; }
+      .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .ph img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .scrim-top { position: absolute; left: 0; top: 0; width: 1080px; height: 806px; background: linear-gradient(rgba(5,23,51,0.82), rgba(5,23,51,0)); }
+      .scrim-bot { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; background: linear-gradient(rgba(5,23,51,0), rgba(5,23,51,0.85)); }
+      .dark { position: absolute; inset: 0; width: 1080px; height: 1920px; background: rgba(5,23,51,0.72); }
+      .endbg { position: absolute; inset: 0; width: 1080px; height: 1920px; background: #09203e; }
+      .cap { position: absolute; left: 64px; top: 1440px; padding-left: 22px; border-left: 6px solid #e88f21; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: #fff; }
+      .label { position: absolute; left: 100px; top: 262px; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; color: #e88f21; }
+      .line { position: absolute; left: 100px; top: 306px; width: 880px; font-family: "Newsreader", serif; font-weight: 600; font-size: 72px; line-height: 1.06; letter-spacing: -0.01em; color: #fff; text-shadow: 0 2px 18px rgba(5,23,51,0.75); }
+      .line.big { font-size: 94px; }
+      .w { display: inline-block; }
+      .stat { position: absolute; left: 100px; width: 880px; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 52px; color: #fff; transform-origin: 0% 50%; text-shadow: 0 2px 14px rgba(5,23,51,0.9); }
+      .stat b { font-family: "Newsreader", serif; font-weight: 600; font-size: 122px; color: #e88f21; }
+      .stat0 { top: 262px; }
+      .stat1 { top: 399px; }
+      .statement { position: absolute; left: 90px; width: 900px; top: 691px; text-align: center; font-family: "Newsreader", serif; font-weight: 600; font-size: 104px; line-height: 1.08; letter-spacing: -0.01em; color: #fff; }
+      .statement.small { font-size: 81px; top: 576px; }
+      .vp { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; overflow: hidden; }
+      .browser { position: absolute; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px rgba(97,194,230,0.35), 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+      .bar { position: relative; height: 76px; background: #e7eef5; display: flex; align-items: center; padding: 0 22px; gap: 10px; }
+      .bar i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #b6c4d3; }
+      .addr { flex: 1; margin-left: 14px; height: 50px; border-radius: 25px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 20px; font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: 28px; color: #09203e; white-space: nowrap; overflow: hidden; }
+      .page { position: relative; height: calc(100% - 76px); overflow: hidden; background: #fff; }
+      .page img { display: block; width: 100%; }
+      .phone { position: absolute; width: 528px; height: 1041px; padding: 14px; border-radius: 60px; background: #051733; box-shadow: 0 0 0 2px rgba(97,194,230,0.35), 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+      .screen { position: relative; width: 500px; height: 1013px; border-radius: 46px; overflow: hidden; background: #f4fbff; }
+      .screen img { width: 500px; height: 1013px; object-fit: cover; display: block; }
+      .end-mark { position: absolute; left: 390px; width: 300px; height: 205px; }
+      .end-name { position: absolute; left: 40px; width: 1000px; text-align: center; font-family: "Newsreader", serif; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+      .end-parish { position: absolute; left: 90px; width: 900px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: 36px; line-height: 1.3; color: #61c2e6; }
+      .end-qr { position: absolute; left: 370px; width: 340px; height: 340px; padding: 20px; border-radius: 28px; background: #fff; transform-origin: 50% 50%; }
+      .end-qr img { width: 300px; height: 300px; display: block; }
+      .end-url { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 44px; color: #e88f21; }
+      .end-url.big { font-size: 72px; }
+      .end-hint { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 46px; color: #fff; }
+      .sub { position: absolute; left: 50px; width: 980px; top: 1500px; height: 220px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 46px; line-height: 1.22; color: #fff; }
+      .sub span { background: rgba(5,23,51,0.88); border-radius: 18px; padding: 14px 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44" data-width="1080" data-height="1920">
+      <div id="b0-ph" class="clip ph" data-start="0" data-duration="4" style="z-index:5"><img id="b0-ph-img" src="assets/photos/m101-51.jpg" alt="Misa dominical · Templo parroquial" style="object-position:40% 50%" /></div>
+      <div id="b0-st" class="clip scrim-top" data-start="0" data-duration="4" style="z-index:6"></div>
+      <div id="b0-sb" class="clip scrim-bot" data-start="0" data-duration="4" style="z-index:6"></div>
+      <div id="b0-cap" class="clip cap" data-start="0" data-duration="4" style="z-index:7">Misa dominical · Templo parroquial</div>
+      <h2 id="b0-line" class="clip line big" data-start="0" data-duration="4" style="z-index:8"><span class="w b0-w">¿Buscás</span> <span class="w b0-w">información</span> <span class="w b0-w">de</span> <span class="w b0-w">tu</span> <span class="w b0-w">parroquia?</span></h2>
+      <div id="b1-0-ph" class="clip ph" data-start="4" data-duration="2" style="z-index:5"><img id="b1-0-ph-img" src="assets/photos/m110-39.jpg" alt="Sector 10 · San Miguel Arcángel" style="object-position:30% 50%" /></div>
+      <div id="b1-0-sb" class="clip scrim-bot" data-start="4" data-duration="1.6" style="z-index:6"></div>
+      <div id="b1-0-cap" class="clip cap" data-start="4" data-duration="1.6" style="z-index:7">Sector 10 · San Miguel Arcángel</div>
+      <div id="b1-1-ph" class="clip ph" data-start="5.6" data-duration="2" style="z-index:5"><img id="b1-1-ph-img" src="assets/photos/r6-4.jpg" alt="Renovación Carismática Católica" style="object-position:55% 50%" /></div>
+      <div id="b1-1-sb" class="clip scrim-bot" data-start="5.6" data-duration="1.6" style="z-index:6"></div>
+      <div id="b1-1-cap" class="clip cap" data-start="5.6" data-duration="1.6" style="z-index:7">Renovación Carismática Católica</div>
+      <div id="b1-2-ph" class="clip ph" data-start="7.2" data-duration="2" style="z-index:5"><img id="b1-2-ph-img" src="assets/photos/m48-24.jpg" alt="Sector 8 · Ermita Las Cruces" /></div>
+      <div id="b1-2-sb" class="clip scrim-bot" data-start="7.2" data-duration="1.6" style="z-index:6"></div>
+      <div id="b1-2-cap" class="clip cap" data-start="7.2" data-duration="1.6" style="z-index:7">Sector 8 · Ermita Las Cruces</div>
+      <div id="b1-3-ph" class="clip ph" data-start="8.8" data-duration="2" style="z-index:5"><img id="b1-3-ph-img" src="assets/photos/m130-14.jpg" alt="Pastoral Juvenil · 44 aniversario" style="object-position:35% 50%" /></div>
+      <div id="b1-3-sb" class="clip scrim-bot" data-start="8.8" data-duration="1.6" style="z-index:6"></div>
+      <div id="b1-3-cap" class="clip cap" data-start="8.8" data-duration="1.6" style="z-index:7">Pastoral Juvenil · 44 aniversario</div>
+      <div id="b1-4-ph" class="clip ph" data-start="10.4" data-duration="1.6" style="z-index:5"><img id="b1-4-ph-img" src="assets/photos/m8-4.jpg" alt="Sector 6 · La Gruta del Tepeyac" /></div>
+      <div id="b1-4-sb" class="clip scrim-bot" data-start="10.4" data-duration="1.6" style="z-index:6"></div>
+      <div id="b1-4-cap" class="clip cap" data-start="10.4" data-duration="1.6" style="z-index:7">Sector 6 · La Gruta del Tepeyac</div>
+      <div id="b1-st" class="clip scrim-top" data-start="4" data-duration="8" style="z-index:6"></div>
+      <div id="b1-stat0" class="clip stat stat0" data-start="4.5" data-duration="7.5" style="z-index:8"><b>22</b> sectores</div>
+      <div id="b1-stat1" class="clip stat stat1" data-start="6" data-duration="6" style="z-index:8"><b>24</b> grupos y ministerios</div>
+      <div id="b2-ph" class="clip ph" data-start="12" data-duration="2" style="z-index:5"><img id="b2-ph-img" src="assets/photos/m69-2.jpg" alt="Todo en un solo lugar." /></div>
+      <div id="b2-dark" class="clip dark" data-start="12" data-duration="2" style="z-index:6"></div>
+      <h2 id="b2-line" class="clip statement" data-start="12" data-duration="2" style="z-index:8"><span class="w b2-w">Todo</span> <span class="w b2-w">en</span> <span class="w b2-w">un</span> <span class="w b2-w">solo</span> <span class="w b2-w">lugar.</span></h2>
+      <div id="b3-vp" class="clip vp" data-start="14" data-duration="5" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b3-dev" class="browser" style="left:60px; top:20px; width:960px; height:1000px"><div class="bar"><i></i><i></i><i></i><span class="addr"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5d7088" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>parroquiaciudadarce.org/horarios</span></div><div class="page"><img id="b3-page" src="assets/pages/horarios.jpg" alt="Página de horarios del sitio" /></div></div></div>
+      <div id="b3-ph" class="clip ph" data-start="14" data-duration="2.05" style="z-index:5"><img id="b3-ph-img" src="assets/photos/m69-22.jpg" alt="Templo parroquial" /></div>
+      <div id="b3-st" class="clip scrim-top" data-start="14" data-duration="1.3" style="z-index:6"></div>
+      <div id="b3-cap" class="clip cap" data-start="14" data-duration="1.2" style="z-index:7">Templo parroquial</div>
+      <div id="b3-label" class="clip label" data-start="14" data-duration="5" style="z-index:8; left:60px;">Horarios</div>
+      <h2 id="b3-line" class="clip line" data-start="14" data-duration="5" style="z-index:8; left:60px; width:960px;"><span class="w b3-w">Horarios</span> <span class="w b3-w">de</span> <span class="w b3-w">misa</span> <span class="w b3-w">y</span> <span class="w b3-w">sacramentos.</span></h2>
+      <div id="b4-vp" class="clip vp" data-start="19" data-duration="5" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b4-dev" class="browser" style="left:60px; top:20px; width:960px; height:1000px"><div class="bar"><i></i><i></i><i></i><span class="addr"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5d7088" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>parroquiaciudadarce.org/sectores</span></div><div class="page"><img id="b4-page" src="assets/pages/sectores.jpg" alt="Página de sectores del sitio" /></div></div></div>
+      <div id="b4-ph" class="clip ph" data-start="19" data-duration="2.05" style="z-index:5"><img id="b4-ph-img" src="assets/photos/m7-26.jpg" alt="Sector 15 · Flor Amarilla" /></div>
+      <div id="b4-st" class="clip scrim-top" data-start="19" data-duration="1.3" style="z-index:6"></div>
+      <div id="b4-cap" class="clip cap" data-start="19" data-duration="1.2" style="z-index:7">Sector 15 · Flor Amarilla</div>
+      <div id="b4-label" class="clip label" data-start="19" data-duration="5" style="z-index:8; left:60px;">Sectores</div>
+      <h2 id="b4-line" class="clip line" data-start="19" data-duration="5" style="z-index:8; left:60px; width:960px;"><span class="w b4-w">Tu</span> <span class="w b4-w">sector</span> <span class="w b4-w">y</span> <span class="w b4-w">su</span> <span class="w b4-w">ermita.</span></h2>
+      <div id="b5-vp" class="clip vp" data-start="24" data-duration="5" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b5-dev" class="browser" style="left:60px; top:20px; width:960px; height:1000px"><div class="bar"><i></i><i></i><i></i><span class="addr"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5d7088" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>parroquiaciudadarce.org/eventos</span></div><div class="page"><img id="b5-page" src="assets/pages/eventos.jpg" alt="Página de agenda del sitio" /></div></div></div>
+      <div id="b5-ph" class="clip ph" data-start="24" data-duration="2.05" style="z-index:5"><img id="b5-ph-img" src="assets/photos/m83-27.jpg" alt="Misa dominical" style="object-position:78% 50%" /></div>
+      <div id="b5-st" class="clip scrim-top" data-start="24" data-duration="1.3" style="z-index:6"></div>
+      <div id="b5-cap" class="clip cap" data-start="24" data-duration="1.2" style="z-index:7">Misa dominical</div>
+      <div id="b5-label" class="clip label" data-start="24" data-duration="5" style="z-index:8; left:60px;">Agenda</div>
+      <h2 id="b5-line" class="clip line" data-start="24" data-duration="5" style="z-index:8; left:60px; width:960px;"><span class="w b5-w">Agenda</span> <span class="w b5-w">parroquial.</span></h2>
+      <div id="b6-vp" class="clip vp" data-start="29" data-duration="5" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b6-dev" class="browser" style="left:60px; top:20px; width:960px; height:1000px"><div class="bar"><i></i><i></i><i></i><span class="addr"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5d7088" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>parroquiaciudadarce.org/actividad</span></div><div class="page"><img id="b6-page" src="assets/pages/actividad.jpg" alt="Página de actividad del sitio" /></div></div></div>
+      <div id="b6-ph" class="clip ph" data-start="29" data-duration="2.05" style="z-index:5"><img id="b6-ph-img" src="assets/photos/m41-1.jpg" alt="Domingo Mundial de las Misiones" /></div>
+      <div id="b6-st" class="clip scrim-top" data-start="29" data-duration="1.3" style="z-index:6"></div>
+      <div id="b6-cap" class="clip cap" data-start="29" data-duration="1.2" style="z-index:7">Domingo Mundial de las Misiones</div>
+      <div id="b6-label" class="clip label" data-start="29" data-duration="5" style="z-index:8; left:60px;">Actividad</div>
+      <h2 id="b6-line" class="clip line" data-start="29" data-duration="5" style="z-index:8; left:60px; width:960px;"><span class="w b6-w">Noticias</span> <span class="w b6-w">y</span> <span class="w b6-w">transmisiones.</span></h2>
+      <div id="b7-vp" class="clip vp" data-start="34" data-duration="3" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b7-dev" class="browser" style="left:60px; top:20px; width:960px; height:1000px"><div class="bar"><i></i><i></i><i></i><span class="addr"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5d7088" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>parroquiaciudadarce.org/radio</span></div><div class="page"><img id="b7-page" src="assets/pages/radio.jpg" alt="Página de la radio del sitio" /></div></div></div>
+      <div id="b7-ph" class="clip ph" data-start="34" data-duration="1.55" style="z-index:5"><img id="b7-ph-img" src="assets/photos/r14-1.jpg" alt="Misa patronal · Renovación Carismática" /></div>
+      <div id="b7-st" class="clip scrim-top" data-start="34" data-duration="0.8" style="z-index:6"></div>
+      <div id="b7-label" class="clip label" data-start="34" data-duration="3" style="z-index:8; left:60px;">Radio</div>
+      <h2 id="b7-line" class="clip line" data-start="34" data-duration="3" style="z-index:8; left:60px; width:960px;"><span class="w b7-w">Radio</span> <span class="w b7-w">parroquial</span> <span class="w b7-w">en</span> <span class="w b7-w">vivo.</span></h2>
+      <div id="b8-bg" class="clip endbg" data-start="37" data-duration="7" style="z-index:3"></div>
+      <img id="b8-mark" class="clip end-mark" data-start="37.2" data-duration="6.8" src="assets/app/parroquia-isotipo.svg" alt="Logo de la parroquia" style="top:520px; z-index:8" />
+      <h2 id="b8-name" class="clip end-name" data-start="37" data-duration="7" style="top:792px; font-size:88px; z-index:8">Visitanos en</h2>
+      <p id="b8-parish" class="clip end-parish" data-start="37" data-duration="7" style="top:910px; z-index:8">Inmaculada Concepción de María · Ciudad Arce</p>
+      <p id="b8-url" class="clip end-url big" data-start="37" data-duration="7" style="top:1020px; z-index:8">parroquiaciudadarce.org</p>
+
+      <audio id="vo-w0" class="clip" src="assets/voice/w0.wav" data-start="0.25" data-duration="3.67" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w1" class="clip" src="assets/voice/w1.wav" data-start="4.3" data-duration="4.71" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w2" class="clip" src="assets/voice/w2.wav" data-start="12.02" data-duration="1.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w3" class="clip" src="assets/voice/w3.wav" data-start="14.45" data-duration="3.39" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w4" class="clip" src="assets/voice/w4.wav" data-start="19.45" data-duration="2.6" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w5" class="clip" src="assets/voice/w5.wav" data-start="24.45" data-duration="2.77" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w6" class="clip" src="assets/voice/w6.wav" data-start="29.45" data-duration="2.97" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w7" class="clip" src="assets/voice/w7.wav" data-start="34.45" data-duration="2.01" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-w8" class="clip" src="assets/voice/w8.wav" data-start="37.8" data-duration="2.5" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.5" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.1" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="8.7" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.3" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/pop.mp3" data-start="4.5" data-duration="0.72" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/pop.mp3" data-start="6" data-duration="0.72" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="18.6" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/whoosh.mp3" data-start="23.6" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="28.6" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-9" class="clip" src="assets/sfx/whoosh.mp3" data-start="33.6" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="36.6" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx/chime.mp3" data-start="37.2" data-duration="2.5" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx/pop.mp3" data-start="38.2" data-duration="0.72" data-track-index="4" data-volume="0.25"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b0-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 4, ease: "none" }, 0);
+      tl.fromTo("#b0-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.3);
+      tl.fromTo(".b0-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 0.25);
+      tl.fromTo("#b1-0-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.6, ease: "none" }, 4);
+      tl.fromTo("#b1-0-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 4.34);
+      tl.fromTo("#b1-1-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.6, ease: "none" }, 5.6);
+      tl.fromTo("#b1-1-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 5.6);
+      tl.fromTo("#b1-1-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 5.94);
+      tl.fromTo("#b1-2-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.6, ease: "none" }, 7.2);
+      tl.fromTo("#b1-2-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 7.2);
+      tl.fromTo("#b1-2-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 7.54);
+      tl.fromTo("#b1-3-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.6, ease: "none" }, 8.8);
+      tl.fromTo("#b1-3-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 8.8);
+      tl.fromTo("#b1-3-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 9.14);
+      tl.fromTo("#b1-4-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.6, ease: "none" }, 10.4);
+      tl.fromTo("#b1-4-ph", { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.32, ease: "power3.inOut" }, 10.4);
+      tl.fromTo("#b1-4-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 10.74);
+      tl.fromTo("#b1-stat0", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 4.5);
+      tl.fromTo("#b1-stat1", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 6);
+      tl.fromTo("#b2-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 2, ease: "none" }, 12);
+      tl.fromTo("#b2-dark", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 12);
+      tl.fromTo(".b2-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 12.12);
+      tl.fromTo("#b3-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.75, ease: "none" }, 14);
+      tl.fromTo("#b3-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 14.15);
+      tl.fromTo("#b3-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 14.2);
+      tl.fromTo(".b3-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 14.3);
+      tl.to("#b3-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 15.05);
+      tl.set("#b3-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 14);
+      tl.to("#b3-ph", { clipPath: "inset(490px 60px 430px 60px round 28px)", duration: 0.55, ease: "power3.inOut" }, 15.2);
+      tl.fromTo("#b3-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 15.2);
+      tl.to("#b3-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 15.75);
+      gsap.set("#b3-page", { transformOrigin: "0% 0%" });
+      tl.to("#b3-page", { x: -59, y: -379, scale: 1.123, duration: 2.03, ease: "power2.inOut" }, 16.3);
+      tl.to("#b3-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 18.58);
+      tl.to(["#b3-label", ".b3-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 18.55);
+      tl.fromTo("#b4-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.75, ease: "none" }, 19);
+      tl.fromTo("#b4-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 19.15);
+      tl.fromTo("#b4-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 19.2);
+      tl.fromTo(".b4-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 19.3);
+      tl.to("#b4-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 20.05);
+      tl.set("#b4-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 19);
+      tl.to("#b4-ph", { clipPath: "inset(490px 60px 430px 60px round 28px)", duration: 0.55, ease: "power3.inOut" }, 20.2);
+      tl.fromTo("#b4-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 20.2);
+      tl.to("#b4-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 20.75);
+      gsap.set("#b4-page", { transformOrigin: "0% 0%" });
+      tl.to("#b4-page", { x: -109, y: -610, scale: 1.73, duration: 2.03, ease: "power2.inOut" }, 21.3);
+      tl.to("#b4-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 23.58);
+      tl.to(["#b4-label", ".b4-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 23.55);
+      tl.fromTo("#b5-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.75, ease: "none" }, 24);
+      tl.fromTo("#b5-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 24.15);
+      tl.fromTo("#b5-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 24.2);
+      tl.fromTo(".b5-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 24.3);
+      tl.to("#b5-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 25.05);
+      tl.set("#b5-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 24);
+      tl.to("#b5-ph", { clipPath: "inset(490px 60px 430px 60px round 28px)", duration: 0.55, ease: "power3.inOut" }, 25.2);
+      tl.fromTo("#b5-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 25.2);
+      tl.to("#b5-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 25.75);
+      gsap.set("#b5-page", { transformOrigin: "0% 0%" });
+      tl.to("#b5-page", { x: -65, y: -426, scale: 1.135, duration: 2.03, ease: "power2.inOut" }, 26.3);
+      tl.to("#b5-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 28.58);
+      tl.to(["#b5-label", ".b5-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 28.55);
+      tl.fromTo("#b6-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.75, ease: "none" }, 29);
+      tl.fromTo("#b6-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 29.15);
+      tl.fromTo("#b6-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 29.2);
+      tl.fromTo(".b6-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 29.3);
+      tl.to("#b6-cap", { opacity: 0, duration: 0.15, ease: "power2.in" }, 30.05);
+      tl.set("#b6-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 29);
+      tl.to("#b6-ph", { clipPath: "inset(490px 60px 430px 60px round 28px)", duration: 0.55, ease: "power3.inOut" }, 30.2);
+      tl.fromTo("#b6-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 30.2);
+      tl.to("#b6-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 30.75);
+      gsap.set("#b6-page", { transformOrigin: "0% 0%" });
+      tl.to("#b6-page", { x: -86, y: -497, scale: 1.506, duration: 2.03, ease: "power2.inOut" }, 31.3);
+      tl.to("#b6-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 33.58);
+      tl.to(["#b6-label", ".b6-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 33.55);
+      tl.fromTo("#b7-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.25, ease: "none" }, 34);
+      tl.fromTo("#b7-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 34.2);
+      tl.fromTo(".b7-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 34.3);
+      tl.set("#b7-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 34);
+      tl.to("#b7-ph", { clipPath: "inset(490px 60px 430px 60px round 28px)", duration: 0.55, ease: "power3.inOut" }, 34.7);
+      tl.fromTo("#b7-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 34.7);
+      tl.to("#b7-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 35.25);
+      gsap.set("#b7-page", { transformOrigin: "0% 0%" });
+      tl.to("#b7-page", { x: -65, y: -85, scale: 1.135, duration: 0.53, ease: "power2.inOut" }, 35.8);
+      tl.to("#b7-dev", { scale: 3.4, duration: 0.42, ease: "power3.in" }, 36.58);
+      tl.to(["#b7-label", ".b7-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 36.55);
+      tl.fromTo("#b8-mark", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 37.2);
+      tl.fromTo("#b8-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 37.45);
+      tl.fromTo("#b8-parish", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 37.7);
+      tl.fromTo("#b8-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 38.2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

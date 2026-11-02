@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Newsreader"; font-weight: 600; font-style: normal; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-style: normal; src: url("assets/fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Hanken Grotesk"; font-weight: 700; font-style: normal; src: url("assets/fonts/hanken-grotesk-latin-700-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #09203e; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #09203e; }
+      .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .ph img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .scrim-top { position: absolute; left: 0; top: 0; width: 1080px; height: 806px; background: linear-gradient(rgba(5,23,51,0.82), rgba(5,23,51,0)); }
+      .scrim-bot { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; background: linear-gradient(rgba(5,23,51,0), rgba(5,23,51,0.85)); }
+      .dark { position: absolute; inset: 0; width: 1080px; height: 1920px; background: rgba(5,23,51,0.72); }
+      .endbg { position: absolute; inset: 0; width: 1080px; height: 1920px; background: #09203e; }
+      .cap { position: absolute; left: 64px; top: 1440px; padding-left: 22px; border-left: 6px solid #e88f21; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: #fff; }
+      .label { position: absolute; left: 100px; top: 262px; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; color: #e88f21; }
+      .line { position: absolute; left: 100px; top: 306px; width: 880px; font-family: "Newsreader", serif; font-weight: 600; font-size: 72px; line-height: 1.06; letter-spacing: -0.01em; color: #fff; text-shadow: 0 2px 18px rgba(5,23,51,0.75); }
+      .line.big { font-size: 94px; }
+      .w { display: inline-block; }
+      .stat { position: absolute; left: 100px; width: 880px; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 52px; color: #fff; transform-origin: 0% 50%; text-shadow: 0 2px 14px rgba(5,23,51,0.9); }
+      .stat b { font-family: "Newsreader", serif; font-weight: 600; font-size: 122px; color: #e88f21; }
+      .stat0 { top: 262px; }
+      .stat1 { top: 399px; }
+      .statement { position: absolute; left: 90px; width: 900px; top: 691px; text-align: center; font-family: "Newsreader", serif; font-weight: 600; font-size: 104px; line-height: 1.08; letter-spacing: -0.01em; color: #fff; }
+      .statement.small { font-size: 81px; top: 576px; }
+      .vp { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; overflow: hidden; }
+      .browser { position: absolute; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px rgba(97,194,230,0.35), 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+      .bar { position: relative; height: 76px; background: #e7eef5; display: flex; align-items: center; padding: 0 22px; gap: 10px; }
+      .bar i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #b6c4d3; }
+      .addr { flex: 1; margin-left: 14px; height: 50px; border-radius: 25px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 20px; font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: 28px; color: #09203e; white-space: nowrap; overflow: hidden; }
+      .page { position: relative; height: calc(100% - 76px); overflow: hidden; background: #fff; }
+      .page img { display: block; width: 880px; }
+      .phone { position: absolute; width: 528px; height: 1041px; padding: 14px; border-radius: 60px; background: #051733; box-shadow: 0 0 0 2px rgba(97,194,230,0.35), 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+      .screen { position: relative; width: 500px; height: 1013px; border-radius: 46px; overflow: hidden; background: #f4fbff; }
+      .screen img { width: 500px; height: 1013px; object-fit: cover; display: block; }
+      .end-mark { position: absolute; left: 390px; width: 300px; height: 205px; }
+      .end-name { position: absolute; left: 40px; width: 1000px; text-align: center; font-family: "Newsreader", serif; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+      .end-parish { position: absolute; left: 90px; width: 900px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: 36px; line-height: 1.3; color: #61c2e6; }
+      .end-qr { position: absolute; left: 370px; width: 340px; height: 340px; padding: 20px; border-radius: 28px; background: #fff; transform-origin: 50% 50%; }
+      .end-qr img { width: 300px; height: 300px; display: block; }
+      .end-url { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 44px; color: #e88f21; }
+      .end-url.big { font-size: 72px; }
+      .end-hint { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 46px; color: #fff; }
+      .sub { position: absolute; left: 50px; width: 980px; top: 1500px; height: 220px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Hanken Grotesk", sans-serif; font-weight: 700; font-size: 46px; line-height: 1.22; color: #fff; }
+      .sub span { background: rgba(5,23,51,0.88); border-radius: 18px; padding: 14px 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="b0-ph" class="clip ph" data-start="0" data-duration="3" style="z-index:5"><img id="b0-ph-img" src="assets/photos/m83-26.jpg" alt="Misa dominical · Templo parroquial" /></div>
+      <div id="b0-st" class="clip scrim-top" data-start="0" data-duration="3" style="z-index:6"></div>
+      <div id="b0-sb" class="clip scrim-bot" data-start="0" data-duration="3" style="z-index:6"></div>
+      <div id="b0-cap" class="clip cap" data-start="0" data-duration="3" style="z-index:7">Misa dominical · Templo parroquial</div>
+      <h2 id="b0-line" class="clip line big" data-start="0" data-duration="3" style="z-index:8"><span class="w b0-w">Tu</span> <span class="w b0-w">parroquia,</span> <span class="w b0-w">también</span> <span class="w b0-w">en</span> <span class="w b0-w">tu</span> <span class="w b0-w">bolsillo.</span></h2>
+      <div id="b1-vp" class="clip vp" data-start="3" data-duration="4" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b1-dev" class="phone" style="left:276px; top:20px"><div class="screen"><img src="assets/app/sectores.jpg" alt="Pantalla Sectores y ermitas de la app" /></div></div></div>
+      <div id="b1-ph" class="clip ph" data-start="3" data-duration="1.65" style="z-index:5"><img id="b1-ph-img" src="assets/photos/m40-5.jpg" alt="Sector 14 · Divina Providencia" /></div>
+      <div id="b1-st" class="clip scrim-top" data-start="3" data-duration="0.9" style="z-index:6"></div>
+      <div id="b1-label" class="clip label" data-start="3" data-duration="4" style="z-index:8;">Sectores y ermitas</div>
+      <h2 id="b1-line" class="clip line" data-start="3" data-duration="4" style="z-index:8;"><span class="w b1-w">Conocé</span> <span class="w b1-w">tu</span> <span class="w b1-w">sector</span> <span class="w b1-w">y</span> <span class="w b1-w">su</span> <span class="w b1-w">ermita.</span></h2>
+      <div id="b2-vp" class="clip vp" data-start="7" data-duration="4" data-layout-allow-overflow data-layout-allow-overlap style="top:470px; z-index:4"><div id="b2-dev" class="phone" style="left:276px; top:20px"><div class="screen"><img src="assets/app/radio.jpg" alt="Pantalla Radio de la app" /></div></div></div>
+      <div id="b2-ph" class="clip ph" data-start="7" data-duration="1.65" style="z-index:5"><img id="b2-ph-img" src="assets/photos/o82-3.jpg" alt="Ministerio de Alabanza Shalom" /></div>
+      <div id="b2-st" class="clip scrim-top" data-start="7" data-duration="0.9" style="z-index:6"></div>
+      <div id="b2-label" class="clip label" data-start="7" data-duration="4" style="z-index:8;">Radio</div>
+      <h2 id="b2-line" class="clip line" data-start="7" data-duration="4" style="z-index:8;"><span class="w b2-w">La</span> <span class="w b2-w">radio</span> <span class="w b2-w">parroquial,</span> <span class="w b2-w">en</span> <span class="w b2-w">vivo.</span></h2>
+      <div id="b3-bg" class="clip endbg" data-start="11" data-duration="4" style="z-index:3"></div>
+      <img id="b3-mark" class="clip end-mark" data-start="11.2" data-duration="3.8" src="assets/app/parroquia-isotipo.svg" alt="Logo de la parroquia" style="top:300px; z-index:8" />
+      <h2 id="b3-name" class="clip end-name" data-start="11" data-duration="4" style="top:572px; font-size:88px; z-index:8">App de la parroquia</h2>
+      <p id="b3-parish" class="clip end-parish" data-start="11" data-duration="4" style="top:690px; z-index:8">Inmaculada Concepción de María · Ciudad Arce</p>
+      <p id="b3-hint" class="clip end-hint" data-start="11" data-duration="4" style="top:790px; z-index:8">Tocá el enlace</p>
+      <p id="b3-url" class="clip end-url" data-start="11" data-duration="4" style="top:1290px; z-index:8">parroquiaciudadarce.org/app</p>
+
+      <audio id="vo-as0" class="clip" src="assets/voice/as0.wav" data-start="0.3" data-duration="2.11" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-as1" class="clip" src="assets/voice/as1.wav" data-start="3.3" data-duration="1.9" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-as2" class="clip" src="assets/voice/as2.wav" data-start="7.3" data-duration="2.2" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-as3" class="clip" src="assets/voice/as3.wav" data-start="11.5" data-duration="1.96" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.6" data-duration="0.57" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.6" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/chime.mp3" data-start="11.2" data-duration="2.5" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/pop.mp3" data-start="12.2" data-duration="0.72" data-track-index="5" data-volume="0.25"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b0-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 3, ease: "none" }, 0);
+      tl.fromTo("#b0-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.3);
+      tl.fromTo(".b0-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 0.25);
+      tl.fromTo("#b1-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.35, ease: "none" }, 3);
+      tl.fromTo("#b1-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 3.2);
+      tl.fromTo(".b1-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 3.3);
+      tl.set("#b1-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 3);
+      tl.to("#b1-ph", { clipPath: "inset(490px 276px 389px 276px round 46px)", duration: 0.55, ease: "power3.inOut" }, 3.8);
+      tl.fromTo("#b1-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 3.8);
+      tl.to("#b1-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 4.35);
+      gsap.set("#b1-dev", { transformOrigin: "50% 0%" });
+      tl.to("#b1-dev", { scale: 1.5, y: -79.8, duration: 0.55, ease: "power2.inOut" }, 4.6);
+      tl.to("#b1-dev", { scale: 3.9, y: -863.4, duration: 0.42, ease: "power3.in" }, 6.58);
+      tl.to(["#b1-label", ".b1-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 6.55);
+      tl.fromTo("#b2-ph-img", { scale: 1.12 }, { scale: 1.02, duration: 1.35, ease: "none" }, 7);
+      tl.fromTo("#b2-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 7.2);
+      tl.fromTo(".b2-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.067 }, 7.3);
+      tl.set("#b2-ph", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, 7);
+      tl.to("#b2-ph", { clipPath: "inset(490px 276px 389px 276px round 46px)", duration: 0.55, ease: "power3.inOut" }, 7.8);
+      tl.fromTo("#b2-dev", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 7.8);
+      tl.to("#b2-ph", { opacity: 0, duration: 0.25, ease: "power1.inOut" }, 8.35);
+      gsap.set("#b2-dev", { transformOrigin: "50% 0%" });
+      tl.to("#b2-dev", { scale: 1.55, y: -300.6, duration: 0.55, ease: "power2.inOut" }, 8.6);
+      tl.to("#b2-dev", { scale: 4.03, y: -1437.5, duration: 0.42, ease: "power3.in" }, 10.58);
+      tl.to(["#b2-label", ".b2-w"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 10.55);
+      tl.fromTo("#b3-hint", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 12);
+      tl.fromTo("#b3-mark", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 11.2);
+      tl.fromTo("#b3-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 11.45);
+      tl.fromTo("#b3-parish", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 11.7);
+      tl.fromTo("#b3-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 12.2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
