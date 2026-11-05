@@ -15,16 +15,16 @@ Todo sale de fotos reales de la página de Facebook y de capturas reales del sit
 
 | Archivo | Formato | Duración | Dónde se publica |
 |---|---|---|---|
-| `web-reel-con-voz.mp4` / `-sin-voz` | 1080×1920 | 44 s | Instagram Reels, Facebook Reels, TikTok |
+| `web-reel-con-voz.mp4` / `-sin-voz` | 1080×1920 | 45 s | Instagram Reels, Facebook Reels, TikTok |
 | `web-historia-con-voz.mp4` / `-sin-voz` | 1080×1920 | 15 s | Historias de Instagram y Facebook, TikTok |
-| `web-facebook-4x5-con-voz.mp4` / `-sin-voz` | 1080×1350 | 51,5 s | Publicación normal de Facebook |
+| `web-facebook-4x5-con-voz.mp4` / `-sin-voz` | 1080×1350 | 53,5 s | Publicación normal de Facebook |
 | `web-portada.jpg` | 1080×1920 | imagen | Portada del reel |
 
 Las piezas web muestran el sitio **en versión de escritorio**: primero la página entera con el menú y después un zoom a la parte que se nombra. Las capturas están en `../capturas-web/escritorio-video/` (1280 px de ancho, tomadas el 1/11/2026).
 
 ## Audio
 
-- **Con voz:** en el reel y el video de Facebook de la app va **la voz del párroco** (grabación del 5/11/2026); en las demás piezas, la voz guía sintética. Todas llevan efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
+- **Con voz:** en el reel y el video de Facebook de la app, y en las tres piezas web, va **la voz del párroco** (grabaciones del 5/11/2026); en la historia de la app sigue la voz guía sintética. Todas llevan efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
 - **Sin voz:** solo efectos, para el audio del párroco. Los tiempos están abajo.
 - Los videos de Facebook llevan **subtítulos quemados** en las dos versiones. Si el párroco cambia las frases, hay que regenerarlos.
 
@@ -36,21 +36,18 @@ La tarjeta final deja libre el espacio debajo de "Tocá el enlace". Ahí va el s
 
 ## Tiempos del guion para el audio del párroco
 
-### Web · reel (44 s)
-| Inicio | Frase |
-|---|---|
-| 0,25 s | ¿Buscás horarios de misa, tu ermita o las próximas actividades? |
-| 4,3 s | Nuestra parroquia vive en veintidós sectores y veinticuatro grupos y ministerios. |
-| 12 s | Ahora, todo está en un solo lugar. |
-| 14,45 s | Consultá los horarios de misa y cómo pedir los sacramentos. |
-| 19,45 s | Encontrá tu sector, su ermita y sus horarios. |
-| 24,45 s | Mirá la agenda de celebraciones y actividades. |
-| 29,45 s | Seguí las noticias, fotos y transmisiones en vivo. |
-| 34,45 s | Y escuchá la radio de la parroquia. |
-| 37,8 s | Visitá parroquia ciudad arce punto org. |
-
-### Web · Facebook 4:5 (51,5 s)
-Mismas frases, en: 0,5 · 5,4 · 12,8 · 16 · 22,5 · 28,5 · 34,5 · 40,5 · 46 s.
+### Web · reel (45 s) y Facebook 4:5 (53,5 s), con la voz del párroco
+| Reel | Facebook | Frase, como la dice el párroco |
+|---|---|---|
+| 0,3 s | 0,5 s | ¿Buscás horarios de misa, tu ermita o las próximas actividades? |
+| 6,3 s | 6,5 s | Nuestra parroquia vive en veintidós sectores y veinticuatro grupos y ministerios. |
+| 13,3 s | 14 s | Ahora está en un solo lugar. |
+| 16,5 s | 17,6 s | Consultá los horarios de misa y cómo pedir los sacramentos. |
+| 21,5 s | 24 s | Encontrá tu sector, tu ermita y sus horarios. |
+| 26,3 s | 30 s | Mirá la agenda de celebraciones y actividades. |
+| 30,9 s | 36 s | Seguí las noticias, fotos y transmisiones en vivo. |
+| 35,7 s | 42 s | Y escuchá la radio de la parroquia. |
+| 39 s | 47,5 s | Visitá parroquiaciudadarce.org. |
 
 ### App · reel (53,5 s) y Facebook 4:5 (63,5 s), con la voz del párroco
 | Reel | Facebook | Frase, como la dice el párroco |
@@ -66,15 +63,15 @@ Mismas frases, en: 0,5 · 5,4 · 12,8 · 16 · 22,5 · 28,5 · 34,5 · 40,5 · 4
 | 37,75 s | 47,8 s | La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo. |
 | 44,67 s | 54,5 s | Escaneá el código, o entrá a parroquiaciudadarce.org/app. |
 
-El texto sale de transcribir la grabación con Whisper (los modelos small y medium coinciden), pero nadie lo comprobó escuchándolo. Los títulos grandes en pantalla siguen el guion original ("¿Cómo enterarte de todo lo que pasa?", "Evangelio del día y Rosario"), así que no dicen exactamente lo mismo que la voz.
+El texto de estas tablas sale de transcribir las grabaciones con Whisper (los modelos small y medium coinciden), pero nadie lo comprobó escuchándolo. Los títulos grandes en pantalla siguen el guion original ("¿Cómo enterarte de todo lo que pasa?", "Evangelio del día y Rosario"), así que no dicen exactamente lo mismo que la voz.
 
 ### Historias (15 s)
-| Inicio | Web | App |
-|---|---|---|
-| 0,3 s | ¿Buscás información de tu parroquia? | Tu parroquia, también en tu bolsillo. |
-| 3,3 s | Horarios de misa y sacramentos. | Conocé tu sector y su ermita. |
-| 7,3 s | Tu sector y su ermita. | Escuchá la radio parroquial, en vivo. |
-| 11,5 s | Todo en parroquia ciudad arce punto org. | Descargá la app. Tocá el enlace. |
+| Web (voz del párroco) | | App (voz sintética) | |
+|---|---|---|---|
+| 0,25 s | ¿Buscás información de tu parroquia? | 0,3 s | Tu parroquia, también en tu bolsillo. |
+| 3,3 s | Horarios de misa y sacramentos. | 3,3 s | Conocé tu sector y su ermita. |
+| 7,2 s | Tu sector y su ermita. | 7,3 s | Escuchá la radio parroquial, en vivo. |
+| 10,65 s | Todo en parroquiaciudadarce.org. | 11,5 s | Descargá la app. Tocá el enlace. |
 
 ## Volver a generar
 
