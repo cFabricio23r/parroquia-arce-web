@@ -54,11 +54,11 @@ const WEB_TEXT = {
 const APP_TEXT = {
   v0: 'En Ciudad Arce, la fe se vive en comunidad.',
   v1: 'Veintidós sectores y veinticuatro grupos que celebran, rezan y sirven juntos.',
-  v2: 'Pero, ¿cómo enterarte de todo lo que pasa?',
+  v2: 'Pero, ¿cómo enterarse de lo que pasa?',
   v3: 'Ahora, toda la parroquia cabe en tu teléfono.',
-  v4: 'Conocé tu sector, su ermita y sus grupos.',
+  v4: 'Conocé tu sector, tu ermita y sus grupos.',
   v5: 'Mirá las misas y actividades de cada mes.',
-  v6: 'Rezá con el Evangelio del día y el Rosario.',
+  v6: 'Rezá con el Evangelio del día y el Santo Rosario.',
   v7: 'Y escuchá la radio de la parroquia, en vivo.',
   v8: 'La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo.',
   v9: 'Escaneá el código, o entrá a parroquiaciudadarce.org/app.',
@@ -149,7 +149,7 @@ const PIECES = {
     voice: { w0: 0.5, w1: 5.4, w2: 12.8, w3: 16, w4: 22.5, w5: 28.5, w6: 34.5, w7: 40.5, w8: 46 },
   },
   'app-feed': {
-    layout: 'feed', duration: 59, subs: APP_TEXT,
+    layout: 'feed', duration: 63.5, subs: APP_TEXT,
     beats: [
       { type: 'photo', start: 0, dur: 5, photo: 'm83-26', cap: 'Misa dominical · Templo parroquial', line: 'Así se vive la fe en Ciudad Arce.', big: true },
       { type: 'montage', start: 5, dur: 9, items: APP_MONTAGE, stats: STATS_APP },
@@ -159,10 +159,10 @@ const PIECES = {
       { type: 'phone', start: 27.5, dur: 7, screen: 'agenda', hold: 1.8 },
       { type: 'phone', start: 34.5, dur: 6.5, screen: 'rezar', hold: 1.8 },
       { type: 'phone', start: 41, dur: 6.5, screen: 'radio', hold: 1.8 },
-      { type: 'statement', start: 47.5, dur: 5, photo: 'm69-1', line: 'La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo.', small: true },
-      { type: 'end', start: 52.5, dur: 6.5, ...APP_END, qr: true },
+      { type: 'statement', start: 47.5, dur: 6.6, photo: 'm69-1', line: 'La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo.', small: true },
+      { type: 'end', start: 54.1, dur: 9.4, ...APP_END, qr: true },
     ],
-    voice: { v0: 0.5, v1: 5.4, v2: 14.3, v3: 17.3, v4: 21, v5: 28, v6: 35, v7: 41.5, v8: 47.9, v9: 53 },
+    voice: { v0: 0.5, v1: 5.4, v2: 14.3, v3: 17.3, v4: 21.1, v5: 28, v6: 35, v7: 41.5, v8: 47.8, v9: 54.5 },
   },
 }
 

@@ -6,9 +6,9 @@ Todo sale de fotos reales de la página de Facebook y de capturas reales del sit
 
 | Archivo | Formato | Duración | Dónde se publica |
 |---|---|---|---|
-| `app-reel-con-voz.mp4` / `-sin-voz` | 1080×1920 | 43 s | Instagram Reels, Facebook Reels, TikTok |
+| `app-reel-con-voz.mp4` / `-sin-voz` | 1080×1920 | 53,5 s | Instagram Reels, Facebook Reels, TikTok |
 | `app-historia-con-voz.mp4` / `-sin-voz` | 1080×1920 | 15 s | Historias de Instagram y Facebook, TikTok |
-| `app-facebook-4x5-con-voz.mp4` / `-sin-voz` | 1080×1350 | 59 s | Publicación normal de Facebook |
+| `app-facebook-4x5-con-voz.mp4` / `-sin-voz` | 1080×1350 | 63,5 s | Publicación normal de Facebook |
 | `app-portada.jpg` | 1080×1920 | imagen | Portada del reel |
 
 ## Web (`web/`)
@@ -24,7 +24,7 @@ Las piezas web muestran el sitio **en versión de escritorio**: primero la pági
 
 ## Audio
 
-- **Con voz:** voz guía y efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
+- **Con voz:** en el reel y el video de Facebook de la app va **la voz del párroco** (grabación del 5/11/2026); en las demás piezas, la voz guía sintética. Todas llevan efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
 - **Sin voz:** solo efectos, para el audio del párroco. Los tiempos están abajo.
 - Los videos de Facebook llevan **subtítulos quemados** en las dos versiones. Si el párroco cambia las frases, hay que regenerarlos.
 
@@ -52,8 +52,21 @@ La tarjeta final deja libre el espacio debajo de "Tocá el enlace". Ahí va el s
 ### Web · Facebook 4:5 (51,5 s)
 Mismas frases, en: 0,5 · 5,4 · 12,8 · 16 · 22,5 · 28,5 · 34,5 · 40,5 · 46 s.
 
-### App · Facebook 4:5 (59 s)
-Frases del reel de la app (`../DECISIONES.md`), en: 0,5 · 5,4 · 14,3 · 17,3 · 21 · 28 · 35 · 41,5 · 47,9 · 53 s.
+### App · reel (53,5 s) y Facebook 4:5 (63,5 s), con la voz del párroco
+| Reel | Facebook | Frase, como la dice el párroco |
+|---|---|---|
+| 0,4 s | 0,5 s | En Ciudad Arce, la fe se vive en comunidad. |
+| 5,4 s | 5,4 s | Veintidós sectores y veinticuatro grupos que celebran, rezan y sirven juntos. |
+| 12,3 s | 14,3 s | Pero, ¿cómo enterarse de lo que pasa? |
+| 15,7 s | 17,3 s | Ahora, toda la parroquia cabe en tu teléfono. |
+| 19,4 s | 21,1 s | Conocé tu sector, tu ermita y sus grupos. |
+| 24,15 s | 28 s | Mirá las misas y actividades de cada mes. |
+| 28,75 s | 35 s | Rezá con el Evangelio del día y el Santo Rosario. |
+| 33,35 s | 41,5 s | Y escuchá la radio de la parroquia, en vivo. |
+| 37,75 s | 47,8 s | La parroquia vive en sus comunidades. Y ahora, también en tu bolsillo. |
+| 44,67 s | 54,5 s | Escaneá el código, o entrá a parroquiaciudadarce.org/app. |
+
+El texto sale de transcribir la grabación con Whisper (los modelos small y medium coinciden), pero nadie lo comprobó escuchándolo. Los títulos grandes en pantalla siguen el guion original ("¿Cómo enterarte de todo lo que pasa?", "Evangelio del día y Rosario"), así que no dicen exactamente lo mismo que la voz.
 
 ### Historias (15 s)
 | Inicio | Web | App |
@@ -67,7 +80,7 @@ Frases del reel de la app (`../DECISIONES.md`), en: 0,5 · 5,4 · 14,3 · 17,3 �
 
 `../piezas-redes/build.cjs` arma los proyectos de `../video-web/` y `../piezas-redes/`. `../piezas-redes/portadas.cjs` arma las portadas.
 
-La voz guía está en `../piezas-redes/voz/`: `node build.cjs voz` desde `../piezas-redes/`.
+La voz guía está en `../piezas-redes/voz/`: `node build.cjs voz` desde `../piezas-redes/`. La voz del párroco para la app está cortada por frase en `../video-comunidad/assets/voice/` (v0–v9), con todas las frases al mismo volumen y los picos limitados.
 
 ## Estado y pendientes
 
