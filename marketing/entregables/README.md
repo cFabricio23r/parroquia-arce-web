@@ -90,5 +90,5 @@ Comprobado en los MP4 finales: tamaño, duración, pista de audio y fotogramas. 
 - **"Aviso de prueba".** Sigue publicado en `/` y `/noticias` del sitio. Estos videos no muestran esas páginas, pero quien entre a la web lo verá; hay que borrarlo en el CMS.
 - **Títulos genéricos en `/actividad`.** "Publicación de la parroquia" alcanza a verse un momento.
 - **Cifras.** 22 sectores y 24 grupos salen de la auditoría del CMS del 6/10/2026; no se volvieron a comprobar.
-- **QR.** No se volvió a escanear; es la misma imagen del reel de la app.
+- **QR.** Desde el 10/11/2026 lleva a la descarga del APK en Google Drive (`drive.google.com/file/d/1n72FHD824vKfBguETJ0Hzivlqr7QMvYN`). Sale solo en el reel y el video de Facebook de la app. Se decodificó por software en la imagen y en el video final, pero no se escaneó con un teléfono. El texto en pantalla y la voz siguen diciendo "parroquiaciudadarce.org/app".
 - **Música.** Ninguna pieza lleva.

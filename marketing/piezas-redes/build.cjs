@@ -327,7 +327,7 @@ function build(piece) {
       html.push(`<h2 id="${id}-name" class="clip end-name" data-start="${t}" data-duration="${b.dur}" style="top:${E.nameTop + shift}px; font-size:${E.nameSize}px; z-index:8">${esc(b.name)}</h2>`)
       html.push(`<p id="${id}-parish" class="clip end-parish" data-start="${t}" data-duration="${b.dur}" style="top:${E.parishTop + shift}px; z-index:8">${esc(b.parish)}</p>`)
       if (b.qr) {
-        html.push(`<div id="${id}-qr" class="clip end-qr" data-start="${t}" data-duration="${b.dur}" style="top:${E.qrTop}px; z-index:8"><img src="assets/app/qr-app.png" alt="Código QR a parroquiaciudadarce.org/app" /></div>`)
+        html.push(`<div id="${id}-qr" class="clip end-qr" data-start="${t}" data-duration="${b.dur}" style="top:${E.qrTop}px; z-index:8"><img src="assets/app/qr-app.png" alt="Código QR para descargar la app" /></div>`)
         js.push(`tl.fromTo("#${id}-qr", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, ${fmt(t + 1.0)});`)
       }
       if (b.sticker) {
