@@ -24,7 +24,7 @@ Las piezas web muestran el sitio **en versión de escritorio**: primero la pági
 
 ## Audio
 
-- **Con voz:** en el reel y el video de Facebook de la app, y en las tres piezas web, va **la voz del párroco** (grabaciones del 5/11/2026); en la historia de la app sigue la voz guía sintética. Todas llevan efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
+- **Con voz:** todas las piezas llevan **la voz del párroco** (grabaciones del 5/11/2026 y, la historia de la app, la del 10/11/2026). Todas llevan efectos. Ninguna versión tiene música, así que esta sirve también como "sin música": se le puede poner un sonido de la biblioteca de cada red al publicar.
 - **Sin voz:** solo efectos, para el audio del párroco. Los tiempos están abajo.
 - Los videos de Facebook llevan **subtítulos quemados** en las dos versiones. Si el párroco cambia las frases, hay que regenerarlos.
 
@@ -66,7 +66,7 @@ La tarjeta final deja libre el espacio debajo de "Tocá el enlace". Ahí va el s
 El texto de estas tablas sale de transcribir las grabaciones con Whisper (los modelos small y medium coinciden), pero nadie lo comprobó escuchándolo. Los títulos grandes en pantalla siguen el guion original ("¿Cómo enterarte de todo lo que pasa?", "Evangelio del día y Rosario"), así que no dicen exactamente lo mismo que la voz.
 
 ### Historias (15 s)
-| Web (voz del párroco) | | App (voz sintética) | |
+| Web | | App | |
 |---|---|---|---|
 | 0,25 s | ¿Buscás información de tu parroquia? | 0,3 s | Tu parroquia, también en tu bolsillo. |
 | 3,3 s | Horarios de misa y sacramentos. | 3,3 s | Conocé tu sector y su ermita. |
