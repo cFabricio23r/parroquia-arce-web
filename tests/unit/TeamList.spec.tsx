@@ -35,6 +35,14 @@ describe('TeamList', () => {
     expect(screen.getByAltText('Ana sonriendo')).toBeDefined()
   })
 
+  it('carga las fotos diferido', () => {
+    const photo = { id: 1, alt: 'Ana sonriendo', url: '/ana.jpg', updatedAt: '', createdAt: '' } as Media
+    render(<TeamList members={[{ name: 'Ana Morales', photo }]} />)
+    const img = screen.getByAltText('Ana sonriendo')
+    expect(img.getAttribute('loading')).toBe('lazy')
+    expect(img.getAttribute('decoding')).toBe('async')
+  })
+
   it('no renderiza nada si no hay integrantes', () => {
     const { container } = render(<TeamList members={[]} />)
     expect(container.firstChild).toBeNull()

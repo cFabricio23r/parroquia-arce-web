@@ -12,7 +12,7 @@ export function LeadCard({ item }: { item: News }) {
     >
       {/* Imagen de fondo (o gradiente) */}
       <div className="absolute inset-0">
-        <MediaImage cover={item.cover} />
+        <MediaImage cover={item.cover} eager />
       </div>
       {/* Overlay oscuro — ds.css:3 */}
       <div

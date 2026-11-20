@@ -5,6 +5,12 @@ import { assistant, biography, priest } from './clergy-fixtures'
 import type { Media } from '@/payload-types'
 
 describe('ClergyProfiles', () => {
+  it('carga enseguida solo el primer retrato, que queda arriba de /sacerdotes', () => {
+    const second = { ...priest, id: 'auxiliar' as const, photo: { ...(priest.photo as Media), id: 11, alt: 'Segundo retrato' } }
+    render(<ClergyProfiles profiles={[priest, second]} />)
+    expect(screen.getByAltText('Retrato de prueba').getAttribute('loading')).toBe('eager')
+    expect(screen.getByAltText('Segundo retrato').getAttribute('loading')).toBe('lazy')
+  })
   it('orienta a Contacto cuando no hay información publicada', () => {
     render(<ClergyProfiles profiles={[]} />)
     expect(screen.getByText(/Pronto compartiremos/)).toBeTruthy()

@@ -8,7 +8,7 @@ export function ClergyProfiles({ profiles }: { profiles: ClergyProfile[] }) {
   return (
     <Container>
       {profiles.length ? (
-        profiles.map((profile) => {
+        profiles.map((profile, index) => {
           const photo = getClergyPhoto(profile.photo)
           return (
             <article
@@ -21,7 +21,7 @@ export function ClergyProfiles({ profiles }: { profiles: ClergyProfile[] }) {
               >
                 {photo && (
                   <div className="aspect-[3/4] w-full max-w-[320px] overflow-hidden rounded-lg">
-                    <MediaImage cover={photo} className="object-top" />
+                    <MediaImage cover={photo} className="object-top" eager={index === 0} />
                   </div>
                 )}
                 <div className="min-w-0 max-w-[720px]">

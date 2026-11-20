@@ -45,6 +45,8 @@ export function TeamList({
           <img
             src={photo.url as string}
             alt={photo.alt}
+            loading="lazy"
+            decoding="async"
             className="h-10 w-10 shrink-0 rounded-full object-cover"
           />
         )}

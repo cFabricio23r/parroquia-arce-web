@@ -28,6 +28,8 @@ export function PhotoGallery({ images }: { images?: (number | Media)[] | null })
                 <img
                   src={img.url as string}
                   alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
