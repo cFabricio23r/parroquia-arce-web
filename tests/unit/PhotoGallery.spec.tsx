@@ -38,6 +38,13 @@ describe('PhotoGallery', () => {
     expect(container.firstChild).toBeNull()
   })
 
+  it('carga las fotos diferido', () => {
+    render(<PhotoGallery images={[media(1, 'Una foto')]} />)
+    const img = screen.getByAltText('Una foto')
+    expect(img.getAttribute('loading')).toBe('lazy')
+    expect(img.getAttribute('decoding')).toBe('async')
+  })
+
   it('no renderiza nada si images es null', () => {
     const { container } = render(<PhotoGallery images={null} />)
     expect(container.firstChild).toBeNull()

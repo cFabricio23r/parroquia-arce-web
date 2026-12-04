@@ -11,9 +11,12 @@ import type { Media } from '@/payload-types'
 export function MediaImage({
   cover,
   className = '',
+  eager = false,
 }: {
   cover?: number | Media | null
   className?: string
+  /** Portada arriba de la página: carga enseguida. El resto, diferido. */
+  eager?: boolean
 }) {
   const isPopulated = typeof cover === 'object' && cover !== null && !!cover.url
 
@@ -23,6 +26,8 @@ export function MediaImage({
       <img
         src={cover.url as string}
         alt={cover.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
         className={`h-full w-full object-cover ${className}`}
       />
     )

@@ -7,6 +7,8 @@ export const Media: CollectionConfig = {
   labels: { singular: 'Archivo', plural: 'Imágenes y archivos' },
   admin: {
     group: 'Contenido',
+    description:
+      'Las fotos se achican solas a 2560 px para que la web cargue rápido. Si la necesitás en alta (lona, afiche), guardá el original en tu equipo.',
   },
   access: {
     read: anyone,
@@ -37,5 +39,9 @@ export const Media: CollectionConfig = {
       admin: { description: 'Fotógrafo o fuente, si corresponde.' },
     },
   ],
-  upload: true,
+  // Achica el original al subirlo (sharp, solo imágenes). Una foto de cámara de
+  // 11 MB servida entera se comió el Cached Egress de Supabase (2026-11).
+  upload: {
+    resizeOptions: { width: 2560, height: 2560, fit: 'inside', withoutEnlargement: true },
+  },
 }
