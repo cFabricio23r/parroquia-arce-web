@@ -15,20 +15,20 @@
     #claim-dim { position: absolute; inset: 0; background: #051733; opacity: 0.62; }
   </style>
   <div id="root" data-composition-id="claim" data-width="1080" data-height="1920">
-    <div id="claim-ph" class="clip ph" data-start="0" data-duration="4.2"><img id="claim-img" src="assets/photos/m30.jpg" alt="Comunidad del Sector 8 reunida" /></div>
-    <div id="claim-dimwrap" class="clip" data-start="0" data-duration="4.2" style="position:absolute;inset:0"><div id="claim-dim"></div></div>
-    <h2 id="claim-a" class="clip" data-start="0" data-duration="4.2"><span class="w claim-aw">La</span> <span class="w claim-aw">parroquia</span> <span class="w claim-aw">vive</span> <span class="w claim-aw">en</span> <span class="w claim-aw">sus</span> <span class="w claim-aw">comunidades.</span></h2>
-    <p id="claim-b" class="clip" data-start="0" data-duration="4.2"><span class="w claim-bw">Y</span> <span class="w claim-bw">ahora,</span> <span class="w claim-bw">también</span> <span class="w claim-bw">en</span> <span class="w claim-bw">tu</span> <span class="w claim-bw">bolsillo.</span></p>
-    <div id="claim-cap" class="clip cap" data-start="0" data-duration="4.2">Sector 8 · Las Cruces</div>
+    <div id="claim-ph" class="clip ph" data-start="0" data-duration="6.72"><img id="claim-img" src="assets/photos/m69-1.jpg" alt="Fachada del templo decorada con la comunidad reunida" /></div>
+    <div id="claim-dimwrap" class="clip" data-start="0" data-duration="6.72" style="position:absolute;inset:0"><div id="claim-dim"></div></div>
+    <h2 id="claim-a" class="clip" data-start="0" data-duration="6.72"><span class="w claim-aw">La</span> <span class="w claim-aw">parroquia</span> <span class="w claim-aw">vive</span> <span class="w claim-aw">en</span> <span class="w claim-aw">sus</span> <span class="w claim-aw">comunidades.</span></h2>
+    <p id="claim-b" class="clip" data-start="0" data-duration="6.72"><span class="w claim-bw">Y</span> <span class="w claim-bw">ahora,</span> <span class="w claim-bw">también</span> <span class="w claim-bw">en</span> <span class="w claim-bw">tu</span> <span class="w claim-bw">bolsillo.</span></p>
+    <div id="claim-cap" class="clip cap" data-start="0" data-duration="6.72">Templo parroquial</div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#claim-img", { scale: 1.1, xPercent: 3 }, { scale: 1.0, xPercent: 0, duration: 4.2, ease: "none" }, 0);
-      tl.fromTo("#claim-img", { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0);
-      tl.fromTo(".claim-aw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.08 }, 0.25);
-      tl.fromTo(".claim-bw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power3.out", stagger: 0.08 }, 2.0);
-      tl.to([".claim-aw", ".claim-bw", "#claim-cap"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in", stagger: 0.02 }, 3.8);
+      tl.fromTo("#claim-img", { scale: 1.1, xPercent: 3 }, { scale: 1.0, xPercent: 0, duration: 6.72, ease: "none" }, 0);
+      tl.fromTo("#claim-img", { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo(".claim-aw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.208, ease: "power3.out", stagger: 0.128 }, 0.4);
+      tl.fromTo(".claim-bw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.208, ease: "power3.out", stagger: 0.128 }, 3.2);
+      tl.to([".claim-aw", ".claim-bw", "#claim-cap"], { opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power2.in", stagger: 0.032 }, 6.08);
       window.__timelines["claim"] = tl;
     })();
   </script>
