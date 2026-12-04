@@ -53,3 +53,13 @@ node_modules/
 .vercel
 .env*
 /.yarn/
+
+# Marketing: video renders, voice recordings and source photos stay on disk,
+# out of git (too heavy for the repo, and the repo is public).
+marketing/**/*.mp4
+marketing/**/*.mov
+marketing/**/*.wav
+marketing/**/*.m4a
+marketing/**/*.mp3
+marketing/fotos-facebook/
+marketing/revision/
