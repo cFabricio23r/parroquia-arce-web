@@ -60,7 +60,7 @@ export async function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-[30ch] text-[15px] leading-relaxed">
-              Una comunidad de fe para encontrarnos, servir y caminar juntos.
+              Una comunidad católica que sigue a Jesucristo y comparte la fe con amor y servicio.
             </p>
             {channels.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Redes y canales oficiales">

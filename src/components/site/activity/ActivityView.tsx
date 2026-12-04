@@ -25,8 +25,8 @@ export function ActivityView({
             La vida de la parroquia
           </h1>
           <p className="mt-4 max-w-xl leading-relaxed text-muted">
-            Celebraciones, encuentros y pequeños momentos que nos unen. Conocé lo más reciente y
-            volvé a recorrer la historia de nuestra comunidad.
+            Celebraciones, encuentros y momentos de servicio en los que compartimos nuestra fe en
+            Jesucristo. Conocé lo más reciente de nuestras comunidades.
           </p>
         </Container>
       </section>

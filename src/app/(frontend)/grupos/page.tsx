@@ -24,7 +24,7 @@ export default async function GruposPage() {
         crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Grupos y ministerios' }]}
         title="Grupos y"
         emphasis="ministerios"
-        lead="Espacios para servir, formarse y crecer en fe junto a otros. Encuentra la comunidad donde poner tus dones al servicio de la parroquia."
+        lead="Espacios para conocer más a Jesús, crecer en la fe y poner nuestros dones al servicio de los demás. Encontrá dónde participar en la vida parroquial."
       />
 
       <section className="py-[clamp(36px,6vw,72px)]">

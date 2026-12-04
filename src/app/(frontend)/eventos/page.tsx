@@ -92,7 +92,7 @@ export default async function EventosPage() {
         crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Eventos' }]}
         title="Agenda"
         emphasis="parroquial"
-        lead="Una agenda unificada para que cada sector, grupo y comunidad pueda participar mejor en la vida de la parroquia."
+        lead="Encuentros para celebrar la fe, formarnos y servir juntos. Conocé las próximas actividades de nuestra parroquia."
       />
 
       <section className="py-[clamp(36px,6vw,72px)]">

@@ -250,11 +250,11 @@ export default async function HomePage() {
               {heroLocation}
             </span>
             <h1 className="text-balance font-display text-[clamp(38px,5vw,64px)] font-medium leading-[1.03] tracking-[-.02em] text-white [text-shadow:0_2px_20px_rgba(5,23,51,.45)]">
-              {hero?.title || 'Una comunidad de fe, abierta a tu familia'}
+              {hero?.title || 'Una casa abierta para vivir la fe en comunidad.'}
             </h1>
             <p className="mt-[18px] max-w-[52ch] text-[clamp(16px,1.4vw,18.5px)] leading-[1.6] text-[#e9f1fb]/90">
               {hero?.subtitle ||
-                'Misa, sacramentos, radio parroquial y la vida de nuestros sectores y grupos. Un lugar para encontrarnos, servir y caminar juntos.'}
+                'Somos la Parroquia Inmaculada Concepción de María en Ciudad Arce: una comunidad católica que sigue a Jesucristo, celebra los sacramentos y comparte el Evangelio con amor y servicio.'}
             </p>
             {/* Sin horarios cargados el CTA de misas desaparece; para que el hero
                 no quede con un solo boton debil, el secundario promueve a ambar. */}
@@ -432,7 +432,7 @@ export default async function HomePage() {
               Sumate a la <em className="italic text-blue">vida parroquial</em>
             </h2>
             <p className="mt-3 text-[18px] text-muted">
-              Encontrá tu sector más cercano, sumate a un grupo y caminá con la comunidad.
+              Encontrá tu sector, participá en un grupo y crecé en la fe siguiendo a Jesús en comunidad.
             </p>
           </Reveal>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
@@ -508,8 +508,8 @@ export default async function HomePage() {
               Radio <em className="italic text-sky-light">parroquial</em>
             </h2>
             <p className="mt-3 max-w-[46ch] text-[18px] text-[#B6C6DD]">
-              Un canal de evangelización para escuchar en vivo, compartir avisos y acompañar la vida
-              de la comunidad.
+              Una compañía para vivir la fe cada día, con música católica y la programación de nuestra
+              parroquia.
             </p>
           </Reveal>
           <Reveal>
@@ -600,7 +600,7 @@ export default async function HomePage() {
               <SectionHead
                 title="Celebrar juntos"
                 emphasis="durante la semana"
-                lead="Los horarios y accesos pastorales que la comunidad busca más seguido, siempre a mano."
+                lead="La Eucaristía y los sacramentos alimentan nuestra vida cristiana. Consultá los horarios de las celebraciones y la información para prepararte."
               />
             </Reveal>
             <div

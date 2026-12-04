@@ -14,7 +14,7 @@ export default async function SacerdotesPage() {
         crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Nuestros sacerdotes' }]}
         title="Nuestros"
         emphasis="sacerdotes"
-        lead="Conocé su vocación, su historia y el camino que los une a nuestra comunidad parroquial."
+        lead="Conocé a los sacerdotes que acompañan a nuestra comunidad en la celebración de los sacramentos, el anuncio del Evangelio y la vida pastoral."
       />
       <ClergyProfiles profiles={profiles} />
     </>
