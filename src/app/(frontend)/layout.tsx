@@ -8,6 +8,7 @@ import { Footer } from '@/components/site/Footer'
 import { RadioProvider } from '@/components/site/radio/RadioProvider'
 import { LiveWidget } from '@/components/site/social/LiveWidget'
 import { deriveSchedule } from '@/lib/parish-schedule'
+import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site-url'
 import './globals.css'
 
 const display = Newsreader({
@@ -51,8 +52,18 @@ export async function generateMetadata(): Promise<Metadata> {
       default: 'Parroquia Inmaculada Concepción de María — Ciudad Arce',
       template: '%s · Parroquia Inmaculada Concepción de María',
     },
-    description:
-      'Parroquia Inmaculada Concepción de María, Ciudad Arce: horarios, sectores, grupos, eventos, radio parroquial y noticias.',
+    description: SITE_DESCRIPTION,
+    metadataBase: new URL(SITE_URL),
+    // Vista previa al compartir por WhatsApp o Facebook. La imagen sale de
+    // opengraph-image.tsx en esta misma carpeta.
+    openGraph: {
+      type: 'website',
+      locale: 'es_SV',
+      siteName: 'Parroquia Inmaculada Concepción de María · Ciudad Arce',
+      title: 'Parroquia Inmaculada Concepción de María · Ciudad Arce',
+      description: SITE_DESCRIPTION,
+    },
+    twitter: { card: 'summary_large_image' },
     ...(faviconUrl ? { icons: { icon: faviconUrl } } : {}),
   }
 }
@@ -81,7 +92,12 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         {/* El provider envuelve todo el chrome: el <audio> vive aca y sobrevive
             los cambios de ruta, asi la radio no se corta al navegar. */}
         <RadioProvider available={radioLive} streamUrl={radioStreamUrl}>
-          <Header channels={channels} radioLive={radioLive} brand={isotipo} hasSchedule={hasMisas} />
+          <Header
+            channels={channels}
+            radioLive={radioLive}
+            brand={isotipo}
+            hasSchedule={hasMisas}
+          />
           <main>{children}</main>
           <Footer />
           <LiveWidget />

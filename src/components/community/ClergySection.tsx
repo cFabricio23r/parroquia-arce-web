@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
 import { SectionHead } from '@/components/site/SectionHead'
 import { MediaImage } from '@/components/news/MediaImage'
-import { getClergyPhoto, type ClergyProfile } from '@/lib/clergy'
+import { getClergyPhoto, hasBiographyContent, type ClergyProfile } from '@/lib/clergy'
 
 export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
   if (!profiles.length) return null
@@ -37,13 +37,16 @@ export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
                   <p className="mb-6 mt-4 max-w-full whitespace-pre-line break-words leading-[1.65] text-muted">
                     {profile.summary}
                   </p>
-                  <Link
-                    href={`/sacerdotes#${profile.id}`}
-                    aria-label={`Conocer la historia de ${profile.name}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
-                  >
-                    Conocer su historia <span aria-hidden="true">→</span>
-                  </Link>
+                  {/* Sin historia cargada, el enlace llevaria a la misma frase. */}
+                  {hasBiographyContent(profile.biography) && (
+                    <Link
+                      href={`/sacerdotes#${profile.id}`}
+                      aria-label={`Conocer la historia de ${profile.name}`}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+                    >
+                      Conocer su historia <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </div>
               </article>
             )

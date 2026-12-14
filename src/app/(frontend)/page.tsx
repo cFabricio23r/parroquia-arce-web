@@ -26,8 +26,15 @@ import { currentReflection, getReflections } from '@/lib/reflections'
 import { ReflectionFeature } from '@/components/reflections/ReflectionFeature'
 import { SponsorStrip } from '@/components/sponsors/SponsorStrip'
 import { getActiveSponsors } from '@/lib/sponsors'
+import { LOGO_URL, SITE_URL } from '@/lib/site-url'
+import { FACEBOOK_PAGE, YOUTUBE_CHANNEL } from '@/lib/social-live'
 
-export const metadata: Metadata = { title: 'Inicio' }
+export const metadata: Metadata = {
+  // absolute: el titulo de la portada es lo que Google muestra como nombre del
+  // sitio; "Inicio" solo no le dice nada a nadie.
+  title: { absolute: 'Parroquia Inmaculada Concepción de María · Ciudad Arce' },
+  alternates: { canonical: '/' },
+}
 export const revalidate = 300
 
 // Home. Misas y sacramentos salen del global `contact` y NO tienen respaldo
@@ -38,6 +45,22 @@ export const revalidate = 300
 //
 // La radio ya NO es la excepcion a esa regla: se le quito el fallback editorial
 // de shows y el "ahora" falso. Ver 2026-07-21-radio-emisora-en-vivo-design.
+
+// Datos estructurados para Google: solo lo que la web ya publica.
+const parishJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  name: 'Parroquia Inmaculada Concepción de María',
+  url: SITE_URL,
+  logo: LOGO_URL,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Ciudad Arce',
+    addressRegion: 'La Libertad',
+    addressCountry: 'SV',
+  },
+  sameAs: [FACEBOOK_PAGE, YOUTUBE_CHANNEL],
+}
 
 type Variant = 'blue' | 'sky' | 'amber'
 
@@ -241,6 +264,10 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(parishJsonLd) }}
+      />
       {/* HERO — full-bleed (edge to edge); el contenido se alinea al container */}
       <HeroSlider images={heroImages}>
         <Container>
@@ -432,7 +459,8 @@ export default async function HomePage() {
               Sumate a la <em className="italic text-blue">vida parroquial</em>
             </h2>
             <p className="mt-3 text-[18px] text-muted">
-              Encontrá tu sector, participá en un grupo y crecé en la fe siguiendo a Jesús en comunidad.
+              Encontrá tu sector, participá en un grupo y crecé en la fe siguiendo a Jesús en
+              comunidad.
             </p>
           </Reveal>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
@@ -508,8 +536,8 @@ export default async function HomePage() {
               Radio <em className="italic text-sky-light">parroquial</em>
             </h2>
             <p className="mt-3 max-w-[46ch] text-[18px] text-[#B6C6DD]">
-              Una compañía para vivir la fe cada día, con música católica y la programación de nuestra
-              parroquia.
+              Una compañía para vivir la fe cada día, con música católica y la programación de
+              nuestra parroquia.
             </p>
           </Reveal>
           <Reveal>
