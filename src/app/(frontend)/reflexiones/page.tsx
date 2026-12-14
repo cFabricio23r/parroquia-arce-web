@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Container } from '@/components/ui/Container'
@@ -6,7 +7,12 @@ import { PreacherBadge } from '@/components/reflections/PreacherBadge'
 import { ReflectionListItem } from '@/components/reflections/ReflectionListItem'
 import { currentReflection, getReflections, weekRangeLabel } from '@/lib/reflections'
 
-export const metadata: Metadata = { title: 'Reflexiones' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Reflexiones',
+  description:
+    'Reflexiones y predicaciones de la Parroquia Inmaculada Concepción de María en Ciudad Arce para acompañar tu semana.',
+  path: '/reflexiones',
+})
 export const revalidate = 300
 
 const PAGE_SIZE = 12

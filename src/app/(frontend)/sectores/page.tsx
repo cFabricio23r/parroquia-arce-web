@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
@@ -9,7 +10,12 @@ import { Reveal } from '@/components/news/Reveal'
 import { Icon } from '@/components/ui/Icon'
 import { MapLink } from '@/components/community/MapLink'
 
-export const metadata: Metadata = { title: 'Sectores y ermitas' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Sectores y ermitas',
+  description:
+    'Los sectores y ermitas de la Parroquia Inmaculada Concepción de María en Ciudad Arce, La Libertad: patronos, apóstoles, grupos y fiestas de cada comunidad.',
+  path: '/sectores',
+})
 export const revalidate = 300
 
 export default async function SectoresPage() {

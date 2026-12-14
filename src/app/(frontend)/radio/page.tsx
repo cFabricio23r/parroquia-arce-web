@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
@@ -10,7 +11,12 @@ import { RadioHero } from '@/components/site/radio/RadioHero'
 import { RadioSchedule } from '@/components/site/radio/RadioSchedule'
 import { isValidTime, toRadioProgramView } from '@/lib/radio-schedule'
 
-export const metadata: Metadata = { title: 'Radio parroquial' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Radio parroquial',
+  description:
+    'Escuchá en vivo la radio de la Parroquia Inmaculada Concepción de María de Ciudad Arce y consultá su programación de cada día.',
+  path: '/radio',
+})
 export const revalidate = 300
 
 // El "ahora" y el "a continuacion" NO se calculan aca: con revalidate=300 el HTML

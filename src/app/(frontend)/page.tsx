@@ -28,6 +28,8 @@ import { SponsorStrip } from '@/components/sponsors/SponsorStrip'
 import { getActiveSponsors } from '@/lib/sponsors'
 import { LOGO_URL, SITE_URL } from '@/lib/site-url'
 import { FACEBOOK_PAGE, YOUTUBE_CHANNEL } from '@/lib/social-live'
+import { optimizedUrl } from '@/lib/image'
+import { absoluteUrl, jsonLdString } from '@/lib/seo'
 
 export const metadata: Metadata = {
   // absolute: el titulo de la portada es lo que Google muestra como nombre del
@@ -46,20 +48,37 @@ export const revalidate = 300
 // La radio ya NO es la excepcion a esa regla: se le quito el fallback editorial
 // de shows y el "ahora" falso. Ver 2026-07-21-radio-emisora-en-vivo-design.
 
-// Datos estructurados para Google: solo lo que la web ya publica.
-const parishJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Church',
-  name: 'Parroquia Inmaculada Concepción de María',
-  url: SITE_URL,
-  logo: LOGO_URL,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Ciudad Arce',
-    addressRegion: 'La Libertad',
-    addressCountry: 'SV',
-  },
-  sameAs: [FACEBOOK_PAGE, YOUTUBE_CHANNEL],
+// Datos estructurados para Google: solo lo que la web ya publica. Las redes y
+// el mapa salen del global `contact`; calle y telefono se agregan aca cuando
+// la parroquia los cargue (hoy no estan en el CMS y no se inventan).
+function parishJsonLd(
+  contact: { mapUrl?: string | null; channels?: { url?: string | null }[] | null },
+  heroImage: string | null,
+) {
+  const sameAs = Array.from(
+    new Set([
+      FACEBOOK_PAGE,
+      YOUTUBE_CHANNEL,
+      ...(contact.channels ?? []).map((c) => c.url).filter((u): u is string => !!u),
+    ]),
+  )
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Church',
+    name: 'Parroquia Inmaculada Concepción de María',
+    alternateName: 'Parroquia de Ciudad Arce',
+    url: SITE_URL,
+    logo: LOGO_URL,
+    ...(heroImage ? { image: absoluteUrl(optimizedUrl(heroImage, 1200)) } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Ciudad Arce',
+      addressRegion: 'La Libertad',
+      addressCountry: 'SV',
+    },
+    ...(contact.mapUrl ? { hasMap: contact.mapUrl } : {}),
+    sameAs,
+  }
 }
 
 type Variant = 'blue' | 'sky' | 'amber'
@@ -266,7 +285,9 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(parishJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(parishJsonLd(contactGlobal, heroImages[0]?.url ?? null)),
+        }}
       />
       {/* HERO — full-bleed (edge to edge); el contenido se alinea al container */}
       <HeroSlider images={heroImages}>

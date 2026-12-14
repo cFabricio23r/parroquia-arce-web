@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { eventDescription, eventJsonLd, isPastEvent, jsonLdString, pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -41,7 +42,14 @@ export async function generateMetadata({
   const { slug } = await params
   const item = await getEvento(slug)
   if (!item) return { title: 'Evento no encontrado' }
-  return { title: item.title }
+  return pageMetadata({
+    title: item.title,
+    description: eventDescription(item),
+    path: `/eventos/${item.slug}`,
+    image: item.cover,
+    // La pagina sigue abierta, pero un evento que ya paso no se ofrece a Google.
+    noindex: isPastEvent(item),
+  })
 }
 
 export default async function EventoDetalle({ params }: { params: Promise<{ slug: string }> }) {
@@ -59,6 +67,12 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
 
   return (
     <article>
+      {!isPastEvent(item) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(eventJsonLd(item)) }}
+        />
+      )}
       <section
         className="border-b border-line-soft"
         style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}

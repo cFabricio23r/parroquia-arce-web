@@ -1,0 +1,157 @@
+import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site-url'
+import { optimizedUrl } from '@/lib/image'
+import { hasRichText } from '@/lib/rich-text'
+import { svDate, svTime } from '@/lib/sv-date'
+
+/**
+ * Metadatos de cada pagina para Google y para la vista previa al compartir.
+ *
+ * Next.js reemplaza el objeto `openGraph` entero cuando una pagina define el
+ * suyo, y si no lo define hereda el del layout. Por eso antes todas las paginas
+ * se compartian por WhatsApp con el titulo y la descripcion de la portada, y
+ * ninguna salvo la portada tenia direccion canonica. `pageMetadata` arma las
+ * tres cosas juntas para que no se desalineen.
+ */
+
+export const PARISH_NAME = 'Parroquia Inmaculada Concepción de María'
+const SITE_NAME = `${PARISH_NAME} · Ciudad Arce`
+
+type ImageLike = { url?: string | null; alt?: string | null } | number | null | undefined
+
+/** Recorta a ~160 caracteres sin cortar una palabra a la mitad. */
+export function clampDescription(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max - 1)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:·-]+$/, '')}…`
+}
+
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  noindex = false,
+  ogType = 'website',
+}: {
+  /** Titulo corto: el layout le agrega " · Parroquia Inmaculada Concepción de María". */
+  title: string
+  description: string
+  /** Ruta desde la raiz, ej. "/horarios". */
+  path: string
+  /** Foto propia de la pagina (portada del sector, del evento...). */
+  image?: ImageLike
+  /** Paginas casi vacias: que Google no las muestre, pero que siga los enlaces. */
+  noindex?: boolean
+  ogType?: 'website' | 'article'
+}): Metadata {
+  const desc = clampDescription(description)
+  const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
+  const img = image && typeof image === 'object' && image.url ? image : null
+  return {
+    title,
+    description: desc,
+    alternates: { canonical: path },
+    openGraph: {
+      type: ogType,
+      locale: 'es_SV',
+      siteName: SITE_NAME,
+      title: `${title} · ${SITE_NAME}`,
+      description: desc,
+      url,
+      // Sin foto propia queda la imagen general de opengraph-image.tsx.
+      ...(img
+        ? {
+            images: [
+              { url: optimizedUrl(img.url as string, 1200), width: 1200, alt: img.alt ?? title },
+            ],
+          }
+        : {}),
+    },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+  }
+}
+
+/**
+ * Un sector o grupo sin descripcion ni historia publica solo "Pronto habrá más
+ * información". Esas paginas no se ofrecen a Google (noindex y fuera del mapa
+ * del sitio) hasta que tengan texto; en cuanto se carga, vuelven solas.
+ */
+export function hasBodyText(doc: { description?: unknown; history?: unknown }): boolean {
+  return hasRichText(doc.description) || hasRichText(doc.history)
+}
+
+type EventLike = {
+  title: string
+  slug?: string | null
+  startsAt: string
+  endsAt?: string | null
+  locationName?: string | null
+  cover?: ImageLike
+}
+
+/**
+ * Un evento ya paso cuando termino (o empezo, si no tiene fin) antes de hoy.
+ * Las paginas de eventos pasados siguen abiertas para quien tenga el enlace,
+ * pero salen del mapa del sitio y de Google: son 2 lineas y ya no le sirven a
+ * nadie que busque.
+ */
+export function isPastEvent(event: Pick<EventLike, 'startsAt' | 'endsAt'>, now = new Date()) {
+  const end = new Date(event.endsAt || event.startsAt)
+  // Un dia de gracia: el evento de anoche sigue valiendo hoy.
+  return end.getTime() < now.getTime() - 24 * 60 * 60 * 1000
+}
+
+/** "Santa Misa de Nochebuena: jueves 24 de diciembre de 2026, 8:00 p. m., en Templo parroquial." */
+export function eventDescription(event: EventLike): string {
+  const fecha = svDate(event.startsAt, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+  const hora = event.endsAt
+    ? `de ${svTime(event.startsAt)} a ${svTime(event.endsAt)}`
+    : svTime(event.startsAt)
+  const lugar = event.locationName ? `, en ${event.locationName}` : ''
+  return `${event.title}: ${fecha}, ${hora}${lugar}. ${PARISH_NAME}, Ciudad Arce.`
+}
+
+/** Datos estructurados de un evento proximo, para que Google lo muestre con fecha y lugar. */
+export function eventJsonLd(event: EventLike) {
+  const img = event.cover && typeof event.cover === 'object' && event.cover.url ? event.cover : null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.title,
+    description: eventDescription(event),
+    startDate: event.startsAt,
+    ...(event.endsAt ? { endDate: event.endsAt } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    url: `${SITE_URL}/eventos/${event.slug}`,
+    location: {
+      '@type': 'Place',
+      name: event.locationName || PARISH_NAME,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Ciudad Arce',
+        addressRegion: 'La Libertad',
+        addressCountry: 'SV',
+      },
+    },
+    organizer: { '@type': 'Organization', name: PARISH_NAME, url: SITE_URL },
+    ...(img ? { image: [absoluteUrl(optimizedUrl(img.url as string, 1200))] } : {}),
+  }
+}
+
+export function absoluteUrl(url: string): string {
+  return url.startsWith('/') ? `${SITE_URL}${url}` : url
+}
+
+/** JSON-LD listo para <script type="application/ld+json">, sin romper el HTML. */
+export function jsonLdString(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}

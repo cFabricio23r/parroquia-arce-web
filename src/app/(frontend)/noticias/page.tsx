@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import type { News } from '@/payload-types'
@@ -8,9 +9,12 @@ import { LeadCard } from '@/components/news/LeadCard'
 import { MiniNews } from '@/components/news/MiniNews'
 import { FormationCard } from '@/components/news/FormationCard'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Noticias y formación',
-}
+  description:
+    'Avisos, noticias y recursos de formación de la Parroquia Inmaculada Concepción de María en Ciudad Arce, La Libertad.',
+  path: '/noticias',
+})
 
 // ISR: la web casi no golpea Postgres.
 export const revalidate = 300

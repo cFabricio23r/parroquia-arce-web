@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import { Icon } from '@/components/ui/Icon'
@@ -12,7 +13,12 @@ import { Reveal } from '@/components/news/Reveal'
 import { svDate, svParts, svStartOfToday, svTime } from '@/lib/sv-date'
 import { eventTypeLabel } from '@/lib/event-types'
 
-export const metadata: Metadata = { title: 'Agenda parroquial' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Agenda parroquial',
+  description:
+    'Próximas actividades de la Parroquia Inmaculada Concepción de María en Ciudad Arce: misas especiales, fiestas patronales, novenas y encuentros de los sectores.',
+  path: '/eventos',
+})
 export const revalidate = 300
 
 const MESES = [

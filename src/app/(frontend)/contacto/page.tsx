@@ -1,5 +1,6 @@
 import { channelDescription } from '@/lib/contact-channels'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { Container } from '@/components/ui/Container'
@@ -9,8 +10,16 @@ import { SocialIcon } from '@/components/ui/SocialIcon'
 import { Icon } from '@/components/ui/Icon'
 import { Button } from '@/components/ui/Button'
 
-export const metadata: Metadata = { title: 'Contacto' }
-export const dynamic = 'force-dynamic'
+export const metadata: Metadata = pageMetadata({
+  title: 'Contacto',
+  description:
+    'Cómo comunicarte con la Parroquia Inmaculada Concepción de María de Ciudad Arce, La Libertad: redes sociales, ubicación en el mapa y horario de la oficina parroquial.',
+  path: '/contacto',
+})
+// Se regenera cada minuto: un cambio en /admin se ve en menos de un minuto sin
+// nuevo deploy, y mientras tanto la pagina sale de cache (antes se armaba en
+// cada visita, sin cache, y tardaba mas en cargar).
+export const revalidate = 60
 const PLATFORM_META: Record<string, { label: string; description: string; color: string }> = {
   whatsapp: {
     label: 'WhatsApp oficial',

@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/site/PageHero'
 import { ClergyProfiles } from '@/components/community/ClergyProfiles'
 import { getClergyProfiles } from '@/lib/get-clergy'
 
-export const metadata: Metadata = { title: 'Nuestros sacerdotes' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Nuestros sacerdotes',
+  description:
+    'Los sacerdotes de la Parroquia Inmaculada Concepción de María en Ciudad Arce, que acompañan los sacramentos y la vida pastoral de la comunidad.',
+  path: '/sacerdotes',
+})
 export const dynamic = 'force-dynamic'
 
 export default async function SacerdotesPage() {

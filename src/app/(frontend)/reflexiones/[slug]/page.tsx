@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
@@ -25,7 +26,13 @@ export async function generateMetadata({
   const { slug } = await params
   const r = await getReflectionBySlug(slug)
   if (!r) return { title: 'Reflexión no encontrada' }
-  return { title: r.title, description: r.quote ?? r.title }
+  return pageMetadata({
+    title: r.title,
+    description:
+      r.quote || `${r.title}. Reflexión de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
+    path: `/reflexiones/${slug}`,
+    ogType: 'article',
+  })
 }
 
 export default async function ReflexionDetalle({

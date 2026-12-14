@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -40,7 +41,14 @@ export async function generateMetadata({
   const { slug } = await params
   const item = await getNoticia(slug)
   if (!item) return { title: 'Noticia no encontrada' }
-  return { title: item.title, description: item.excerpt ?? undefined }
+  return pageMetadata({
+    title: item.title,
+    description:
+      item.excerpt || `${item.title}. Noticias de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
+    path: `/noticias/${item.slug}`,
+    image: item.cover,
+    ogType: 'article',
+  })
 }
 
 export default async function NoticiaDetalle({ params }: { params: Promise<{ slug: string }> }) {

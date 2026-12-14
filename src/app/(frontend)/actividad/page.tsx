@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { getActivityPage } from '@/lib/activity-server'
 import { ActivityView } from '@/components/site/activity/ActivityView'
 import { getPayload } from 'payload'
@@ -7,10 +8,12 @@ import { activeNotice } from '@/lib/activity-notice'
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Actividad parroquial',
-  description: 'Celebraciones, encuentros y publicaciones de nuestra comunidad parroquial.',
-}
+  description:
+    'Celebraciones, encuentros y publicaciones recientes de la comunidad de la Parroquia Inmaculada Concepción de María en Ciudad Arce.',
+  path: '/actividad',
+})
 
 export default async function ActivityPage() {
   const [initial, activity] = await Promise.all([

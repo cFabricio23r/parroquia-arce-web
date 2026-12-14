@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { hasBodyText, pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -54,7 +55,16 @@ export async function generateMetadata({
   const { slug } = await params
   const item = await getGrupo(slug)
   if (!item) return { title: 'Grupo no encontrado' }
-  return { title: item.name, description: item.summary ?? undefined }
+  return pageMetadata({
+    title: item.name,
+    description:
+      item.summary ||
+      `${item.name}, grupo de la Parroquia Inmaculada Concepción de María en Ciudad Arce.`,
+    path: `/grupos/${item.slug}`,
+    image: item.cover,
+    // Igual que los sectores: sin texto propio no se ofrece a Google.
+    noindex: !hasBodyText(item),
+  })
 }
 
 export default async function GrupoDetalle({ params }: { params: Promise<{ slug: string }> }) {

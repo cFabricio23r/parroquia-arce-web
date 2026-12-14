@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { hasBodyText, pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -65,7 +66,18 @@ export async function generateMetadata({
   const { slug } = await params
   const item = await getSector(slug)
   if (!item) return { title: 'Sector no encontrado' }
-  return { title: item.name, description: item.summary ?? undefined }
+  const hasText = hasBodyText(item)
+  return pageMetadata({
+    title: item.name,
+    description:
+      item.summary ||
+      `${item.name}: comunidad de la Parroquia Inmaculada Concepción de María en Ciudad Arce.`,
+    path: `/sectores/${item.slug}`,
+    image: item.cover,
+    // Sin descripcion ni historia la pagina solo dice "Pronto habrá más
+    // información": queda fuera de Google hasta que se cargue el texto.
+    noindex: !hasText,
+  })
 }
 
 export default async function SectorDetalle({ params }: { params: Promise<{ slug: string }> }) {

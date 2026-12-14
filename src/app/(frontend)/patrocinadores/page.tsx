@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { Container } from '@/components/ui/Container'
 import { PageHero } from '@/components/site/PageHero'
 import { Reveal } from '@/components/news/Reveal'
@@ -9,7 +10,12 @@ import { getActiveSponsors } from '@/lib/sponsors'
 export const revalidate = 300
 
 export function generateMetadata(): Metadata {
-  return { title: 'Patrocinadores' }
+  return pageMetadata({
+    title: 'Patrocinadores',
+    description:
+      'Negocios de la comunidad que sostienen cada mes la página de la Parroquia Inmaculada Concepción de María en Ciudad Arce.',
+    path: '/patrocinadores',
+  })
 }
 
 export default async function PatrocinadoresPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { Container } from '@/components/ui/Container'
@@ -6,7 +7,12 @@ import { PageHero } from '@/components/site/PageHero'
 import { Reveal } from '@/components/news/Reveal'
 import { GroupCard } from '@/components/community/GroupCard'
 
-export const metadata: Metadata = { title: 'Grupos y ministerios' }
+export const metadata: Metadata = pageMetadata({
+  title: 'Grupos y ministerios',
+  description:
+    'Grupos, movimientos, comisiones y ministerios de la Parroquia Inmaculada Concepción de María en Ciudad Arce: encontrá dónde participar en la vida parroquial.',
+  path: '/grupos',
+})
 export const revalidate = 300
 
 export default async function GruposPage() {
