@@ -61,14 +61,11 @@ export function pageMetadata({
       title: `${title} · ${SITE_NAME}`,
       description: desc,
       url,
-      // Sin foto propia queda la imagen general de opengraph-image.tsx.
-      ...(img
-        ? {
-            images: [
-              { url: optimizedUrl(img.url as string, 1200), width: 1200, alt: img.alt ?? title },
-            ],
-          }
-        : {}),
+      // Sin foto propia se usa la imagen general de opengraph-image.tsx. Hay que
+      // nombrarla: al definir openGraph aqui, Next ya no hereda la del padre.
+      images: img
+        ? [{ url: optimizedUrl(img.url as string, 1200), width: 1200, alt: img.alt ?? title }]
+        : [{ url: '/opengraph-image', width: 1200, height: 630, alt: SITE_NAME }],
     },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
