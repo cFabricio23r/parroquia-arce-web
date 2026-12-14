@@ -1,6 +1,7 @@
 import type { Group } from '@/payload-types'
 import { formatFeastDate } from '@/lib/months'
 import { SidebarCard } from './SidebarCard'
+import { responsiveImg } from '@/lib/image'
 
 type Feast = { name: string; day?: number | null; month?: string | null; id?: string | null }
 
@@ -34,8 +35,10 @@ export function PatronCard({
         <div className="mb-4 overflow-hidden rounded-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={image.url as string}
+            {...responsiveImg(image.url as string, { sizes: '360px', max: 640 })}
             alt={image.alt}
+            loading="lazy"
+            decoding="async"
             className="max-h-[180px] w-full object-contain"
           />
           {imageCredit && <p className="mt-2 break-words text-[12px] text-muted">{imageCredit}</p>}

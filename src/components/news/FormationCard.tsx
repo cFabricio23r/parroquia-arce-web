@@ -11,7 +11,7 @@ export function FormationCard({ item }: { item: Formation }) {
       className="group flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-transform duration-200 hover:-translate-y-0.5"
     >
       <div className="relative h-[160px]">
-        <MediaImage cover={item.cover} />
+        <MediaImage cover={item.cover} sizes="(max-width: 768px) 100vw, 400px" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <Badge variant={audienceVariant(item.audience)} className="self-start">

@@ -1,4 +1,5 @@
 import type { SponsorView } from '@/lib/sponsors'
+import { fixedImg } from '@/lib/image'
 
 const linkBase =
   'inline-flex min-h-11 items-center gap-2 rounded-pill px-4 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue [transition:background_.2s,color_.2s]'
@@ -15,7 +16,7 @@ export function SponsorCard({ sponsor }: { sponsor: SponsorView }) {
             recorte ni deformar. Una caja grid con h-full dejaba que la imagen la desbordara. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={logo.url}
+          {...fixedImg(logo.url, 256)}
           alt={logo.alt}
           className="h-24 w-24 flex-none rounded-md border border-line-soft bg-white object-contain p-1"
           loading="lazy"

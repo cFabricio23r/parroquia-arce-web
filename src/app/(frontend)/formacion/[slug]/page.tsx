@@ -89,7 +89,7 @@ export default async function FormacionDetalle({ params }: { params: Promise<{ s
       {item.cover && typeof item.cover === 'object' && (
         <Container>
           <div className="mt-10 overflow-hidden rounded-xl [aspect-ratio:16/8] max-[600px]:[aspect-ratio:16/10]">
-            <MediaImage cover={item.cover} eager />
+            <MediaImage cover={item.cover} eager sizes="(max-width: 1200px) 100vw, 1200px" />
           </div>
         </Container>
       )}

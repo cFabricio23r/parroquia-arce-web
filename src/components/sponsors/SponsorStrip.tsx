@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
 import type { SponsorView } from '@/lib/sponsors'
+import { fixedImg } from '@/lib/image'
 
 /** Franja de gratitud al final de la portada. Sin patrocinadores activos no se renderiza. */
 export function SponsorStrip({ sponsors }: { sponsors: SponsorView[] }) {
@@ -42,7 +43,7 @@ export function SponsorStrip({ sponsors }: { sponsors: SponsorView[] }) {
                     alt vacío: el nombre visible ya nombra el enlace; con el alt se leería dos veces. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={s.logo.url}
+                  {...fixedImg(s.logo.url, 384)}
                   alt=""
                   className="aspect-square w-full rounded-md object-contain"
                   loading="lazy"

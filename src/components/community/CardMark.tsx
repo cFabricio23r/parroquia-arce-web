@@ -1,5 +1,6 @@
 import type { Media } from '@/payload-types'
 import type { Variant } from '@/components/ui/Badge'
+import { fixedImg } from '@/lib/image'
 
 /**
  * Solo el FONDO sale de los tintes de `Badge` (ds.css:132-135). La letra va
@@ -39,8 +40,8 @@ const tints: Record<Variant, string> = {
  * ("asdasdad.jpeg"), y un lector de pantalla los anunciaba antes del nombre real
  * del grupo. Corregir esos textos en /admin sigue haciendo falta igual.
  *
- * Se usa <img> normal y no next/image, igual que `MediaImage`, para no configurar
- * remotePatterns con el dominio de Supabase.
+ * Se usa <img> normal y no next/image, igual que `MediaImage`; la imagen pasa
+ * achicada por el optimizador (src/lib/image.ts).
  */
 export function CardMark({
   logo,
@@ -57,7 +58,7 @@ export function CardMark({
     return (
       <div className="flex h-[46px] w-[46px] flex-none items-center justify-center overflow-hidden rounded-md">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img.url as string} alt="" className="h-full w-full object-contain" />
+        <img {...fixedImg(img.url as string, 96)} alt="" loading="lazy" className="h-full w-full object-contain" />
       </div>
     )
   }

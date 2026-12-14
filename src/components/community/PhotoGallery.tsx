@@ -1,4 +1,5 @@
 import type { Media } from '@/payload-types'
+import { responsiveImg } from '@/lib/image'
 
 /**
  * Grilla de fotos. Sin lightbox a proposito (YAGNI) — se agrega si lo piden.
@@ -26,7 +27,10 @@ export function PhotoGallery({ images }: { images?: (number | Media)[] | null })
               <div className="overflow-hidden rounded-xl [aspect-ratio:4/3]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={img.url as string}
+                  {...responsiveImg(img.url as string, {
+                    sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
+                    max: 1200,
+                  })}
                   alt={img.alt}
                   loading="lazy"
                   decoding="async"

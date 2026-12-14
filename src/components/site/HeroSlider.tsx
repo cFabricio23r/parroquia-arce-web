@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState, type ReactNode } from 'react'
+import { responsiveImg } from '@/lib/image'
 export type HeroImage = { url: string; alt: string }
 export function HeroSlider({ images, children }: { images: HeroImage[]; children: ReactNode }) {
   const [active, setActive] = useState(0)
@@ -26,13 +27,19 @@ export function HeroSlider({ images, children }: { images: HeroImage[]; children
     >
       {images.length ? (
         images.map((img, i) => (
-          <div
+          // <img> con srcSet y no background-image: asi el celular baja una foto
+          // de ~1200 px y no el original de 4000 px (2 MB).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             key={img.url + i}
+            {...responsiveImg(img.url, { sizes: '100vw' })}
+            alt={i === active ? img.alt : ''}
             aria-hidden={i !== active}
-            role="img"
-            aria-label={i === active ? img.alt : undefined}
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-700 motion-reduce:transition-none"
-            style={{ backgroundImage: `url(${img.url})`, opacity: i === active ? 1 : 0 }}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 ? 'high' : undefined}
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none"
+            style={{ opacity: i === active ? 1 : 0 }}
           />
         ))
       ) : (

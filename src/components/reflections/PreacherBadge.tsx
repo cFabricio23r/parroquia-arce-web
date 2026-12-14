@@ -1,4 +1,5 @@
 import React from 'react'
+import { fixedImg } from '@/lib/image'
 
 const TITLES = new Set(['hno.', 'hna.', 'fr.', 'hno', 'hna', 'fr'])
 
@@ -36,7 +37,7 @@ export function PreacherBadge({
     <div className={lg ? 'flex flex-col items-start gap-4' : 'flex items-center gap-3'}>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo.url} alt={photo.alt} className={`${avatar} rounded-full object-cover`} />
+        <img {...fixedImg(photo.url, lg ? 256 : 96)} alt={photo.alt} className={`${avatar} rounded-full object-cover`} />
       ) : (
         <span
           aria-hidden="true"

@@ -2,6 +2,7 @@ import type { Chapel } from '@/payload-types'
 import { formatFeastDate } from '@/lib/months'
 import { ContactLinks, hasContact } from './ContactLinks'
 import { MapLink, hasLocation } from './MapLink'
+import { responsiveImg } from '@/lib/image'
 
 /**
  * Una ermita dentro de la pagina de su sector. No hay ruta propia
@@ -23,7 +24,13 @@ export function ChapelCard({ chapel }: { chapel: Chapel }) {
       {cover && (
         <div className="[aspect-ratio:16/7]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cover.url as string} alt={cover.alt} className="h-full w-full object-cover" />
+          <img
+            {...responsiveImg(cover.url as string, { sizes: '(max-width: 768px) 100vw, 50vw', max: 1200 })}
+            alt={cover.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
         </div>
       )}
       <div className="p-6">

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useParishClock } from './useParishClock'
+import { fixedImg } from '@/lib/image'
 import {
   formatTime12h,
   groupByDay,
@@ -71,8 +72,9 @@ export function RadioSchedule({ programs }: { programs: RadioProgramView[] }) {
                   {program.cover && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={program.cover.url}
+                      {...fixedImg(program.cover.url, 96)}
                       alt={program.cover.alt}
+                      loading="lazy"
                       className="h-10 w-10 flex-none rounded-[8px] object-cover"
                     />
                   )}

@@ -24,7 +24,11 @@ export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
               >
                 {photo && (
                   <div className="aspect-[4/3] overflow-hidden">
-                    <MediaImage cover={photo} className="object-[50%_25%]" />
+                    <MediaImage
+                      cover={photo}
+                      className="object-[50%_25%]"
+                      sizes="(max-width: 768px) 100vw, 600px"
+                    />
                   </div>
                 )}
                 <div className="flex flex-col items-start p-6 sm:p-8">

@@ -1,4 +1,5 @@
 import type { Media } from '@/payload-types'
+import { fixedImg } from '@/lib/image'
 
 export type TeamMember = {
   name?: string | null
@@ -16,8 +17,8 @@ export type TeamMember = {
  * completo, que es lo unico legible cuando el sector cargo 13. `list` sigue
  * siendo el default para no tocar `/grupos/[slug]`.
  *
- * Se usa <img> normal y no next/image, igual que MediaImage, para no configurar
- * remotePatterns con el dominio de Supabase.
+ * Se usa <img> normal y no next/image, igual que MediaImage; la foto pasa
+ * achicada por el optimizador (src/lib/image.ts).
  */
 export function TeamList({
   members,
@@ -43,7 +44,7 @@ export function TeamList({
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={photo.url as string}
+            {...fixedImg(photo.url as string, 96)}
             alt={photo.alt}
             loading="lazy"
             decoding="async"

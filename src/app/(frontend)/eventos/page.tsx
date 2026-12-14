@@ -121,7 +121,7 @@ export default async function EventosPage() {
                     className="group relative mb-[38px] flex min-h-[220px] sm:min-h-[300px] flex-col justify-end overflow-hidden rounded-xl p-6 text-white sm:p-9 shadow-md"
                   >
                     <div className="absolute inset-0">
-                      <MediaImage cover={featured.cover} eager />
+                      <MediaImage cover={featured.cover} eager sizes="(max-width: 1200px) 100vw, 1200px" />
                     </div>
                     <div
                       className="absolute inset-0"

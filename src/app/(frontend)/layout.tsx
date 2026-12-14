@@ -9,6 +9,7 @@ import { RadioProvider } from '@/components/site/radio/RadioProvider'
 import { LiveWidget } from '@/components/site/social/LiveWidget'
 import { deriveSchedule } from '@/lib/parish-schedule'
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site-url'
+import { optimizedUrl } from '@/lib/image'
 import './globals.css'
 
 const display = Newsreader({
@@ -64,7 +65,8 @@ export async function generateMetadata(): Promise<Metadata> {
       description: SITE_DESCRIPTION,
     },
     twitter: { card: 'summary_large_image' },
-    ...(faviconUrl ? { icons: { icon: faviconUrl } } : {}),
+    // El isotipo subido pesa 500 KB; como favicon basta una version de 96 px.
+    ...(faviconUrl ? { icons: { icon: optimizedUrl(faviconUrl, 96) } } : {}),
   }
 }
 

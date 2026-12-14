@@ -16,6 +16,7 @@ import { ChapelCard } from '@/components/community/ChapelCard'
 import { SectorGroups } from '@/components/community/SectorGroups'
 import { PatronCard } from '@/components/community/PatronCard'
 import { pickGroupBody } from '@/lib/group-body'
+import { fixedImg, responsiveImg } from '@/lib/image'
 
 export const revalidate = 300
 
@@ -95,8 +96,9 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={cover.url as string}
+              {...responsiveImg(cover.url as string, { sizes: '100vw' })}
               alt={cover.alt}
+              fetchPriority="high"
               className="absolute inset-0 -z-10 h-full w-full object-cover"
             />
             {/* DOS capas, no una, y la de abajo es una BANDA anclada al pie —
@@ -178,7 +180,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
               {item.logo && typeof item.logo === 'object' && item.logo.url && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={item.logo.url}
+                  {...fixedImg(item.logo.url, 128)}
                   alt={item.logo.alt}
                   className="h-16 w-16 shrink-0 object-contain max-[600px]:h-12 max-[600px]:w-12"
                 />
@@ -241,8 +243,13 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
                   <div className="overflow-hidden rounded-xl [aspect-ratio:16/10]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={item.groupPhoto.url}
+                      {...responsiveImg(item.groupPhoto.url, {
+                        sizes: '(max-width: 980px) 100vw, 760px',
+                        max: 1200,
+                      })}
                       alt={item.groupPhoto.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   </div>

@@ -52,7 +52,7 @@ export default async function SectoresPage() {
                       }
                     >
                       {typeof s.cover === 'object' && s.cover?.url && (
-                        <MediaImage cover={s.cover} />
+                        <MediaImage cover={s.cover} sizes="(max-width: 768px) 100vw, 400px" />
                       )}
                       {s.number != null && (
                         <span
