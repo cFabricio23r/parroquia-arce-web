@@ -54,7 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       default: 'Parroquia Inmaculada Concepción de María — Ciudad Arce',
-      template: '%s · Parroquia Inmaculada Concepción de María',
+      // Corto y con el municipio: asi el titulo entra completo en Google.
+      template: '%s · Parroquia de Ciudad Arce',
     },
     description: SITE_DESCRIPTION,
     metadataBase: new URL(SITE_URL),

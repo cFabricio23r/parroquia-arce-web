@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
 
 type Crumb = { label: string; href?: string }
 
@@ -23,6 +24,10 @@ export function PageHero({
       className="border-b border-line-soft"
       style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd(crumbs)) }}
+      />
       <Container>
         <div className="pb-8 pt-8 sm:pb-12 sm:pt-[54px]">
           <div className="mb-[18px] flex items-center gap-[9px] text-[13.5px] text-muted">

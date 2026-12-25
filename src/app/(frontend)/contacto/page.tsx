@@ -1,6 +1,7 @@
 import { channelDescription } from '@/lib/contact-channels'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
+import { PARISH_PHONE, PARISH_PHONE_INTL } from '@/lib/site-url'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { Container } from '@/components/ui/Container'
@@ -13,7 +14,7 @@ import { Button } from '@/components/ui/Button'
 export const metadata: Metadata = pageMetadata({
   title: 'Contacto',
   description:
-    'Cómo comunicarte con la Parroquia Inmaculada Concepción de María de Ciudad Arce, La Libertad: redes sociales, ubicación en el mapa y horario de la oficina parroquial.',
+    'Cómo comunicarte con la Parroquia Inmaculada Concepción de María de Ciudad Arce: teléfono, redes sociales, ubicación en el mapa y horario de la oficina.',
   path: '/contacto',
 })
 // Se regenera cada minuto: un cambio en /admin se ve en menos de un minuto sin
@@ -72,6 +73,12 @@ export default async function ContactoPage() {
                       {contact.address}
                     </p>
                   )}
+                  <p className="mb-5 text-muted">
+                    Teléfono:{' '}
+                    <a href={`tel:${PARISH_PHONE_INTL}`} className="font-semibold text-blue">
+                      {PARISH_PHONE}
+                    </a>
+                  </p>
                   {contact.mapUrl && (
                     <Button href={contact.mapUrl} variant="soft">
                       Ver ubicación en el mapa

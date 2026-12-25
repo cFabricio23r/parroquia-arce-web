@@ -42,6 +42,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const payload = await getPayload({ config: await config })
+    // Los horarios y el contacto cambian desde /admin: Google vuelve a leerlos
+    // cuando ve una fecha nueva.
+    const contact = await payload.findGlobal({ slug: 'contact', depth: 0 })
+    if (contact.updatedAt) {
+      for (const entry of entries) {
+        if (/\/(horarios|contacto)$/.test(entry.url)) entry.lastModified = new Date(contact.updatedAt)
+      }
+    }
     for (const [collection, base] of DYNAMIC) {
       const res = await payload.find({
         collection,

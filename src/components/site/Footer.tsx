@@ -9,6 +9,7 @@ import { getClergyProfiles } from '@/lib/get-clergy'
 import { getActiveSponsors } from '@/lib/sponsors'
 import { getReflections } from '@/lib/reflections'
 import { SocialIcon } from '@/components/ui/SocialIcon'
+import { PARISH_PHONE, PARISH_PHONE_INTL } from '@/lib/site-url'
 import { Mark } from './Mark'
 
 const PLATFORM_LABEL: Record<string, string> = {
@@ -109,6 +110,12 @@ export async function Footer() {
               Encontranos
             </h2>
             <p className="whitespace-pre-line text-[15px] leading-relaxed">{address}</p>
+            <a
+              href={`tel:${PARISH_PHONE_INTL}`}
+              className="mt-1 flex min-h-11 w-fit items-center text-[15px] underline-offset-4 hover:text-white hover:underline"
+            >
+              Teléfono: {PARISH_PHONE}
+            </a>
             {contact.mapUrl && (
               <a
                 href={contact.mapUrl}

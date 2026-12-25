@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { optimizedUrl, responsiveImg, SUPABASE_MEDIA_PREFIX } from '@/lib/image'
 import {
+  breadcrumbJsonLd,
   clampDescription,
   eventDescription,
   eventJsonLd,
   hasBodyText,
   isPastEvent,
   pageMetadata,
+  parishJsonLd,
+  sectorDescription,
+  websiteJsonLd,
 } from '@/lib/seo'
 
 const photo = `${SUPABASE_MEDIA_PREFIX}_U0A0556.jpg`
@@ -85,5 +89,43 @@ describe('seo', () => {
     expect(ld.startDate).toBe('2026-12-25T02:00:00Z')
     expect(ld.location.name).toBe('Templo parroquial')
     expect(ld.url).toBe('https://www.parroquiaciudadarce.org/eventos/nochebuena')
+  })
+
+  it('la descripcion de un sector nombra la ermita y Ciudad Arce', () => {
+    expect(
+      sectorDescription({
+        name: 'Sector 22, Ciudad Obrera',
+        summary: 'Sector 22, Ciudad Obrera. Patrono: San José Obrero.',
+        chapelName: 'Ermita San José',
+      }),
+    ).toBe('Sector 22, Ciudad Obrera. Patrono: San José Obrero. Ermita San José. Parroquia de Ciudad Arce.')
+    // La ermita que ya esta en el texto no se repite.
+    expect(
+      sectorDescription({
+        name: 'Sector 12, Cantón La Reforma',
+        summary: 'Sector 12, Cantón La Reforma. Patrono: San Antonio de Padua.',
+        chapelName: 'San Antonio de Padua',
+      }),
+    ).toBe('Sector 12, Cantón La Reforma. Patrono: San Antonio de Padua. Parroquia de Ciudad Arce.')
+    expect(sectorDescription({ name: 'Sector 2' })).toBe('Sector 2. Parroquia de Ciudad Arce.')
+  })
+
+  it('los datos de la parroquia llevan nombre, telefono y redes sin repetir', () => {
+    const ld = parishJsonLd({
+      mapUrl: 'https://maps.app.goo.gl/x',
+      channels: [{ url: 'https://www.facebook.com/InmaculadaConcepcionDeMariaCiudadArce' }],
+    })
+    expect(ld.telephone).toBe('+50325640714')
+    expect(ld.sameAs).toHaveLength(2)
+    expect(websiteJsonLd().name).toBe('Parroquia de Ciudad Arce')
+    expect(websiteJsonLd().publisher['@id']).toBe(ld['@id'])
+  })
+
+  it('la ruta de navegacion lleva posiciones y enlaces completos', () => {
+    const ld = breadcrumbJsonLd([{ label: 'Inicio', href: '/' }, { label: 'Contacto' }])
+    expect(ld.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.parroquiaciudadarce.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Contacto' },
+    ])
   })
 })

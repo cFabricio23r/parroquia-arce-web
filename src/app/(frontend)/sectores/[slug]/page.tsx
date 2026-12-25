@@ -1,5 +1,11 @@
 import type { Metadata } from 'next'
-import { hasBodyText, pageMetadata } from '@/lib/seo'
+import {
+  breadcrumbJsonLd,
+  hasBodyText,
+  jsonLdString,
+  pageMetadata,
+  sectorDescription,
+} from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -69,9 +75,7 @@ export async function generateMetadata({
   const hasText = hasBodyText(item)
   return pageMetadata({
     title: item.name,
-    description:
-      item.summary ||
-      `${item.name}: comunidad de la Parroquia Inmaculada Concepción de María en Ciudad Arce.`,
+    description: sectorDescription(item),
     path: `/sectores/${item.slug}`,
     image: item.cover,
     // Sin descripcion ni historia la pagina solo dice "Pronto habrá más
@@ -103,6 +107,18 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
 
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { label: 'Inicio', href: '/' },
+              { label: 'Sectores y ermitas', href: '/sectores' },
+              { label: item.name },
+            ]),
+          ),
+        }}
+      />
       <section className="relative isolate overflow-hidden border-b border-line-soft">
         {cover ? (
           <>

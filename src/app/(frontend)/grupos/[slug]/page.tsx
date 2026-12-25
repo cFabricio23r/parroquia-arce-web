@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { hasBodyText, pageMetadata } from '@/lib/seo'
+import { breadcrumbJsonLd, hasBodyText, jsonLdString, pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -78,6 +78,18 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
 
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { label: 'Inicio', href: '/' },
+              { label: 'Grupos y ministerios', href: '/grupos' },
+              { label: item.name },
+            ]),
+          ),
+        }}
+      />
       <section
         className="border-b border-line-soft"
         style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}

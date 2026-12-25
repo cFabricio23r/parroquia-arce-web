@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/site-url'
+import { LOGO_URL, PARISH_PHONE_INTL, SITE_URL } from '@/lib/site-url'
+import { FACEBOOK_PAGE, YOUTUBE_CHANNEL } from '@/lib/social-live'
 import { optimizedUrl } from '@/lib/image'
 import { hasRichText } from '@/lib/rich-text'
 import { svDate, svTime } from '@/lib/sv-date'
@@ -15,6 +16,8 @@ import { svDate, svTime } from '@/lib/sv-date'
  */
 
 export const PARISH_NAME = 'Parroquia Inmaculada Concepción de María'
+/** Como la llama la gente (y como se llama su pagina de Facebook). */
+export const PARISH_SHORT_NAME = 'Parroquia de Ciudad Arce'
 const SITE_NAME = `${PARISH_NAME} · Ciudad Arce`
 
 type ImageLike = { url?: string | null; alt?: string | null } | number | null | undefined
@@ -36,7 +39,7 @@ export function pageMetadata({
   noindex = false,
   ogType = 'website',
 }: {
-  /** Titulo corto: el layout le agrega " · Parroquia Inmaculada Concepción de María". */
+  /** Titulo corto: el layout le agrega " · Parroquia de Ciudad Arce". */
   title: string
   description: string
   /** Ruta desde la raiz, ej. "/horarios". */
@@ -78,6 +81,26 @@ export function pageMetadata({
  */
 export function hasBodyText(doc: { description?: unknown; history?: unknown }): boolean {
   return hasRichText(doc.description) || hasRichText(doc.history)
+}
+
+/**
+ * Descripcion de un sector para Google. Muchos resumenes solo dicen "Sector 22,
+ * Ciudad Obrera. Patrono: San José Obrero.": se completa con la ermita y con la
+ * parroquia y el municipio, que es lo que la gente escribe al buscar.
+ */
+export function sectorDescription(sector: {
+  name: string
+  summary?: string | null
+  chapelName?: string | null
+}): string {
+  const base = (sector.summary?.trim() || sector.name).replace(/[.\s]+$/, '')
+  const chapel = sector.chapelName?.trim()
+  const parts = [base]
+  if (chapel && !`${sector.name} ${base}`.includes(chapel)) {
+    parts.push(/^(ermita|casa|capilla)\b/i.test(chapel) ? chapel : `Ermita ${chapel}`)
+  }
+  if (!base.includes('Ciudad Arce')) parts.push(PARISH_SHORT_NAME)
+  return `${parts.join('. ')}.`
 }
 
 type EventLike = {
@@ -141,6 +164,72 @@ export function eventJsonLd(event: EventLike) {
     },
     organizer: { '@type': 'Organization', name: PARISH_NAME, url: SITE_URL },
     ...(img ? { image: [absoluteUrl(optimizedUrl(img.url as string, 1200))] } : {}),
+  }
+}
+
+/**
+ * Datos estructurados de la parroquia: solo lo que la web ya publica. Las redes
+ * y el mapa salen del global `contact`. La calle se agrega cuando la parroquia
+ * la confirme; no se inventa.
+ */
+export function parishJsonLd(
+  contact: { mapUrl?: string | null; channels?: { url?: string | null }[] | null },
+  heroImage?: string | null,
+) {
+  const sameAs = Array.from(
+    new Set([
+      FACEBOOK_PAGE,
+      YOUTUBE_CHANNEL,
+      ...(contact.channels ?? []).map((c) => c.url).filter((u): u is string => !!u),
+    ]),
+  )
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CatholicChurch',
+    '@id': `${SITE_URL}/#parroquia`,
+    name: PARISH_NAME,
+    alternateName: PARISH_SHORT_NAME,
+    url: SITE_URL,
+    logo: LOGO_URL,
+    telephone: PARISH_PHONE_INTL,
+    ...(heroImage ? { image: absoluteUrl(optimizedUrl(heroImage, 1200)) } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Ciudad Arce',
+      addressRegion: 'La Libertad',
+      addressCountry: 'SV',
+    },
+    // El templo, segun el enlace de Google Maps que la parroquia tiene en /admin.
+    geo: { '@type': 'GeoCoordinates', latitude: 13.8421636, longitude: -89.446543 },
+    ...(contact.mapUrl ? { hasMap: contact.mapUrl } : {}),
+    sameAs,
+  }
+}
+
+/** Nombre del sitio en los resultados de Google (hoy muestra solo "Ciudad Arce"). */
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: PARISH_SHORT_NAME,
+    alternateName: [PARISH_NAME, 'parroquiaciudadarce.org'],
+    url: `${SITE_URL}/`,
+    inLanguage: 'es',
+    publisher: { '@id': `${SITE_URL}/#parroquia` },
+  }
+}
+
+/** Ruta "Inicio > Sectores > ..." para que Google la muestre bajo el titulo. */
+export function breadcrumbJsonLd(crumbs: { label: string; href?: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: `${SITE_URL}${c.href}` } : {}),
+    })),
   }
 }
 
