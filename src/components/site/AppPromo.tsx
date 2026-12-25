@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/news/Reveal'
+import { PhoneMockup } from '@/components/site/app/PhoneMockup'
 import type { AppDownload } from '@/lib/app-download'
 
 /**
@@ -14,8 +15,8 @@ export function AppPromo({ download }: { download: AppDownload }) {
   return (
     <section aria-labelledby="app-promo-titulo" className="py-[clamp(28px,4vw,44px)]">
       <Container>
-        <Reveal className="flex flex-col gap-5 rounded-xl bg-blue-soft p-[clamp(22px,3vw,36px)] sm:flex-row sm:items-center sm:justify-between">
-          <div>
+        <Reveal className="grid gap-6 overflow-hidden rounded-xl bg-blue-soft px-[clamp(22px,3vw,48px)] pt-[clamp(26px,3vw,44px)] sm:grid-cols-[1.4fr_1fr] sm:items-end">
+          <div className="sm:self-center sm:pb-[clamp(26px,3vw,44px)]">
             <h2
               id="app-promo-titulo"
               className="font-display text-[clamp(24px,2.8vw,32px)] font-medium leading-[1.1]"
@@ -29,10 +30,18 @@ export function AppPromo({ download }: { download: AppDownload }) {
             <p className="mt-1 text-[14px] font-semibold text-muted">
               Próximamente en Google Play y App Store.
             </p>
+            <Button href="/app" className="mt-5">
+              Descargá la app
+            </Button>
           </div>
-          <Button href="/app" className="shrink-0">
-            Descargá la app
-          </Button>
+          {/* La pantalla real, cortada abajo: se entiende de un vistazo que es una app. */}
+          <div className="h-[300px] overflow-hidden sm:h-[340px]">
+            <PhoneMockup
+              src="/img/app/inicio.jpg"
+              alt="Pantalla de inicio de la app: Evangelio del día, próxima misa y la radio."
+              className="mx-auto w-[230px]"
+            />
+          </div>
         </Reveal>
       </Container>
     </section>

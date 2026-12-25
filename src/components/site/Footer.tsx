@@ -7,6 +7,7 @@ import { deriveSchedule } from '@/lib/parish-schedule'
 import { deriveAppDownload } from '@/lib/app-download'
 import { getClergyProfiles } from '@/lib/get-clergy'
 import { getActiveSponsors } from '@/lib/sponsors'
+import { getReflections } from '@/lib/reflections'
 import { SocialIcon } from '@/components/ui/SocialIcon'
 import { Mark } from './Mark'
 
@@ -18,12 +19,13 @@ const PLATFORM_LABEL: Record<string, string> = {
 }
 export async function Footer() {
   const payload = await getPayload({ config: await config })
-  const [contact, settings, clergy, sponsors] = await Promise.all([
+  const [contact, settings, clergy, sponsors, reflections] = await Promise.all([
     payload.findGlobal({ slug: 'contact' }),
     payload.findGlobal({ slug: 'settings' }),
     getClergyProfiles(),
     // El pie no se cae si los patrocinadores fallan: simplemente no hay enlace.
     getActiveSponsors().catch(() => []),
+    getReflections({ limit: 1 }).catch(() => ({ docs: [], hasNextPage: false })),
   ])
   const address = contact.address || 'Ciudad Arce, La Libertad · El Salvador'
   const channels = (contact.channels ?? []).filter((c) => c.url && c.platform)
@@ -36,7 +38,9 @@ export async function Footer() {
     { href: '/eventos', label: 'Agenda de eventos' },
     ...(clergy.length ? [{ href: '/sacerdotes', label: 'Nuestros sacerdotes' }] : []),
     { href: '/noticias', label: 'Noticias y formación' },
-    { href: '/reflexiones', label: 'Reflexiones de la semana' },
+    ...(reflections.docs.length
+      ? [{ href: '/reflexiones', label: 'Reflexiones de la semana' }]
+      : []),
     { href: '/radio', label: 'Radio parroquial' },
     ...(sponsors.length ? [{ href: '/patrocinadores', label: 'Patrocinadores' }] : []),
     ...(deriveAppDownload(settings).ready ? [{ href: '/app', label: 'Descargá la app' }] : []),

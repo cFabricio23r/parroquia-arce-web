@@ -8,6 +8,7 @@ import type { Event } from '@/payload-types'
 import { Container } from '@/components/ui/Container'
 import { PageHero } from '@/components/site/PageHero'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { MediaImage } from '@/components/news/MediaImage'
 import { Reveal } from '@/components/news/Reveal'
 import { svDate, svParts, svStartOfToday, svTime } from '@/lib/sv-date'
@@ -104,9 +105,19 @@ export default async function EventosPage() {
       <section className="py-[clamp(36px,6vw,72px)]">
         <Container>
           {docs.length === 0 ? (
-            <p className="text-muted">
-              Pronto compartiremos las próximas actividades de la comunidad.
-            </p>
+            <div className="rounded-lg border border-border bg-white p-6 sm:p-9">
+              <h2 className="font-display text-[26px] font-medium">Estamos preparando la agenda</h2>
+              <p className="mt-2 max-w-[56ch] text-muted">
+                Pronto compartiremos las próximas actividades de la comunidad. Mientras tanto, podés
+                consultar los horarios de misa y lo más reciente de la parroquia.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button href="/horarios">Ver horarios de misa</Button>
+                <Button href="/actividad" variant="ghost">
+                  Ver la actividad
+                </Button>
+              </div>
+            </div>
           ) : (
             <>
               <nav aria-label="Meses de la agenda" className="mb-6 flex flex-wrap gap-2">
@@ -127,7 +138,11 @@ export default async function EventosPage() {
                     className="group relative mb-[38px] flex min-h-[220px] sm:min-h-[300px] flex-col justify-end overflow-hidden rounded-xl p-6 text-white sm:p-9 shadow-md"
                   >
                     <div className="absolute inset-0">
-                      <MediaImage cover={featured.cover} eager sizes="(max-width: 1200px) 100vw, 1200px" />
+                      <MediaImage
+                        cover={featured.cover}
+                        eager
+                        sizes="(max-width: 1200px) 100vw, 1200px"
+                      />
                     </div>
                     <div
                       className="absolute inset-0"

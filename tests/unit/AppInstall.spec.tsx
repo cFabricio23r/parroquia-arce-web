@@ -14,7 +14,7 @@ describe('AppInstall', () => {
     expect(within(region).getAllByRole('listitem')).toHaveLength(4)
     expect(region.textContent).toMatch(/apps desconocidas/)
     const link = within(region).getByRole('link', { name: 'Descargar para Android' })
-    expect(link.getAttribute('href')).toBe(url)
+    expect(link.getAttribute('href')).toBe('/app/descargar')
   })
 
   it('apagada: no renderiza nada', () => {

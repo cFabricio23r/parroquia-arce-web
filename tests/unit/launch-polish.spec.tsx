@@ -15,10 +15,21 @@ describe('Launch polish', () => {
 
   it('pauses the rotating photos and resumes only when requested', () => {
     const original = window.matchMedia
-    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query => ({ ...original(query), matches: false }))
+    const media = vi
+      .spyOn(window, 'matchMedia')
+      .mockImplementation((query) => ({ ...original(query), matches: false }))
     vi.useFakeTimers()
     try {
-      render(<HeroSlider images={[{ url: '/one.jpg', alt: 'Capilla uno' }, { url: '/two.jpg', alt: 'Capilla dos' }]}>Portada</HeroSlider>)
+      render(
+        <HeroSlider
+          images={[
+            { url: '/one.jpg', alt: 'Capilla uno' },
+            { url: '/two.jpg', alt: 'Capilla dos' },
+          ]}
+        >
+          Portada
+        </HeroSlider>,
+      )
       fireEvent.click(screen.getByRole('button', { name: 'Pausar fotos' }))
       act(() => vi.advanceTimersByTime(6500))
       expect(screen.getByRole('img', { name: 'Capilla uno' })).toBeTruthy()
@@ -32,7 +43,16 @@ describe('Launch polish', () => {
   })
 
   it('keeps photo controls available without autoplay with reduced motion', () => {
-    render(<HeroSlider images={[{ url: '/one.jpg', alt: 'Capilla uno' }, { url: '/two.jpg', alt: 'Capilla dos' }]}>Portada</HeroSlider>)
+    render(
+      <HeroSlider
+        images={[
+          { url: '/one.jpg', alt: 'Capilla uno' },
+          { url: '/two.jpg', alt: 'Capilla dos' },
+        ]}
+      >
+        Portada
+      </HeroSlider>,
+    )
     expect(screen.queryByRole('button', { name: 'Pausar fotos' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Ver foto 2' }))
     expect(screen.getByRole('img', { name: 'Capilla dos' })).toBeTruthy()
@@ -44,7 +64,7 @@ describe('Launch polish', () => {
     )
   })
   it('moves focus into the mobile dialog, traps Tab and closes with Escape', () => {
-    render(<Header hasSchedule />)
+    render(<Header hasSchedule hasReflections hasApp />)
     const trigger = screen.getByRole('button', { name: 'Abrir menú' })
     fireEvent.click(trigger)
     const dialog = screen.getByRole('dialog', { name: 'Menú móvil' })
@@ -52,7 +72,7 @@ describe('Launch polish', () => {
     expect(document.activeElement).toBe(close)
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
     expect(document.activeElement).toBe(
-      within(dialog).getByRole('link', { name: 'Ver horarios de misa' }),
+      within(dialog).getByRole('link', { name: 'Descargá la app' }),
     )
     fireEvent.keyDown(document, { key: 'Tab' })
     expect(document.activeElement).toBe(close)
@@ -65,17 +85,17 @@ describe('Launch polish', () => {
   it('restores background state on route change and unmount', () => {
     const background = document.createElement('main')
     document.body.append(background)
-    const { rerender, unmount } = render(<Header hasSchedule />)
+    const { rerender, unmount } = render(<Header hasSchedule hasReflections hasApp />)
     fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
     expect(background.hasAttribute('inert')).toBe(true)
     route.path = '/contacto'
-    rerender(<Header hasSchedule />)
+    rerender(<Header hasSchedule hasReflections hasApp />)
     expect(screen.getByRole('button', { name: 'Abrir menú' }).getAttribute('aria-expanded')).toBe(
       'false',
     )
     expect(background.hasAttribute('inert')).toBe(false)
     route.path = '/'
-    rerender(<Header hasSchedule />)
+    rerender(<Header hasSchedule hasReflections hasApp />)
     expect(screen.getByRole('button', { name: 'Abrir menú' }).getAttribute('aria-expanded')).toBe(
       'false',
     )
@@ -99,7 +119,7 @@ describe('Launch polish', () => {
 
   it('closes the menu when its schedule link points to the current page', () => {
     route.path = '/horarios'
-    render(<Header hasSchedule />)
+    render(<Header hasSchedule hasReflections hasApp />)
     fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
     fireEvent.click(
       within(screen.getByRole('dialog')).getByRole('link', { name: 'Ver horarios de misa' }),

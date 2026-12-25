@@ -5,7 +5,15 @@ import SacerdotesPage from '@/app/(frontend)/sacerdotes/page'
 import HomePage from '@/app/(frontend)/page'
 import { Footer } from '@/components/site/Footer'
 
-const { findGlobal, find } = vi.hoisted(() => ({ findGlobal: vi.fn(), find: vi.fn() }))
+const { findGlobal, find, getReflections } = vi.hoisted(() => ({
+  findGlobal: vi.fn(),
+  find: vi.fn(),
+  getReflections: vi.fn(),
+}))
+vi.mock('@/lib/reflections', async (original) => ({
+  ...(await original<typeof import('@/lib/reflections')>()),
+  getReflections,
+}))
 vi.mock('payload', () => ({ getPayload: async () => ({ findGlobal, find }) }))
 vi.mock('@/payload.config', () => ({ default: Promise.resolve({}) }))
 vi.mock('@/components/site/radio/RadioLiveBar', () => ({ RadioLiveBar: () => null }))
@@ -15,6 +23,7 @@ beforeEach(() => {
   published = true
   vi.clearAllMocks()
   find.mockResolvedValue({ docs: [] })
+  getReflections.mockResolvedValue({ docs: [], hasNextPage: false })
   findGlobal.mockImplementation(async ({ slug }) =>
     slug === 'clergy'
       ? {
@@ -61,11 +70,23 @@ describe('lectura y consumidores de sacerdotes', () => {
     expect(screen.queryByRole('link', { name: 'Nuestros sacerdotes' })).toBeNull()
   })
   it('el pie enlaza Reflexiones de la semana justo despues de Noticias y formación', async () => {
+    getReflections.mockResolvedValue({ docs: [{}], hasNextPage: false })
     render(await Footer())
     const links = screen.getAllByRole('link')
     const i = links.findIndex((a) => a.textContent === 'Noticias y formación')
     expect(i).toBeGreaterThan(-1)
     expect(links[i + 1].textContent).toBe('Reflexiones de la semana')
     expect(links[i + 1].getAttribute('href')).toBe('/reflexiones')
+  })
+  it('sin reflexiones publicadas el pie no enlaza la pagina vacia', async () => {
+    render(await Footer())
+    expect(screen.queryByRole('link', { name: 'Reflexiones de la semana' })).toBeNull()
+  })
+  it('Inicio sin eventos muestra un aviso y no una caja vacia', async () => {
+    render(await HomePage())
+    expect(screen.getByRole('heading', { name: 'Estamos preparando la agenda' })).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: /Ver la actividad reciente/ }).getAttribute('href'),
+    ).toBe('/actividad')
   })
 })

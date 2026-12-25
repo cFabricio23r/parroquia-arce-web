@@ -400,6 +400,24 @@ export default async function HomePage() {
           <div className="grid grid-cols-[1.5fr_1fr] items-stretch gap-6 max-[1040px]:grid-cols-1">
             <Reveal>
               <div className="rounded-lg border border-border bg-white p-3">
+                {/* Sin eventos cargados la caja quedaba en blanco. */}
+                {eventos.length === 0 && (
+                  <div className="p-5">
+                    <h4 className="font-display text-[19px] font-semibold">
+                      Estamos preparando la agenda
+                    </h4>
+                    <p className="mt-1 text-[15px] text-muted">
+                      Pronto compartiremos las próximas actividades.
+                      {hasMisas && ' Las misas de la semana siguen en su horario.'}
+                    </p>
+                    <Link
+                      href={hasMisas ? '/horarios' : '/actividad'}
+                      className="mt-3 inline-flex min-h-11 items-center font-bold text-blue"
+                    >
+                      {hasMisas ? 'Ver horarios de misa →' : 'Ver la actividad reciente →'}
+                    </Link>
+                  </div>
+                )}
                 {eventos.map(([eslug, d, m, title, loc, cat, variant], i) => (
                   <div
                     key={eslug}

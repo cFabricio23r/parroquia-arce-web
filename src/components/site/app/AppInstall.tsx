@@ -1,11 +1,11 @@
 import { Container } from '@/components/ui/Container'
 import { Reveal } from '@/components/news/Reveal'
-import type { AppDownload } from '@/lib/app-download'
+import { DOWNLOAD_PAGE, type AppDownload } from '@/lib/app-download'
 
 // Instalacion del APK en pasos. Sin descarga lista no hay nada que instalar:
 // devuelve null. Los pasos y el aviso salen tal cual de la pagina anterior.
 
-const STEPS = [
+export const STEPS = [
   'Tocá «Descargar para Android» y esperá a que termine la descarga.',
   'Abrí el archivo descargado desde la notificación o desde la carpeta «Descargas».',
   'Si Android te avisa que no puede instalarla, tocá «Configuración» y activá «Permitir de esta fuente» (instalar apps desconocidas) para tu navegador.',
@@ -13,7 +13,7 @@ const STEPS = [
 ]
 
 // Indice del paso donde Android muestra el aviso de "fuente desconocida".
-const WARNING_STEP = 2
+export const WARNING_STEP = 2
 
 export function AppInstall({ download }: { download: AppDownload }) {
   if (!download.ready) return null
@@ -52,7 +52,7 @@ export function AppInstall({ download }: { download: AppDownload }) {
           </ol>
           <div className="mt-8">
             <a
-              href={download.url}
+              href={DOWNLOAD_PAGE}
               className="inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-blue px-[30px] py-[17px] text-center text-[17px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(19,76,146,.6)] [transition:background_.2s] hover:bg-blue-700 sm:w-auto"
             >
               Descargar para Android

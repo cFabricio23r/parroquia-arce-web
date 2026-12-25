@@ -144,6 +144,23 @@ export function eventJsonLd(event: EventLike) {
   }
 }
 
+/** Datos estructurados de la app, para que Google entienda que es gratis y para Android. */
+export function appJsonLd(version: string | null) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'Parroquia Ciudad Arce',
+    operatingSystem: 'ANDROID',
+    applicationCategory: 'LifestyleApplication',
+    inLanguage: 'es',
+    url: `${SITE_URL}/app`,
+    image: `${SITE_URL}/img/app/inicio.jpg`,
+    ...(version ? { softwareVersion: version } : {}),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: PARISH_NAME, url: SITE_URL },
+  }
+}
+
 export function absoluteUrl(url: string): string {
   return url.startsWith('/') ? `${SITE_URL}${url}` : url
 }

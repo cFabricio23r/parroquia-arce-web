@@ -7,13 +7,14 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { Mark } from './Mark'
 
-const NAV_BASE = [
+type NavItem = { href: string; label: string }
+
+const NAV_BASE: NavItem[] = [
   { href: '/', label: 'Inicio' },
   { href: '/sectores', label: 'Sectores' },
   { href: '/grupos', label: 'Grupos' },
   { href: '/eventos', label: 'Eventos' },
   { href: '/radio', label: 'Radio' },
-  { href: '/reflexiones', label: 'Reflexiones' },
   { href: '/actividad', label: 'Actividad' },
   { href: '/contacto', label: 'Contacto' },
 ]
@@ -33,9 +34,20 @@ type HeaderProps = {
   brand?: { url: string | null; alt: string } | null
   /** Requerida a proposito: sin default silencioso que decida por nosotros. */
   hasSchedule: boolean
+  /** Sin reflexiones publicadas el menu no lleva a una pagina vacia. */
+  hasReflections: boolean
+  /** La descarga de la app esta lista (ver `deriveAppDownload`). */
+  hasApp: boolean
 }
 
-export function Header({ channels = [], radioLive = true, brand, hasSchedule }: HeaderProps) {
+export function Header({
+  channels = [],
+  radioLive = true,
+  brand,
+  hasSchedule,
+  hasReflections,
+  hasApp,
+}: HeaderProps) {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState({ pathname, open: false })
@@ -118,7 +130,12 @@ export function Header({ channels = [], radioLive = true, brand, hasSchedule }: 
   }, [])
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
-  const nav = NAV_BASE
+  // Reflexiones va despues de Radio, como siempre, pero solo si hay alguna.
+  const nav = NAV_BASE.flatMap((item) =>
+    item.href === '/radio' && hasReflections
+      ? [item, { href: '/reflexiones', label: 'Reflexiones' }]
+      : [item],
+  )
 
   return (
     <>
@@ -153,6 +170,15 @@ export function Header({ channels = [], radioLive = true, brand, hasSchedule }: 
                 El estado "en vivo" lo controla `settings.radio.available` desde
                 /admin, igual que el footer.
               */}
+              {/* En escritorio la app va en esta franja: la barra de abajo ya esta llena. */}
+              {hasApp && (
+                <Link
+                  href="/app"
+                  className="hidden font-semibold text-[#CBDAEE] transition-colors hover:text-white lg:inline"
+                >
+                  App para Android
+                </Link>
+              )}
               <Link
                 href="/radio"
                 className="inline-flex items-center gap-2 font-semibold text-[#CBDAEE] transition-colors hover:text-white"
@@ -299,6 +325,17 @@ export function Header({ channels = [], radioLive = true, brand, hasSchedule }: 
         {hasSchedule && (
           <Button href="/horarios" block className="mt-[18px]" onClick={() => setOpen(false)}>
             Ver horarios de misa
+          </Button>
+        )}
+        {hasApp && (
+          <Button
+            href="/app"
+            variant="soft"
+            block
+            className="mt-[10px]"
+            onClick={() => setOpen(false)}
+          >
+            Descargá la app
           </Button>
         )}
       </aside>

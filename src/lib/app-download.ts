@@ -9,6 +9,13 @@ export type AppDownload =
     }
   | { ready: false }
 
+/**
+ * Los botones de descarga pasan por esta pagina y no van directo al APK: asi
+ * cada descarga cuenta como una visita (el plan gratis de Vercel no mide clics
+ * sueltos) y la persona ve los pasos de instalacion justo cuando los necesita.
+ */
+export const DOWNLOAD_PAGE = '/app/descargar'
+
 /** `https://` con dominio de verdad: un prefijo solo dejaria un boton que no lleva a nada. */
 export function isDownloadUrl(value: string): boolean {
   if (!value.startsWith('https://') || /\s/.test(value)) return false

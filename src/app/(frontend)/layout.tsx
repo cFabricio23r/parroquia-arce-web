@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Newsreader, Hanken_Grotesk } from 'next/font/google'
+import Script from 'next/script'
 import React, { cache } from 'react'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
@@ -10,6 +11,8 @@ import { LiveWidget } from '@/components/site/social/LiveWidget'
 import { deriveSchedule } from '@/lib/parish-schedule'
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site-url'
 import { optimizedUrl } from '@/lib/image'
+import { deriveAppDownload } from '@/lib/app-download'
+import { getReflections } from '@/lib/reflections'
 import './globals.css'
 
 const display = Newsreader({
@@ -74,9 +77,11 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   const payload = await getPayload({ config: await config })
-  const [contact, settings] = await Promise.all([
+  const [contact, settings, reflections] = await Promise.all([
     payload.findGlobal({ slug: 'contact' }),
     getSettings(),
+    // El menu no se cae si las reflexiones fallan: simplemente no hay enlace.
+    getReflections({ limit: 1 }).catch(() => ({ docs: [], hasNextPage: false })),
   ])
 
   const channels = (contact.channels ?? [])
@@ -99,11 +104,20 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
             radioLive={radioLive}
             brand={isotipo}
             hasSchedule={hasMisas}
+            hasReflections={reflections.docs.length > 0}
+            hasApp={deriveAppDownload(settings).ready}
           />
           <main>{children}</main>
           <Footer />
           <LiveWidget />
         </RadioProvider>
+        {/* Visitas (Vercel Web Analytics): sin cookies y sin datos personales. Vercel
+            sirve este archivo solo con Web Analytics encendido en el proyecto, y
+            cuenta tambien los cambios de pagina dentro del sitio. /admin no pasa
+            por este layout, asi que el trabajo del equipo no infla los numeros. */}
+        {process.env.VERCEL_ENV === 'production' && (
+          <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   )

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { PhoneMockup } from '@/components/site/app/PhoneMockup'
-import { formatAppMeta, type AppDownload } from '@/lib/app-download'
+import { DOWNLOAD_PAGE, formatAppMeta, type AppDownload } from '@/lib/app-download'
 
 // Franja navy de apertura de /app. Presentacional puro: recibe la descarga ya
 // derivada. En el DOM va primero el texto + boton y despues el celular, asi en
@@ -40,7 +40,7 @@ export function AppHero({ download }: { download: AppDownload }) {
                   El Evangelio del día, los horarios de misa y la radio parroquial, siempre a mano.
                 </p>
                 <a
-                  href={download.url}
+                  href={DOWNLOAD_PAGE}
                   className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft sm:w-auto"
                 >
                   Descargar para Android
