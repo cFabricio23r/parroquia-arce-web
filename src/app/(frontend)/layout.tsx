@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Newsreader, Hanken_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import React, { cache } from 'react'
 import { getPayload } from 'payload'
@@ -15,19 +15,23 @@ import { deriveAppDownload } from '@/lib/app-download'
 import { getReflections } from '@/lib/reflections'
 import './globals.css'
 
-const display = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+// Las letras van en el repo (src/fonts, licencia OFL): son los mismos archivos de
+// Google Fonts. Descargarlas al construir hacia fallar la publicacion.
+const display = localFont({
+  src: [
+    { path: '../../fonts/newsreader-latin.woff2', weight: '400 600', style: 'normal' },
+    { path: '../../fonts/newsreader-italic-latin.woff2', weight: '400 600', style: 'italic' },
+  ],
   variable: '--font-newsreader',
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const sans = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const sans = localFont({
+  src: [{ path: '../../fonts/hanken-grotesk-latin.woff2', weight: '400 800', style: 'normal' }],
   variable: '--font-hanken',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 })
 
 // Lee el global Settings una sola vez por request (cache() dedupe entre
