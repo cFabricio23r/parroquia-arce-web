@@ -1,5 +1,6 @@
 import type { Media } from '@/payload-types'
 import type { Variant } from '@/components/ui/Badge'
+import { Icon, type IconName } from '@/components/ui/Icon'
 import { fixedImg } from '@/lib/image'
 
 /**
@@ -47,10 +48,13 @@ export function CardMark({
   logo,
   name,
   variant = 'blue',
+  icon,
 }: {
   logo?: number | Media | null
   name: string
   variant?: Variant
+  /** Dibujo del grupo; sin él, queda la inicial. */
+  icon?: IconName
 }) {
   const img = typeof logo === 'object' && logo !== null && logo.url ? logo : null
 
@@ -58,7 +62,12 @@ export function CardMark({
     return (
       <div className="flex h-[46px] w-[46px] flex-none items-center justify-center overflow-hidden rounded-md">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...fixedImg(img.url as string, 96)} alt="" loading="lazy" className="h-full w-full object-contain" />
+        <img
+          {...fixedImg(img.url as string, 96)}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
       </div>
     )
   }
@@ -68,7 +77,7 @@ export function CardMark({
       className={`flex h-[46px] w-[46px] flex-none items-center justify-center rounded-md font-display text-[21px] font-semibold ${tints[variant]}`}
       aria-hidden="true"
     >
-      {name.trim().charAt(0).toUpperCase()}
+      {icon ? <Icon name={icon} className="h-6 w-6" /> : name.trim().charAt(0).toUpperCase()}
     </div>
   )
 }

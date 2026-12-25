@@ -79,7 +79,7 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
       >
         <Container>
           <div className="pb-10 pt-[54px]">
-            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[13.5px] text-muted">
+            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-muted">
               <Link href="/" className="hover:text-blue">
                 Inicio
               </Link>
@@ -119,15 +119,15 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
             <aside className="max-[980px]:order-first">
               <div className="rounded-xl border border-border bg-bg-soft p-6">
                 <h2 className="mb-4 font-display text-[20px] font-medium">Detalles</h2>
-                <dl className="flex flex-col gap-4 text-[14.5px]">
+                <dl className="flex flex-col gap-4 text-[15.5px]">
                   <div>
-                    <dt className="font-bold uppercase tracking-[.1em] text-[12px] text-muted">Cuándo</dt>
+                    <dt className="font-bold uppercase tracking-[.1em] text-[13px] text-muted">Cuándo</dt>
                     {/* `capitalize` ponia mayuscula en cada palabra: "5 De Julio De 2026". */}
                     <dd className="mt-1 first-letter:uppercase">{fecha}</dd>
                     <dd className="text-muted">{hora}</dd>
                   </div>
                   <div>
-                    <dt className="font-bold uppercase tracking-[.1em] text-[12px] text-muted">Dónde</dt>
+                    <dt className="font-bold uppercase tracking-[.1em] text-[13px] text-muted">Dónde</dt>
                     <dd className="mt-1">{item.locationName}</dd>
                   </div>
                 </dl>

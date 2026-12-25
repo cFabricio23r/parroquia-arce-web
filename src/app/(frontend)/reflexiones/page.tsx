@@ -41,7 +41,7 @@ export default async function ReflexionesPage({
       >
         <Container>
           <div className="pb-8 pt-8 sm:pb-12 sm:pt-[54px]">
-            <nav aria-label="Migas de pan" className="mb-[18px] flex items-center gap-[9px] text-[13.5px] text-muted">
+            <nav aria-label="Migas de pan" className="mb-[18px] flex items-center gap-[9px] text-[14.5px] text-muted">
               <Link href="/" className="hover:text-blue">
                 Inicio
               </Link>
@@ -70,7 +70,7 @@ export default async function ReflexionesPage({
                   href={`/reflexiones/${featured.slug}`}
                   className="mb-12 block rounded-2xl bg-navy p-[clamp(24px,4vw,44px)] text-white transition-shadow hover:shadow-lg"
                 >
-                  <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-sky-light">
+                  <span className="text-[14px] font-bold uppercase tracking-[0.12em] text-sky-light">
                     Reflexión de la semana · {weekRangeLabel(featured.weekOf)}
                   </span>
                   <span className="mt-3 block max-w-[24ch] text-balance font-display text-[clamp(28px,3.6vw,44px)] font-medium leading-[1.05]">

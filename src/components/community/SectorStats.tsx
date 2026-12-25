@@ -57,7 +57,7 @@ export function SectorStats({
       {stats.map((s) => (
         <div key={s.label} className="bg-white px-6 py-5">
           <dd className="font-display text-[34px] font-medium leading-none">{s.value}</dd>
-          <dt className="mt-2 text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+          <dt className="mt-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
             {s.label}
           </dt>
         </div>

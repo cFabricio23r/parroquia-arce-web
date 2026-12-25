@@ -51,7 +51,7 @@ export function ContactLinks({ contact }: { contact?: ContactData | null }) {
   const links = usableLinks(contact)
 
   return (
-    <ul className="flex flex-col gap-1 text-[14.5px]">
+    <ul className="flex flex-col gap-1 text-[15.5px]">
       {contact?.phone && (
         <li>
           <a href={`tel:${contact.phone}`} className={row}>

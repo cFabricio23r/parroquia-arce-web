@@ -52,7 +52,7 @@ export default async function RadioPage() {
         />
         <Container>
           <div className="relative py-[clamp(44px,6vw,72px)]">
-            <div className="mb-6 flex items-center justify-center gap-[9px] text-[13px] text-[#9DB0CC]">
+            <div className="mb-6 flex items-center justify-center gap-[9px] text-[14px] text-[#9DB0CC]">
               <Link href="/" className="hover:text-white">
                 Inicio
               </Link>
@@ -93,10 +93,10 @@ export default async function RadioPage() {
               style={{ background: 'linear-gradient(160deg, var(--color-sky), var(--color-blue))' }}
             >
               <h2 className="font-display text-[clamp(28px,3.4vw,42px)] font-medium">
-                Envía tu saludo o intención de oración
+                Enviá tu saludo o intención de oración
               </h2>
               <p className="mx-auto mb-[26px] mt-[14px] max-w-[50ch] text-[17px] text-[#E3F3FB]">
-                Comparte un saludo, una petición o un agradecimiento. Lo leemos al aire y oramos
+                Compartí un saludo, una petición o un agradecimiento. Lo leemos al aire y oramos
                 juntos como comunidad.
               </p>
               <div className="flex flex-wrap justify-center gap-[13px]">

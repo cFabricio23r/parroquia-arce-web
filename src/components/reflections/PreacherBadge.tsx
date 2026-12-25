@@ -37,7 +37,11 @@ export function PreacherBadge({
     <div className={lg ? 'flex flex-col items-start gap-4' : 'flex items-center gap-3'}>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img {...fixedImg(photo.url, lg ? 256 : 96)} alt={photo.alt} className={`${avatar} rounded-full object-cover`} />
+        <img
+          {...fixedImg(photo.url, lg ? 256 : 96)}
+          alt={photo.alt}
+          className={`${avatar} rounded-full object-cover`}
+        />
       ) : (
         <span
           aria-hidden="true"
@@ -58,7 +62,7 @@ export function PreacherBadge({
         </span>
         {subtitle && (
           <span
-            className={`mt-1 block ${lg ? 'text-[16px]' : 'text-[14px]'} ${
+            className={`mt-1 block ${lg ? 'text-[16px]' : 'text-[15px]'} ${
               dark ? 'text-[#B6C6DD]' : 'text-muted'
             }`}
           >

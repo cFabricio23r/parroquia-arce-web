@@ -1,3 +1,4 @@
+import { sectorPlace, sectorSummary } from '@/lib/sector-text'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
@@ -64,13 +65,13 @@ export default async function SectoresPage() {
                         <span
                           className={`${typeof s.cover === 'object' && s.cover?.url ? 'absolute left-[14px] top-[14px]' : 'inline-flex'} rounded-pill bg-white/[.92] px-[13px] py-[5px] font-display text-[15px] font-semibold text-blue`}
                         >
-                          Sector #{s.number}
+                          Sector {s.number}
                         </span>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <h3 className="font-display text-[23px] font-semibold leading-[1.05]">
-                        {s.name}
+                        {s.number != null ? sectorPlace(s.name) : s.name}
                       </h3>
                       {/* `linkless`: la tarjeta entera YA es un <Link>, y una <a>
                           dentro de otra <a> es HTML invalido. Acá va solo el texto;
@@ -78,18 +79,20 @@ export default async function SectoresPage() {
                       <MapLink
                         location={s.location}
                         linkless
-                        className="mt-[7px] text-[13.5px] text-muted"
+                        className="mt-[7px] text-[14.5px] text-muted"
                       />
-                      {s.summary && (
-                        <p className="mt-3 text-[14px] leading-[1.5] text-muted">{s.summary}</p>
+                      {sectorSummary(s.name, s.summary) && (
+                        <p className="mt-3 text-[15px] leading-[1.5] text-muted">
+                          {sectorSummary(s.name, s.summary)}
+                        </p>
                       )}
                       <div className="mt-auto pt-[18px]">
                         {s.chapelName && (
-                          <p className="mb-[10px] text-[13px] font-bold text-blue">
+                          <p className="mb-[10px] text-[14px] font-bold text-blue">
                             {s.chapelName}
                           </p>
                         )}
-                        <span className="inline-flex items-center gap-1.5 text-[14.5px] font-bold text-blue">
+                        <span className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-blue">
                           Conocer más
                           <Icon
                             name="arrow"

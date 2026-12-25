@@ -29,22 +29,21 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
         shown = true
         delete element.dataset.reveal
         observer.disconnect()
-        const siblings = element.parentElement ? Array.from(element.parentElement.children) : []
-        const delay = Math.min(Math.max(siblings.indexOf(element), 0), 3) * 50
         try {
-          // 420 ms para entrada editorial ocasional; los controles conservan su respuesta rápida.
+          // Arranca 500 px antes de entrar y sin espera entre tarjetas: al bajar
+          // rapido, las listas largas se veian en blanco.
           animation = element.animate(
             [
-              { opacity: 0, transform: 'translateY(18px)' },
+              { opacity: 0, transform: 'translateY(12px)' },
               { opacity: 1, transform: 'translateY(0)' },
             ],
-            { duration: 420, delay, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' },
+            { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' },
           )
         } catch {
           show()
         }
       },
-      { threshold: 0, rootMargin: '0px 0px 40px 0px' },
+      { threshold: 0, rootMargin: '0px 0px 500px 0px' },
     )
     const onPreference = () => {
       if (media.matches) show()

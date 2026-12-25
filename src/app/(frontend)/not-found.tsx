@@ -21,7 +21,7 @@ export default function NotFound() {
     <section className="py-[clamp(56px,9vw,120px)]">
       <Container>
         <div className="max-w-[640px]">
-          <p className="mb-3 text-[13px] font-bold uppercase tracking-[.12em] text-blue">Error 404</p>
+          <p className="mb-3 text-[14px] font-bold uppercase tracking-[.12em] text-blue">Error 404</p>
           <h1 className="text-balance font-display text-[clamp(34px,4.6vw,54px)] font-medium leading-[1.05]">
             No encontramos esta página
           </h1>

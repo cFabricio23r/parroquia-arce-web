@@ -27,7 +27,7 @@ export function AppPromo({ download }: { download: AppDownload }) {
               Radio en vivo, horarios, oración y la vida de la comunidad. Ya podés descargarla para
               Android.
             </p>
-            <p className="mt-1 text-[14px] font-semibold text-muted">
+            <p className="mt-1 text-[15px] font-semibold text-muted">
               Próximamente en Google Play y App Store.
             </p>
             <Button href="/app" className="mt-5">

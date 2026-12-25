@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-type IconName =
+export type IconName =
   | 'pin'
   | 'clock'
   | 'calendar'
@@ -10,6 +10,11 @@ type IconName =
   | 'chat'
   | 'mail'
   | 'link'
+  | 'cross'
+  | 'heart'
+  | 'book'
+  | 'music'
+  | 'leaf'
 
 const PATHS: Record<IconName, ReactNode> = {
   pin: (
@@ -57,13 +62,42 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M13.6 10.4a3.6 3.6 0 0 0-5.2 0L5.8 13a3.7 3.7 0 0 0 5.2 5.2l1.3-1.3" />
     </>
   ),
+  cross: <path d="M12 3.5v17M6.5 9h11" />,
+  heart: (
+    <path d="M12 19.5S4.5 15 4.5 9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.5 1.6C19.5 15 12 19.5 12 19.5Z" />
+  ),
+  music: (
+    <>
+      <path d="M9 17.5V6l10-2v11.5" />
+      <circle cx="6.8" cy="17.5" r="2.2" />
+      <circle cx="16.8" cy="15.5" r="2.2" />
+    </>
+  ),
+  leaf: (
+    <>
+      <path d="M5 19C4 10 9.5 5 19.5 4.5 20 14.5 14.5 19.5 6.5 17.5" />
+      <path d="M5 19c2-4 5-7 9-9" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M12 6.5C10.4 5.3 7.9 5 4.5 5v13c3.4 0 5.9.3 7.5 1.5 1.6-1.2 4.1-1.5 7.5-1.5V5c-3.4 0-5.9.3-7.5 1.5Z" />
+      <path d="M12 6.5v13" />
+    </>
+  ),
 }
 
 /**
  * Íconos de línea, en `currentColor`. Reemplazan a los emoji (inconsistentes
  * entre plataformas). El tamaño se controla con `width/height` via className.
  */
-export function Icon({ name, className = 'h-[15px] w-[15px]' }: { name: IconName; className?: string }) {
+export function Icon({
+  name,
+  className = 'h-[15px] w-[15px]',
+}: {
+  name: IconName
+  className?: string
+}) {
   return (
     <svg
       viewBox="0 0 24 24"

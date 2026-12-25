@@ -13,7 +13,7 @@ export function MiniNews({ item }: { item: News }) {
         {newsCategoryLabel(item.category)}
       </Badge>
       <div>
-        <div className="mb-[5px] text-[12.5px] font-semibold text-muted">
+        <div className="mb-[5px] text-[13.5px] font-semibold text-muted">
           {formatDate(item.publishedAt)}
         </div>
         <h3 className="font-display text-[18px] font-semibold leading-[1.1]">{item.title}</h3>

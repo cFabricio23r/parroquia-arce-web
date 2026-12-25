@@ -57,7 +57,7 @@ export default async function NoticiasPage() {
       >
         <Container>
           <div className="pb-8 pt-8 sm:pb-12 sm:pt-[54px]">
-            <div className="mb-[18px] flex items-center gap-[9px] text-[13.5px] text-muted">
+            <div className="mb-[18px] flex items-center gap-[9px] text-[14.5px] text-muted">
               <span>Inicio</span>
               <span className="opacity-50">/</span>
               <span>Noticias y formación</span>

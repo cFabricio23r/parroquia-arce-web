@@ -14,7 +14,7 @@ export function PerseveranceStat({
   return (
     <div className="mt-6 rounded-xl border border-border bg-bg-soft p-6">
       <p className="font-display text-[40px] font-medium leading-none">{count}</p>
-      <p className="mt-2 text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+      <p className="mt-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
         {label || 'miembros que perseveran'}
       </p>
     </div>

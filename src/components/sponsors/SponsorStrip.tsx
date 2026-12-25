@@ -14,7 +14,7 @@ export function SponsorStrip({ sponsors }: { sponsors: SponsorView[] }) {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-[6px] text-[12px] font-bold uppercase tracking-[.14em] text-blue">
+            <p className="mb-[6px] text-[13px] font-bold uppercase tracking-[.14em] text-blue">
               Con gratitud
             </p>
             <h2

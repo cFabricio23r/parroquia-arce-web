@@ -33,7 +33,7 @@ export function RadioSchedule({ programs }: { programs: RadioProgramView[] }) {
             key={group.day}
             onClick={() => setSelected(group.day)}
             aria-current={group.day === active.day ? 'true' : undefined}
-            className={`rounded-pill border px-[14px] py-[6px] text-[12.5px] font-semibold transition-colors ${
+            className={`rounded-pill border px-[14px] py-[6px] text-[13.5px] font-semibold transition-colors ${
               group.day === active.day
                 ? 'border-navy bg-navy text-white'
                 : 'border-border bg-white text-muted hover:border-sky hover:text-blue'
@@ -63,7 +63,7 @@ export function RadioSchedule({ programs }: { programs: RadioProgramView[] }) {
                 <div className="whitespace-nowrap text-center font-display text-[15px] font-bold leading-tight text-blue">
                   {formatTime12h(program.startTime)}
                   {program.endTime && (
-                    <div className="text-[11px] font-normal text-muted">
+                    <div className="text-[12px] font-normal text-muted">
                       {formatTime12h(program.endTime)}
                     </div>
                   )}
@@ -86,7 +86,7 @@ export function RadioSchedule({ programs }: { programs: RadioProgramView[] }) {
                     )}
                     <h4 className="font-display text-[18px] font-semibold">{program.title}</h4>
                     {(program.hostName || program.description) && (
-                      <p className="text-[13px] text-muted">
+                      <p className="text-[14px] text-muted">
                         {[program.hostName ? `con ${program.hostName}` : '', program.description]
                           .filter(Boolean)
                           .join(' · ')}

@@ -38,7 +38,7 @@ export function PhotoGallery({ images }: { images?: (number | Media)[] | null })
                 />
               </div>
               {img.caption && (
-                <figcaption className="mt-1.5 text-[13px] leading-snug text-muted">
+                <figcaption className="mt-1.5 text-[14px] leading-snug text-muted">
                   {img.caption}
                 </figcaption>
               )}

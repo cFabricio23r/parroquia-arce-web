@@ -25,7 +25,10 @@ export function ChapelCard({ chapel }: { chapel: Chapel }) {
         <div className="[aspect-ratio:16/7]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            {...responsiveImg(cover.url as string, { sizes: '(max-width: 768px) 100vw, 50vw', max: 1200 })}
+            {...responsiveImg(cover.url as string, {
+              sizes: '(max-width: 768px) 100vw, 50vw',
+              max: 1200,
+            })}
             alt={cover.alt}
             loading="lazy"
             decoding="async"
@@ -41,10 +44,10 @@ export function ChapelCard({ chapel }: { chapel: Chapel }) {
 
         {feasts.length > 0 && (
           <div className="mt-5">
-            <h4 className="mb-2 text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+            <h4 className="mb-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
               Fiestas patronales
             </h4>
-            <ul className="flex flex-col gap-1 text-[14.5px]">
+            <ul className="flex flex-col gap-1 text-[15.5px]">
               {feasts.map((f, i) => {
                 const when = formatFeastDate(f.day, f.month)
                 return (
@@ -60,10 +63,10 @@ export function ChapelCard({ chapel }: { chapel: Chapel }) {
 
         {schedule.length > 0 && (
           <div className="mt-5">
-            <h4 className="mb-2 text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+            <h4 className="mb-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
               Horarios y celebraciones
             </h4>
-            <ul className="flex flex-col gap-1 text-[14.5px]">
+            <ul className="flex flex-col gap-1 text-[15.5px]">
               {schedule.map((line, i) => (
                 <li key={i}>{line}</li>
               ))}
@@ -75,7 +78,7 @@ export function ChapelCard({ chapel }: { chapel: Chapel }) {
             suelta — asi que el boton del mapa puede ir con su ancla. */}
         {hasLocation(chapel.location) && (
           <div className="mt-5">
-            <h4 className="mb-2 text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+            <h4 className="mb-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
               Ubicación
             </h4>
             <MapLink location={chapel.location} />
@@ -84,7 +87,7 @@ export function ChapelCard({ chapel }: { chapel: Chapel }) {
 
         {hasContact(chapel.contact) && (
           <div className="mt-5">
-            <h4 className="mb-2 text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+            <h4 className="mb-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
               Contacto
             </h4>
             <ContactLinks contact={chapel.contact} />

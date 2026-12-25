@@ -56,7 +56,7 @@ export function ScheduleSections({
               </div>
               {/* Texto fijo: no afirma ningun horario, solo advierte que pueden
                   cambiar. Sale del spec pixel-perfect de _ds_extract. */}
-              <p className="mt-4 max-w-[60ch] text-[14px] text-muted">
+              <p className="mt-4 max-w-[60ch] text-[15px] text-muted">
                 Los horarios pueden variar en solemnidades y tiempos litúrgicos especiales. Consultá
                 los avisos parroquiales.
               </p>
@@ -84,7 +84,7 @@ export function ScheduleSections({
                     key={d.id}
                     className="flex flex-col gap-2 rounded-lg border border-border bg-white p-6"
                   >
-                    <span className="text-[12px] font-bold uppercase tracking-[.14em] text-blue">
+                    <span className="text-[13px] font-bold uppercase tracking-[.14em] text-blue">
                       {d.kind === 'confesion' ? 'Confesiones' : 'Devoción'}
                     </span>
                     {/* Sin `detail` no se dibuja titulo: el rotulo de arriba ya
@@ -123,7 +123,7 @@ export function ScheduleSections({
                 {officeHours.map(([day, time], i) => (
                   <div
                     key={day}
-                    className={`flex justify-between py-[10px] text-[14.5px] ${
+                    className={`flex justify-between py-[10px] text-[15.5px] ${
                       i < officeHours.length - 1 ? 'border-b border-line-soft' : ''
                     }`}
                   >
@@ -174,7 +174,7 @@ export function ScheduleSections({
                     </span>
                     <h3 className="font-display text-[20px] font-semibold">{s.title}</h3>
                     {s.detail && (
-                      <p className="text-[14px] leading-[1.45] text-muted">{s.detail}</p>
+                      <p className="text-[15px] leading-[1.45] text-muted">{s.detail}</p>
                     )}
                   </div>
                 ))}

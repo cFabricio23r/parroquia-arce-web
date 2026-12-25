@@ -46,13 +46,13 @@ export function RadioLiveBar({ programs }: { programs: RadioProgramView[] }) {
         </button>
 
         <div className="min-w-[200px] flex-1">
-          <span className="text-[12px] font-bold uppercase tracking-[.13em] text-sky-light">
+          <span className="text-[13px] font-bold uppercase tracking-[.13em] text-sky-light">
             {available ? '● Al aire ahora' : '○ Fuera del aire'}
           </span>
           <h3 className="mt-1 font-display text-[23px] font-medium">
             {!available ? 'La radio no está transmitiendo' : (current?.title ?? 'Música católica')}
           </h3>
-          <p className="text-[12.5px] text-[#9DB0CC]">
+          <p className="text-[13.5px] text-[#9DB0CC]">
             {!available
               ? 'Volvemos pronto.'
               : current
@@ -65,7 +65,7 @@ export function RadioLiveBar({ programs }: { programs: RadioProgramView[] }) {
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 text-[13px] text-amber">
+        <p role="alert" className="mt-4 text-[14px] text-amber">
           {error}
         </p>
       )}
@@ -74,17 +74,17 @@ export function RadioLiveBar({ programs }: { programs: RadioProgramView[] }) {
         {today.slice(0, 3).map((program) => (
           <span
             key={program.id}
-            className="rounded-pill border border-white/[.14] bg-white/[.07] px-[13px] py-[5px] text-[12px] text-[#CFE0F2]"
+            className="rounded-pill border border-white/[.14] bg-white/[.07] px-[13px] py-[5px] text-[13px] text-[#CFE0F2]"
           >
             {formatTime12h(program.startTime)} {program.title}
           </span>
         ))}
         {available && next && today.length === 0 && (
-          <span className="rounded-pill border border-white/[.14] bg-white/[.07] px-[13px] py-[5px] text-[12px] text-[#CFE0F2]">
+          <span className="rounded-pill border border-white/[.14] bg-white/[.07] px-[13px] py-[5px] text-[13px] text-[#CFE0F2]">
             A continuación · {formatTime12h(next.program.startTime)} {next.program.title}
           </span>
         )}
-        <Link href="/radio" className="text-[12.5px] font-semibold text-sky-light hover:text-white">
+        <Link href="/radio" className="text-[13.5px] font-semibold text-sky-light hover:text-white">
           Ver programación completa →
         </Link>
       </div>

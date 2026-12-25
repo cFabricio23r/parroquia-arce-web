@@ -55,7 +55,7 @@ export function MapLink({
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       {text && (
-        <p className="flex items-start gap-[7px] text-[14.5px] leading-snug">
+        <p className="flex items-start gap-[7px] text-[15.5px] leading-snug">
           <Icon name="pin" className="mt-[3px] h-[15px] w-[15px] flex-none text-sky" />
           {text}
         </p>
@@ -65,7 +65,7 @@ export function MapLink({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 rounded-pill border border-border bg-white px-[13px] py-[7px] text-[13.5px] font-bold text-blue transition-colors hover:border-blue"
+          className="inline-flex w-fit items-center gap-1.5 rounded-pill border border-border bg-white px-[13px] py-[7px] text-[14.5px] font-bold text-blue transition-colors hover:border-blue"
         >
           <Icon name="pin" className="h-[14px] w-[14px] flex-none" />
           Ver en el mapa

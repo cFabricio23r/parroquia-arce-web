@@ -68,7 +68,7 @@ export default async function FormacionDetalle({ params }: { params: Promise<{ s
       >
         <Container>
           <div className="pb-10 pt-[54px]">
-            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[13.5px] text-muted">
+            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-muted">
               <Link href="/" className="hover:text-blue">
                 Inicio
               </Link>
@@ -120,7 +120,7 @@ export default async function FormacionDetalle({ params }: { params: Promise<{ s
             {resource?.url && (
               <div className="mt-8 rounded-xl border border-border bg-blue-soft p-6">
                 <h2 className="mb-2 font-display text-[20px] font-medium">Material descargable</h2>
-                <p className="mb-4 text-[14.5px] text-muted">
+                <p className="mb-4 text-[15.5px] text-muted">
                   {resource.filename ?? 'Descargá el recurso completo.'}
                 </p>
                 <Button href={resource.url} variant="amber">

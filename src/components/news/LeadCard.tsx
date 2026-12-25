@@ -38,7 +38,7 @@ export function LeadCard({ item }: { item: News }) {
           {item.excerpt}
         </p>
       )}
-      <span className="relative mt-4 text-[14.5px] font-bold text-white opacity-100">
+      <span className="relative mt-4 text-[15.5px] font-bold text-white opacity-100">
         Leer más →
       </span>
     </Link>

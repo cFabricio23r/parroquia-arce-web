@@ -23,7 +23,7 @@ export function AppHero({ download }: { download: AppDownload }) {
         <div className="grid items-center gap-12 pb-14 pt-8 sm:pt-[54px] lg:grid-cols-[1.1fr_1fr] lg:pb-20">
           <div>
             {/* Migas: mismo markup que PageHero, en blanco sobre navy. */}
-            <div className="mb-[18px] flex items-center gap-[9px] text-[13.5px] text-white/70">
+            <div className="mb-[18px] flex items-center gap-[9px] text-[14.5px] text-white/70">
               <Link href="/" className="-my-2 py-2 hover:text-white">
                 Inicio
               </Link>
@@ -67,7 +67,7 @@ export function AppHero({ download }: { download: AppDownload }) {
                     />
                     <div>
                       <p className="font-semibold">¿Estás en la computadora?</p>
-                      <p className="mt-1 text-[14.5px] text-white/80">
+                      <p className="mt-1 text-[15.5px] text-white/80">
                         Escaneá el código con tu celular para descargarla.
                       </p>
                     </div>

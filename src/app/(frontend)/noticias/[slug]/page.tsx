@@ -64,7 +64,7 @@ export default async function NoticiaDetalle({ params }: { params: Promise<{ slu
       >
         <Container>
           <div className="pb-10 pt-[54px]">
-            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[13.5px] text-muted">
+            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-muted">
               <Link href="/" className="hover:text-blue">
                 Inicio
               </Link>
@@ -84,7 +84,7 @@ export default async function NoticiaDetalle({ params }: { params: Promise<{ slu
               {item.title}
             </h1>
             {item.publishedAt && (
-              <div className="mt-4 text-[14.5px] font-semibold text-muted">
+              <div className="mt-4 text-[15.5px] font-semibold text-muted">
                 {formatDate(item.publishedAt)}
               </div>
             )}

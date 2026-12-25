@@ -37,12 +37,12 @@ export function RadioHero({ programs }: { programs: RadioProgramView[] }) {
   return (
     <div className="relative mx-auto max-w-[640px] text-center">
       {available ? (
-        <span className="inline-flex items-center gap-[9px] text-[12.5px] font-bold uppercase tracking-[.13em] text-sky-light">
+        <span className="inline-flex items-center gap-[9px] text-[13.5px] font-bold uppercase tracking-[.13em] text-sky-light">
           <span className="h-2 w-2 rounded-full focus-visible:outline-white bg-amber [animation:pulse-live_2s_infinite]" />
           Al aire ahora
         </span>
       ) : (
-        <span className="inline-flex items-center gap-[9px] text-[12.5px] font-bold uppercase tracking-[.13em] text-[#9DB0CC]">
+        <span className="inline-flex items-center gap-[9px] text-[13.5px] font-bold uppercase tracking-[.13em] text-[#9DB0CC]">
           <span className="h-2 w-2 rounded-full bg-[#9DB0CC]" />
           Fuera del aire
         </span>
@@ -52,7 +52,7 @@ export function RadioHero({ programs }: { programs: RadioProgramView[] }) {
         {!available ? 'La radio no está transmitiendo' : (current?.title ?? 'Música católica')}
       </h1>
 
-      <p className="mt-1.5 text-[14.5px] text-[#B6C6DD]">
+      <p className="mt-1.5 text-[15.5px] text-[#B6C6DD]">
         {!available ? 'Volvemos pronto.' : current ? subtitulo : 'Continuidad entre programas.'}
       </p>
 
@@ -84,7 +84,7 @@ export function RadioHero({ programs }: { programs: RadioProgramView[] }) {
           ))}
         </div>
 
-        <label className="flex items-center gap-2 text-[12px] text-[#9DB0CC]">
+        <label className="flex items-center gap-2 text-[13px] text-[#9DB0CC]">
           <span aria-hidden="true">🔊</span>
           <span className="sr-only">Volumen</span>
           <input
@@ -100,13 +100,13 @@ export function RadioHero({ programs }: { programs: RadioProgramView[] }) {
       </div>
 
       {error && (
-        <p role="alert" className="mt-5 text-[13.5px] text-amber">
+        <p role="alert" className="mt-5 text-[14.5px] text-amber">
           {error}
         </p>
       )}
 
       {available && next && (
-        <p className="mt-5 inline-block rounded-pill border border-white/[.14] bg-white/[.07] px-[18px] py-[7px] text-[12.5px] text-[#CFE0F2]">
+        <p className="mt-5 inline-block rounded-pill border border-white/[.14] bg-white/[.07] px-[18px] py-[7px] text-[13.5px] text-[#CFE0F2]">
           A continuación · <b>{formatTime12h(next.program.startTime)}</b> {next.program.title}
           {!next.startsToday && <> · {DAY_LABELS[next.day]}</>}
         </p>

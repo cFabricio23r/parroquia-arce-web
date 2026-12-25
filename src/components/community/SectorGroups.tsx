@@ -20,7 +20,7 @@ export function SectorGroups({ groups }: { groups?: (number | Group)[] | null })
 
   return (
     <SidebarCard icon="users" title="Grupos en el sector" className="mt-6">
-      <ul className="flex flex-col gap-1 text-[14.5px]">
+      <ul className="flex flex-col gap-1 text-[15.5px]">
         {list.map((g) => (
           <li key={g.id}>
             <Link

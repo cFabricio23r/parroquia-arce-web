@@ -53,7 +53,7 @@ export function TeamList({
         )}
         <div>
           <p className="text-[15px] font-bold leading-tight">{m.name}</p>
-          {m.role && <p className="mt-0.5 text-[13px] text-muted">{m.role}</p>}
+          {m.role && <p className="mt-0.5 text-[14px] text-muted">{m.role}</p>}
         </div>
       </li>
     )

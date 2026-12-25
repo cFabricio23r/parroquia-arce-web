@@ -32,7 +32,7 @@ export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
                   </div>
                 )}
                 <div className="flex flex-col items-start p-6 sm:p-8">
-                  <p className="mb-3 max-w-full break-words text-[12px] font-bold uppercase tracking-[.12em] text-blue">
+                  <p className="mb-3 max-w-full break-words text-[13px] font-bold uppercase tracking-[.12em] text-blue">
                     {profile.role}
                   </p>
                   <h3 className="max-w-full break-words font-display text-[clamp(26px,3vw,34px)] font-medium leading-[1.12]">

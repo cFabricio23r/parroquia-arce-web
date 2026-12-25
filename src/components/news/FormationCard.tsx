@@ -17,12 +17,12 @@ export function FormationCard({ item }: { item: Formation }) {
         <Badge variant={audienceVariant(item.audience)} className="self-start">
           {audienceLabel(item.audience)}
         </Badge>
-        <div className="mb-[7px] mt-[12px] text-[12.5px] font-semibold text-muted">
+        <div className="mb-[7px] mt-[12px] text-[13.5px] font-semibold text-muted">
           {formationCategoryLabel(item.category)}
         </div>
         <h3 className="font-display text-[21px] font-semibold leading-[1.1]">{item.title}</h3>
         {item.excerpt && (
-          <p className="mt-2 text-[14px] leading-[1.5] text-muted">{item.excerpt}</p>
+          <p className="mt-2 text-[15px] leading-[1.5] text-muted">{item.excerpt}</p>
         )}
       </div>
     </Link>

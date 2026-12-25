@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { makeStream, parseVideoUrl, type LiveStream } from '@/lib/social-live'
+import { liveStore } from '@/lib/live-store'
 import { useRadio } from '@/components/site/radio/RadioProvider'
 
 const controlClass =
@@ -81,6 +82,21 @@ export function LiveWidget() {
     if (view !== 'pill' && playing) toggle()
   }, [view, playing, toggle])
 
+  // La portada muestra su propio boton cuando hay transmision.
+  const isLive = streams.length > 0
+  useEffect(() => {
+    liveStore.set(isLive)
+    return () => liveStore.set(false)
+  }, [isLive])
+  useEffect(
+    () =>
+      liveStore.onOpen(() => {
+        setView('player')
+        requestAnimationFrame(() => closeButton.current?.focus())
+      }),
+    [],
+  )
+
   function open() {
     setView('player')
     requestAnimationFrame(() => closeButton.current?.focus())
@@ -99,12 +115,17 @@ export function LiveWidget() {
           ref={launcher}
           onClick={open}
           aria-label="Ver transmisión en vivo"
-          className="flex min-h-14 items-center gap-3 rounded-2xl bg-navy-deep px-5 py-3 text-left text-white shadow-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-blue"
+          className="flex min-h-14 items-center gap-3 rounded-2xl bg-navy-deep px-5 py-3 text-left max-[600px]:min-h-11 max-[600px]:gap-2 max-[600px]:rounded-pill max-[600px]:px-4 max-[600px]:py-2 text-white shadow-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-blue"
         >
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-amber" />
           <span>
-            <span className="block text-sm font-bold">Estamos en vivo</span>
-            <span className="block text-xs text-white/80">Ver transmisión ↗</span>
+            <span className="block text-sm font-bold">
+              <span className="max-[600px]:hidden">Estamos en</span>{' '}
+              <span className="max-[600px]:capitalize">vivo</span>
+            </span>
+            <span className="block text-xs text-white/80 max-[600px]:hidden">
+              Ver transmisión ↗
+            </span>
           </span>
         </button>
       </div>

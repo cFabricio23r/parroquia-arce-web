@@ -30,7 +30,7 @@ export function ClergyProfiles({ profiles }: { profiles: ClergyProfile[] }) {
                   </div>
                 )}
                 <div className="min-w-0 max-w-[720px]">
-                  <p className="mb-3 break-words text-[12px] font-bold uppercase tracking-[.12em] text-blue">
+                  <p className="mb-3 break-words text-[13px] font-bold uppercase tracking-[.12em] text-blue">
                     {profile.role}
                   </p>
                   <h2 className="break-words font-display text-[clamp(32px,4vw,46px)] font-medium leading-[1.08]">

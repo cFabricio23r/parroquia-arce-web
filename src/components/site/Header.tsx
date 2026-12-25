@@ -140,9 +140,9 @@ export function Header({
   return (
     <>
       {/* Topbar — ds.css:75-82 */}
-      <div className="bg-navy-deep text-[13.5px] text-[#C6D6EC]">
+      <div className="bg-navy-deep text-[14.5px] text-[#C6D6EC]">
         <Container>
-          <div className="flex min-h-[42px] items-center justify-between gap-3 py-2 text-[12px] sm:text-[13.5px]">
+          <div className="flex min-h-[42px] items-center justify-between gap-3 py-2 text-[13px] sm:text-[14.5px]">
             <span>Ciudad Arce, La Libertad · El Salvador</span>
             <div className="flex items-center gap-[22px]">
               {/*
@@ -211,7 +211,7 @@ export function Header({
                 <b className="font-display text-[15px] sm:text-[16.5px] font-semibold tracking-[.005em]">
                   Inmaculada Concepción
                 </b>
-                <span className="text-[12.5px] text-muted">Parroquia · Ciudad Arce</span>
+                <span className="text-[13.5px] text-muted">Parroquia · Ciudad Arce</span>
               </span>
             </Link>
 
@@ -285,8 +285,10 @@ export function Header({
         role="dialog"
         aria-modal={open ? true : undefined}
         inert={!open}
-        className={`fixed bottom-0 right-0 top-0 z-[90] flex w-[min(86vw,360px)] flex-col overflow-y-auto overscroll-contain bg-white p-[22px] shadow-lg transition-transform duration-[280ms] ease-[cubic-bezier(.32,.72,0,1)] ${
-          open ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed bottom-0 right-0 top-0 z-[90] flex w-[min(86vw,360px)] flex-col overflow-y-auto overscroll-contain bg-white p-[22px] transition-transform duration-[280ms] ease-[cubic-bezier(.32,.72,0,1)] ${
+          // La sombra solo con el menu abierto: cerrado queda pegado al borde y su
+          // sombra se veia como una franja gris en todas las paginas.
+          open ? 'translate-x-0 shadow-lg' : 'translate-x-full'
         }`}
         aria-label="Menú móvil"
       >

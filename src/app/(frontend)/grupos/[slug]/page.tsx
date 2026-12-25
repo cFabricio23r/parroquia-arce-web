@@ -96,7 +96,7 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
       >
         <Container>
           <div className="pb-10 pt-[54px]">
-            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[13.5px] text-muted">
+            <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-muted">
               <Link href="/" className="hover:text-blue">
                 Inicio
               </Link>
@@ -180,7 +180,7 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
                     />
                   </div>
                   {item.groupPhoto.caption && (
-                    <figcaption className="mt-2 text-[13.5px] text-muted">
+                    <figcaption className="mt-2 text-[14.5px] text-muted">
                       {item.groupPhoto.caption}
                     </figcaption>
                   )}
@@ -193,22 +193,22 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
               {hasMeeting && (
                 <div className="rounded-xl border border-border bg-bg-soft p-6">
                   <h2 className="mb-4 font-display text-[20px] font-medium">Reuniones</h2>
-                  <dl className="flex flex-col gap-4 text-[14.5px]">
+                  <dl className="flex flex-col gap-4 text-[15.5px]">
                     {meeting?.day && (
                       <div>
-                        <dt className="text-[12px] font-bold uppercase tracking-[.1em] text-muted">Día</dt>
+                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">Día</dt>
                         <dd className="mt-1">{meeting.day}</dd>
                       </div>
                     )}
                     {meeting?.time && (
                       <div>
-                        <dt className="text-[12px] font-bold uppercase tracking-[.1em] text-muted">Hora</dt>
+                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">Hora</dt>
                         <dd className="mt-1">{meeting.time}</dd>
                       </div>
                     )}
                     {meeting?.place && (
                       <div>
-                        <dt className="text-[12px] font-bold uppercase tracking-[.1em] text-muted">Lugar</dt>
+                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">Lugar</dt>
                         <dd className="mt-1">{meeting.place}</dd>
                       </div>
                     )}

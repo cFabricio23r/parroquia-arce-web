@@ -4,7 +4,7 @@ export type Variant = 'blue' | 'sky' | 'amber' | 'live'
 
 /** ds.css:131 */
 const base =
-  'inline-flex items-center gap-[7px] rounded-pill px-[13px] py-[6px] text-[12.5px] font-bold'
+  'inline-flex items-center gap-[7px] rounded-pill px-[13px] py-[6px] text-[13.5px] font-bold'
 
 /** ds.css:132-135 */
 const variants: Record<Variant, string> = {

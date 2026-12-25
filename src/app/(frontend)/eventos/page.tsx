@@ -153,7 +153,7 @@ export default async function EventosPage() {
                       }}
                     />
                     <div className="relative max-w-[60ch]">
-                      <span className="text-[12.5px] font-bold uppercase tracking-[.15em] text-sky-light">
+                      <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-sky-light">
                         Evento destacado
                       </span>
                       <h2 className="my-3 font-display text-[clamp(30px,3.8vw,48px)] font-medium leading-[1.04]">
@@ -196,7 +196,7 @@ export default async function EventosPage() {
                               <span className="block font-display text-[26px] font-semibold leading-none">
                                 {String(day).padStart(2, '0')}
                               </span>
-                              <span className="mt-[2px] text-[11px] font-bold uppercase tracking-[.08em]">
+                              <span className="mt-[2px] text-[12px] font-bold uppercase tracking-[.08em]">
                                 {MES_CORTO[month]}
                               </span>
                             </span>
@@ -204,7 +204,7 @@ export default async function EventosPage() {
                               <h4 className="font-display text-[21px] font-semibold leading-[1.05]">
                                 {e.title}
                               </h4>
-                              <div className="mt-[5px] flex items-center gap-[7px] text-[14.5px] text-muted">
+                              <div className="mt-[5px] flex items-center gap-[7px] text-[15.5px] text-muted">
                                 <Icon name="pin" className="h-[15px] w-[15px] flex-none text-sky" />
                                 {svTime(e.startsAt)} · {e.locationName}
                               </div>

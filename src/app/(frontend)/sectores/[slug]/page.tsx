@@ -1,3 +1,4 @@
+import { sectorSummary } from '@/lib/sector-text'
 import type { Metadata } from 'next'
 import {
   breadcrumbJsonLd,
@@ -12,7 +13,6 @@ import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
 import { Container } from '@/components/ui/Container'
-import { Badge } from '@/components/ui/Badge'
 import { TeamList } from '@/components/community/TeamList'
 import { PhotoGallery } from '@/components/community/PhotoGallery'
 import { ContactLinks, hasContact } from '@/components/community/ContactLinks'
@@ -180,7 +180,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
             }
           >
             <div
-              className={`mb-[18px] flex flex-wrap items-center gap-[9px] text-[13.5px] ${crumbClass}`}
+              className={`mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] ${crumbClass}`}
             >
               <Link href="/" className={crumbHover}>
                 Inicio
@@ -192,18 +192,6 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
               <span className="opacity-50">/</span>
               <span className={onPhoto ? 'text-white' : 'text-text'}>{item.name}</span>
             </div>
-            {/* `self-start` NO es decorativo: con portada el contenedor es
-                `flex flex-col`, y sin esto el badge se estira a todo el ancho
-                del hero por el `align-items: stretch` que trae flex por defecto.
-                `inline-block` no alcanza — un hijo de flex ya no es inline. */}
-            {item.number != null &&
-              (onPhoto ? (
-                <span className="self-start rounded-pill bg-white/[.92] px-[13px] py-[5px] font-display text-[15px] font-semibold text-blue">
-                  Sector #{item.number}
-                </span>
-              ) : (
-                <Badge variant="blue">Sector #{item.number}</Badge>
-              ))}
             <div className="mt-3 flex items-center gap-4">
               {item.logo && typeof item.logo === 'object' && item.logo.url && (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -217,8 +205,11 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
                 {item.name}
               </h1>
             </div>
-            {item.summary && (
-              <p className={`mt-4 max-w-[60ch] text-[19px] ${leadClass}`}>{item.summary}</p>
+            {/* El numero ya esta en el nombre: sin insignia ni nombre repetido. */}
+            {sectorSummary(item.name, item.summary) && (
+              <p className={`mt-4 max-w-[60ch] text-[19px] ${leadClass}`}>
+                {sectorSummary(item.name, item.summary)}
+              </p>
             )}
           </div>
         </Container>
@@ -251,7 +242,9 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
               {showHistorySection && item.history && (
                 <section className="mt-10">
                   <h2 className="mb-3 font-display text-[26px] font-medium">Historia</h2>
-                  <div className="richtext"><RichText data={item.history} /></div>
+                  <div className="richtext">
+                    <RichText data={item.history} />
+                  </div>
                 </section>
               )}
 
@@ -282,7 +275,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
                     />
                   </div>
                   {item.groupPhoto.caption && (
-                    <figcaption className="mt-2 text-[13.5px] text-muted">
+                    <figcaption className="mt-2 text-[14.5px] text-muted">
                       {item.groupPhoto.caption}
                     </figcaption>
                   )}
@@ -297,13 +290,13 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
               <div className="sticky top-6 max-[980px]:static">
                 {(hasLocation(item.location) || (chapels.length === 0 && item.chapelName)) && (
                   <SidebarCard icon="pin" title="Datos del sector">
-                    <dl className="flex flex-col gap-4 text-[14.5px]">
+                    <dl className="flex flex-col gap-4 text-[15.5px]">
                       {/* `chapelName` es el atajo para el sector de una sola ermita
                           que no quiso crear un documento. Si hay ermitas cargadas,
                           mandan ellas y el texto suelto no aparece. */}
                       {chapels.length === 0 && item.chapelName && (
                         <div>
-                          <dt className="text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+                          <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">
                             Lugar de reunión
                           </dt>
                           <dd className="mt-1">{item.chapelName}</dd>
@@ -311,7 +304,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
                       )}
                       {hasLocation(item.location) && (
                         <div>
-                          <dt className="text-[12px] font-bold uppercase tracking-[.1em] text-muted">
+                          <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">
                             Ubicación
                           </dt>
                           <dd className="mt-2">

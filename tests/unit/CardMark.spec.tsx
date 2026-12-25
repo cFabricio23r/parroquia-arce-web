@@ -35,6 +35,12 @@ describe('CardMark', () => {
     expect(screen.queryByRole('img')).toBeNull()
   })
 
+  it('sin logo y con tipo, muestra el dibujo del tipo en lugar de la letra', () => {
+    const { container } = render(<CardMark logo={null} name="Consejo Económico" icon="heart" />)
+    expect(container.querySelector('svg')).not.toBeNull()
+    expect(screen.queryByText('C')).toBeNull()
+  })
+
   it('pone el monograma en mayuscula', () => {
     render(<CardMark logo={null} name="jumi" />)
     expect(screen.getByText('J')).toBeDefined()

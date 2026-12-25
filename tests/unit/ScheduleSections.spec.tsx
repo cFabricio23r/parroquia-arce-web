@@ -29,7 +29,7 @@ describe('ScheduleSections', () => {
     render(<ScheduleSections schedule={conTodo} officeHours={[]} mapUrl={null} />)
     expect(screen.getByRole('heading', { name: /Misas de la/ })).toBeTruthy()
     expect(screen.getByText('Domingo')).toBeTruthy()
-    expect(screen.getByText('6:00 a.m.')).toBeTruthy()
+    expect(screen.getByText('6:00 a. m.')).toBeTruthy()
   })
 
   // El corazon de la obra: una devocion NO puede aparecer bajo el rotulo de misas.
@@ -39,7 +39,7 @@ describe('ScheduleSections', () => {
     const semana = screen.getByRole('region', { name: /Durante la/ })
     expect(misas.textContent).not.toContain('Hora Santa')
     expect(semana.textContent).toContain('Hora Santa')
-    expect(semana.textContent).toContain('7:15 p.m.')
+    expect(semana.textContent).toContain('7:15 p. m.')
   })
 
   it('rotula una fila de confesiones como confesiones', () => {

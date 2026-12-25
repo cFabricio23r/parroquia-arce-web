@@ -12,7 +12,7 @@ export function ReflectionFeature({ reflection: r }: { reflection: ReflectionVie
       <Container>
         <div className="mb-[26px] flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.14em] text-blue">
+            <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-blue">
               Reflexión de la semana
             </p>
             <h2 className="font-display text-[clamp(30px,4vw,44px)] font-medium leading-[1.05] text-navy">
@@ -47,14 +47,14 @@ export function ReflectionFeature({ reflection: r }: { reflection: ReflectionVie
               </span>
               <div>
                 <p className="text-[16px] font-semibold text-white">Escuchar la reflexión</p>
-                <p className="mt-0.5 text-[14px] text-[#B6C6DD]">
+                <p className="mt-0.5 text-[15px] text-[#B6C6DD]">
                   {r.durationMinutes ? `Audio · ${r.durationMinutes} min` : 'Audio'}
                 </p>
               </div>
             </div>
           </div>
           <div className="flex flex-[999_1_480px] flex-col justify-center gap-[18px] p-[clamp(24px,4vw,44px)] lg:px-12">
-            <p className="text-[13px] text-muted">Semana del {weekRangeLabel(r.weekOf)}</p>
+            <p className="text-[14px] text-muted">Semana del {weekRangeLabel(r.weekOf)}</p>
             {r.quote ? (
               <>
                 <p className="font-display text-[clamp(24px,3vw,34px)] italic leading-[1.2] text-navy">

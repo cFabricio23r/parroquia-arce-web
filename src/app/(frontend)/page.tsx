@@ -14,6 +14,9 @@ import { HeroSlider } from '@/components/site/HeroSlider'
 import { newsCategoryVariant, newsCategoryLabel, formatDate } from '@/lib/news-format'
 import { svDate, svParts, svStartOfToday, svTime } from '@/lib/sv-date'
 import { eventTypeLabel } from '@/lib/event-types'
+import { NextMass } from '@/components/site/NextMass'
+import { upcomingMasses } from '@/lib/next-mass'
+import { sectorSummary } from '@/lib/sector-text'
 import { deriveSchedule } from '@/lib/parish-schedule'
 import { GroupCard } from '@/components/community/GroupCard'
 import { ClergySection } from '@/components/community/ClergySection'
@@ -71,8 +74,10 @@ const eventTypeVariant = (t?: string | null): Variant =>
 export default async function HomePage() {
   const payload = await getPayload({ config: await config })
 
+  const now = new Date()
   const [
     eventsRes,
+    massEventsRes,
     groupsRes,
     newsRes,
     sectorsRes,
@@ -95,6 +100,21 @@ export default async function HomePage() {
       },
       sort: 'startsAt',
       limit: 4,
+    }),
+    // Misas de la agenda de las próximas dos semanas, para la próxima misa.
+    payload.find({
+      collection: 'events',
+      where: {
+        status: { equals: 'published' },
+        eventType: { in: ['misa', 'patronal'] },
+        startsAt: {
+          greater_than_equal: svStartOfToday(now).toISOString(),
+          less_than: new Date(svStartOfToday(now).getTime() + 15 * 86_400_000).toISOString(),
+        },
+      },
+      sort: 'startsAt',
+      limit: 100,
+      depth: 0,
     }),
     payload.find({
       collection: 'groups',
@@ -167,6 +187,7 @@ export default async function HomePage() {
   // Horarios y sacramentos: solo lo cargado en el CMS. Sin respaldo editorial.
   const { misas, devociones, sacramentos, hasMisas, hasDevociones, hasSacramentos } =
     deriveSchedule(contactGlobal)
+  const massSlots = upcomingMasses(misas, massEventsRes.docs, now)
 
   // Accesos rapidos. La tarjeta de misas solo entra si hay horarios cargados;
   // las columnas se derivan del conteo para no dejar un hueco cuando son 3.
@@ -259,29 +280,50 @@ export default async function HomePage() {
       {/* HERO — full-bleed (edge to edge); el contenido se alinea al container */}
       <HeroSlider images={heroImages}>
         <Container>
-          <div className="max-w-[680px] pb-7 pt-[150px] max-[600px]:pt-14">
-            <span className="mb-4 inline-flex items-center gap-[10px] text-[14.5px] font-semibold text-white [text-shadow:0_1px_10px_rgba(5,23,51,.7)]">
-              <span className="h-[2px] w-7 flex-none bg-amber" />
-              {heroLocation}
-            </span>
-            <h1 className="text-balance font-display text-[clamp(38px,5vw,64px)] font-medium leading-[1.03] tracking-[-.02em] text-white [text-shadow:0_2px_20px_rgba(5,23,51,.45)]">
-              {hero?.title || 'Una casa abierta para vivir la fe en comunidad.'}
-            </h1>
-            <p className="mt-[18px] max-w-[52ch] text-[clamp(16px,1.4vw,18.5px)] leading-[1.6] text-[#e9f1fb]/90">
-              {hero?.subtitle ||
-                'Somos la Parroquia Inmaculada Concepción de María en Ciudad Arce: una comunidad católica que sigue a Jesucristo, celebra los sacramentos y comparte el Evangelio con amor y servicio.'}
-            </p>
-            {/* Sin horarios cargados el CTA de misas desaparece; para que el hero
-                no quede con un solo boton debil, el secundario promueve a ambar. */}
-            <div className="mt-[26px] flex flex-wrap gap-3">
-              {hasMisas && (
-                <Button href="/horarios" variant="amber" size="lg">
-                  Horarios de misa
+          {/* En el celular la próxima misa va pegada al título; en pantallas anchas,
+              a la derecha y a la altura de todo el texto. */}
+          <div
+            className={`grid gap-x-12 pb-7 pt-[150px] max-[960px]:pt-14 ${
+              massSlots.length > 0
+                ? 'min-[961px]:grid-cols-[minmax(0,680px)_minmax(320px,1fr)]'
+                : 'max-w-[680px]'
+            }`}
+          >
+            <div>
+              <span className="mb-4 inline-flex items-center gap-[10px] text-[14.5px] font-semibold text-white [text-shadow:0_1px_10px_rgba(5,23,51,.7)]">
+                <span className="h-[2px] w-7 flex-none bg-amber" />
+                {heroLocation}
+              </span>
+              <h1 className="text-balance font-display text-[clamp(38px,5vw,64px)] font-medium leading-[1.03] tracking-[-.02em] text-white [text-shadow:0_2px_20px_rgba(5,23,51,.45)]">
+                {hero?.title || 'Una casa abierta para vivir la fe en comunidad.'}
+              </h1>
+            </div>
+            {massSlots.length > 0 && (
+              <div className="mt-6 empty:hidden min-[961px]:col-start-2 min-[961px]:row-span-2 min-[961px]:row-start-1 min-[961px]:mt-0 min-[961px]:self-end">
+                <NextMass
+                  slots={massSlots}
+                  renderedAt={now.toISOString()}
+                  mapUrl={contactGlobal.mapUrl}
+                />
+              </div>
+            )}
+            <div>
+              <p className="mt-[18px] max-w-[52ch] text-[clamp(16px,1.4vw,18.5px)] leading-[1.6] text-[#e9f1fb]/90">
+                {hero?.subtitle ||
+                  'Somos la Parroquia Inmaculada Concepción de María en Ciudad Arce: una comunidad católica que sigue a Jesucristo, celebra los sacramentos y comparte el Evangelio con amor y servicio.'}
+              </p>
+              {/* Sin horarios cargados el CTA de misas desaparece; para que el hero
+                  no quede con un solo boton debil, el secundario promueve a ambar. */}
+              <div className="mt-[26px] flex flex-wrap gap-3">
+                {hasMisas && (
+                  <Button href="/horarios" variant="amber" size="lg">
+                    Horarios de misa
+                  </Button>
+                )}
+                <Button href="/contacto" variant={hasMisas ? 'outline-light' : 'amber'} size="lg">
+                  Contactá con la parroquia
                 </Button>
-              )}
-              <Button href="/contacto" variant={hasMisas ? 'outline-light' : 'amber'} size="lg">
-                Contactá con la parroquia
-              </Button>
+              </div>
             </div>
           </div>
         </Container>
@@ -291,14 +333,14 @@ export default async function HomePage() {
           <div className="border-t border-white/10 bg-[rgba(5,23,51,.75)]">
             <Container>
               <div className="flex flex-wrap items-center gap-x-[26px] gap-y-2 py-[15px]">
-                <span className="inline-flex items-center gap-[9px] text-[14px] font-bold text-white">
+                <span className="inline-flex items-center gap-[9px] text-[15px] font-bold text-white">
                   <span className="grid h-[15px] w-[15px] place-items-center rounded-full border-[1.6px] border-amber">
                     <span className="h-[5px] w-px bg-amber" />
                   </span>
                   Misas
                 </span>
                 {misas.map((m) => (
-                  <span key={m.id} className="text-[14px] text-[#c9d8ec]">
+                  <span key={m.id} className="text-[15px] text-[#c9d8ec]">
                     <b className="font-semibold text-white">{m.label}</b>{' '}
                     <ScheduleTimes value={m.time} />
                   </span>
@@ -344,7 +386,7 @@ export default async function HomePage() {
                     <b className="block font-display text-[18.5px] font-medium text-navy">
                       {title}
                     </b>
-                    <span className="mt-[3px] block text-[13px] text-muted">{desc}</span>
+                    <span className="mt-[3px] block text-[14px] text-muted">{desc}</span>
                   </div>
                 </Link>
               </Reveal>
@@ -386,9 +428,10 @@ export default async function HomePage() {
                   </div>
                 )}
                 {eventos.map(([eslug, d, m, title, loc, cat, variant], i) => (
-                  <div
+                  <Link
                     key={eslug}
-                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-5 rounded-md p-5 ${
+                    href={`/eventos/${eslug}`}
+                    className={`group grid grid-cols-[auto_1fr_auto] items-center gap-5 rounded-md p-5 hover:bg-bg-soft max-[600px]:gap-4 max-[600px]:p-4 ${
                       i > 0 ? 'border-t border-line-soft' : ''
                     }`}
                   >
@@ -396,18 +439,20 @@ export default async function HomePage() {
                       <span className="block font-display text-[26px] font-semibold leading-none">
                         {d}
                       </span>
-                      <span className="mt-[2px] text-[11px] font-bold uppercase tracking-[.08em]">
+                      <span className="mt-[2px] text-[12px] font-bold uppercase tracking-[.08em]">
                         {m}
                       </span>
                     </span>
                     <div>
-                      <h4 className="font-display text-[19px] font-semibold">{title}</h4>
-                      <p className="text-[14px] text-muted">{loc}</p>
+                      <h4 className="font-display text-[19px] font-semibold group-hover:text-blue">
+                        {title}
+                      </h4>
+                      <p className="text-[15px] text-muted">{loc}</p>
                     </div>
                     <Badge variant={variant} className="max-[600px]:hidden">
                       {cat}
                     </Badge>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </Reveal>
@@ -436,7 +481,7 @@ export default async function HomePage() {
                   />
                 )}
                 <div className="relative p-6 sm:p-8">
-                  <span className="text-[12.5px] font-bold uppercase tracking-[.15em] text-sky-light">
+                  <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-sky-light">
                     Evento destacado
                   </span>
                   <h3 className="my-3 font-display text-[26px] font-medium leading-[1.08]">
@@ -482,15 +527,15 @@ export default async function HomePage() {
                   <MediaImage cover={featuredSector.cover} />
                 </div>
                 <div className="flex flex-col p-9">
-                  <span className="text-[12.5px] font-bold uppercase tracking-[.15em] text-blue">
+                  <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-blue">
                     Sector destacado
                   </span>
                   <h3 className="my-3 font-display text-[28px] font-medium">
                     {featuredSector.name}
                   </h3>
-                  {featuredSector.summary && (
+                  {sectorSummary(featuredSector.name, featuredSector.summary) && (
                     <p className="text-[15px] leading-[1.55] text-muted">
-                      {featuredSector.summary}
+                      {sectorSummary(featuredSector.name, featuredSector.summary)}
                     </p>
                   )}
                   <div className="my-5 flex flex-wrap gap-2">
@@ -574,11 +619,11 @@ export default async function HomePage() {
                       {cat}
                     </Badge>
                     <div>
-                      <div className="text-[12.5px] font-semibold text-muted">{dt}</div>
+                      <div className="text-[13.5px] font-semibold text-muted">{dt}</div>
                       <h4 className="font-display text-[17px] font-semibold leading-[1.1]">
                         {title}
                       </h4>
-                      <p className="mt-1 text-[13.5px] text-muted">{desc}</p>
+                      <p className="mt-1 text-[14.5px] text-muted">{desc}</p>
                     </div>
                   </Link>
                 ))}
@@ -606,13 +651,13 @@ export default async function HomePage() {
                       'radial-gradient(90% 70% at 82% 0%, rgba(97,194,230,.22), transparent 55%)',
                   }}
                 />
-                <span className="relative text-[12.5px] font-bold uppercase tracking-[.15em] text-sky-light">
+                <span className="relative text-[13.5px] font-bold uppercase tracking-[.15em] text-sky-light">
                   YouTube · En vivo los domingos
                 </span>
                 <h3 className="relative mt-2 font-display text-[24px] font-medium leading-[1.1]">
                   Celebraciones, homilías y momentos especiales de la parroquia
                 </h3>
-                <span className="relative mt-4 text-[14.5px] font-bold text-white">
+                <span className="relative mt-4 text-[15.5px] font-bold text-white">
                   Ver transmisiones →
                 </span>
               </Link>
@@ -647,7 +692,7 @@ export default async function HomePage() {
               {hasMisas && (
                 <Reveal>
                   <div className="rounded-xl border border-border bg-blue-soft p-[30px]">
-                    <span className="text-[12.5px] font-bold uppercase tracking-[.15em] text-blue">
+                    <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-blue">
                       Horarios de misa
                     </span>
                     <h3 className="mb-5 mt-3 font-display text-[30px] font-medium leading-[1.05]">
@@ -673,7 +718,7 @@ export default async function HomePage() {
               {hasDevociones ? (
                 <Reveal>
                   <div className="rounded-xl border border-border bg-white p-[30px]">
-                    <span className="text-[12.5px] font-bold uppercase tracking-[.15em] text-blue">
+                    <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-blue">
                       Durante la semana
                     </span>
                     <h3 className="mb-5 mt-3 font-display text-[30px] font-medium leading-[1.05]">
@@ -683,7 +728,7 @@ export default async function HomePage() {
                       {devociones.map((d) => (
                         <div key={d.id} className="rounded-md bg-bg-soft p-[16px_20px]">
                           {d.detail && <b className="block font-display text-[17px]">{d.detail}</b>}
-                          <span className="text-[14.5px] text-muted">
+                          <span className="text-[15.5px] text-muted">
                             {d.kind === 'confesion' && !d.detail ? 'Confesiones · ' : ''}
                             {d.label} ·{' '}
                             <b className="font-extrabold text-blue">
@@ -710,7 +755,7 @@ export default async function HomePage() {
                           {s.title.charAt(0).toUpperCase()}
                         </span>
                         <h4 className="font-display text-[20px] font-semibold">{s.title}</h4>
-                        <p className="text-[14px] leading-[1.45] text-muted">{s.detail}</p>
+                        <p className="text-[15px] leading-[1.45] text-muted">{s.detail}</p>
                       </div>
                     ))}
                   </div>

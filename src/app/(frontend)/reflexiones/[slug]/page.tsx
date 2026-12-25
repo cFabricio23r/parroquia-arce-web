@@ -52,7 +52,7 @@ export default async function ReflexionDetalle({
       <section className="bg-navy text-white">
         <Container>
           <div className="pb-[72px] pt-8 sm:pt-[54px]">
-            <nav aria-label="Migas de pan" className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[13.5px] text-white/70">
+            <nav aria-label="Migas de pan" className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-white/70">
               <Link href="/" className="hover:text-white">
                 Inicio
               </Link>
@@ -65,7 +65,7 @@ export default async function ReflexionDetalle({
                 {r.title}
               </span>
             </nav>
-            <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-sky-light">
+            <div className="text-[14px] font-bold uppercase tracking-[0.12em] text-sky-light">
               Reflexión de la semana · {weekRangeLabel(r.weekOf)}
             </div>
             <h1 className="mt-3 max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">

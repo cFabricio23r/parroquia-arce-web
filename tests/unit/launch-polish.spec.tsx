@@ -135,9 +135,9 @@ describe('Launch polish', () => {
     expect(screen.getByText(/oficina parroquial/)).toBeTruthy()
   })
 
-  it('keeps each time and its unit together without losing the original text', () => {
+  it('keeps each time and its unit together, all written the same way', () => {
     const { container } = render(<ScheduleTimes value="6:00 AM | 9:00 AM | 12:00 MD | 05:00 PM" />)
-    expect(screen.getByText('05:00 PM').className).toContain('whitespace-nowrap')
-    expect(container.textContent).toBe('6:00 AM | 9:00 AM | 12:00 MD | 05:00 PM')
+    expect(screen.getByText('5:00 p. m.').className).toContain('whitespace-nowrap')
+    expect(container.textContent).toBe('6:00 a. m. · 9:00 a. m. · 12:00 m. · 5:00 p. m.')
   })
 })
