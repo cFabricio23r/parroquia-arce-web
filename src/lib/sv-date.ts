@@ -52,6 +52,20 @@ const svOffsetMinutes = (at: Date) => {
 }
 
 /**
+ * El mismo instante escrito con la hora local y su offset:
+ * "2026-12-27T01:00:00Z" -> "2026-12-26T19:00:00-06:00". Google pide el offset
+ * local en los eventos; en UTC, uno de la noche parece del dia siguiente.
+ */
+export const svIso = (value: string | Date) => {
+  const at = new Date(value)
+  const offset = svOffsetMinutes(at)
+  const local = new Date(at.getTime() + offset * 60_000).toISOString().slice(0, 19)
+  const abs = Math.abs(offset)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${local}${offset < 0 ? '-' : '+'}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
+}
+
+/**
  * Medianoche de HOY en El Salvador, como `Date` en UTC.
  *
  * Es el corte de "a partir de hoy" en las consultas de la agenda: un evento de

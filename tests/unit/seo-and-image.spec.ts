@@ -86,9 +86,23 @@ describe('seo', () => {
     expect(text).toContain('Templo parroquial')
     const ld = eventJsonLd(ev)
     expect(ld['@type']).toBe('Event')
-    expect(ld.startDate).toBe('2026-12-25T02:00:00Z')
+    // Con la hora local: en UTC, la misa del 24 en la noche parece del 25.
+    expect(ld.startDate).toBe('2026-12-24T20:00:00-06:00')
+    // Sin hora de fin no se inventa una; sin foto va la imagen general.
+    expect(ld).not.toHaveProperty('endDate')
+    expect(ld.image).toEqual(['https://www.parroquiaciudadarce.org/imagen-compartir'])
     expect(ld.location.name).toBe('Templo parroquial')
     expect(ld.url).toBe('https://www.parroquiaciudadarce.org/eventos/nochebuena')
+
+    const vigilia = eventJsonLd({
+      ...ev,
+      startsAt: '2026-12-27T01:00:00.000Z',
+      endsAt: '2026-12-27T06:00:00.000Z',
+      cover: { url: photo, alt: 'Gruta' },
+    })
+    expect(vigilia.startDate).toBe('2026-12-26T19:00:00-06:00')
+    expect(vigilia.endDate).toBe('2026-12-27T00:00:00-06:00')
+    expect(vigilia.image[0]).toContain('w=1200')
   })
 
   it('la descripcion de un sector nombra la ermita y Ciudad Arce', () => {

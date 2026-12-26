@@ -3,7 +3,7 @@ import { LOGO_URL, PARISH_PHONE_INTL, SITE_URL } from '@/lib/site-url'
 import { FACEBOOK_PAGE, YOUTUBE_CHANNEL } from '@/lib/social-live'
 import { optimizedUrl } from '@/lib/image'
 import { hasRichText } from '@/lib/rich-text'
-import { svDate, svTime } from '@/lib/sv-date'
+import { svDate, svIso, svTime } from '@/lib/sv-date'
 
 /**
  * Metadatos de cada pagina para Google y para la vista previa al compartir.
@@ -139,7 +139,12 @@ export function eventDescription(event: EventLike): string {
   return `${event.title}: ${fecha}, ${hora}${lugar}. ${PARISH_NAME}, Ciudad Arce.`
 }
 
-/** Datos estructurados de un evento proximo, para que Google lo muestre con fecha y lugar. */
+/**
+ * Datos estructurados de un evento proximo, para que Google lo muestre con fecha
+ * y lugar. `endDate` va solo si la parroquia cargo la hora de fin: Google pide no
+ * adivinar horas. `offers` y `performer` son para eventos con entradas y
+ * artistas; en una misa no aplican, aunque Search Console los sugiera.
+ */
 export function eventJsonLd(event: EventLike) {
   const img = event.cover && typeof event.cover === 'object' && event.cover.url ? event.cover : null
   return {
@@ -147,8 +152,8 @@ export function eventJsonLd(event: EventLike) {
     '@type': 'Event',
     name: event.title,
     description: eventDescription(event),
-    startDate: event.startsAt,
-    ...(event.endsAt ? { endDate: event.endsAt } : {}),
+    startDate: svIso(event.startsAt),
+    ...(event.endsAt ? { endDate: svIso(event.endsAt) } : {}),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     url: `${SITE_URL}/eventos/${event.slug}`,
@@ -163,7 +168,8 @@ export function eventJsonLd(event: EventLike) {
       },
     },
     organizer: { '@type': 'Organization', name: PARISH_NAME, url: SITE_URL },
-    ...(img ? { image: [absoluteUrl(optimizedUrl(img.url as string, 1200))] } : {}),
+    // Sin foto propia, la imagen general con el logo (la misma que al compartir).
+    image: [absoluteUrl(img ? optimizedUrl(img.url as string, 1200) : '/imagen-compartir')],
   }
 }
 

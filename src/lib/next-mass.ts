@@ -77,7 +77,10 @@ export function formatScheduleTime(value: string): string {
 }
 
 /** Hora de una misa: el mediodía exacto se dice "12:00 m.". */
-export const massTime = (at: string) => svTime(at).replace(/^12:00\s*p\.\s*m\./, '12:00 m.')
+export const massTime = (at: string) =>
+  svTime(at)
+    .replace(/^12:00\s*p\.\s*m\./, '12:00 m.')
+    .replace(/\s/g, '\u00a0') // que "5:00 p. m." no se parta en dos renglones
 
 /** Domingo de Pascua (cómputo gregoriano), como [mes 0-11, día]. */
 function easter(year: number): [number, number] {
