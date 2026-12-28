@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { MemoriasPlayer } from '@/components/site/memorias/MemoriasPlayer'
 import { MEMORIAS } from '@/lib/memorias'
-import { currentMoment, memoriasFiles } from '@/lib/memorias-server'
+import { currentMoment, isPreview, memoriasFiles, memoriasUploaded } from '@/lib/memorias-server'
 import { pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site-url'
 
@@ -63,6 +63,7 @@ export default async function MemoriasPage({ searchParams }: Props) {
   }
 
   const files = memoriasFiles()
+  if (!isPreview() && !(files && (await memoriasUploaded(files.video)))) notFound()
 
   return (
     <section className="bg-navy pb-[clamp(40px,6vw,80px)] text-white">

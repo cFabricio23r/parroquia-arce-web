@@ -31,7 +31,7 @@ import { SponsorStrip } from '@/components/sponsors/SponsorStrip'
 import { getActiveSponsors } from '@/lib/sponsors'
 import { jsonLdString, parishJsonLd, websiteJsonLd } from '@/lib/seo'
 import { MemoriasPromo } from '@/components/site/memorias/MemoriasPromo'
-import { currentMoment, memoriasFiles } from '@/lib/memorias-server'
+import { currentMoment, memoriasFiles, memoriasUploaded } from '@/lib/memorias-server'
 
 export const metadata: Metadata = {
   // absolute: el titulo de la portada es lo que Google muestra como nombre del
@@ -190,6 +190,10 @@ export default async function HomePage() {
   const { misas, devociones, sacramentos, hasMisas, hasDevociones, hasSacramentos } =
     deriveSchedule(contactGlobal)
   const massSlots = upcomingMasses(misas, massEventsRes.docs, now)
+
+  const memoriasLinks = currentMoment(now) === 'abierto' ? memoriasFiles(now) : null
+  const memorias =
+    memoriasLinks && (await memoriasUploaded(memoriasLinks.video)) ? memoriasLinks : null
 
   // Accesos rapidos. La tarjeta de misas solo entra si hay horarios cargados;
   // las columnas se derivan del conteo para no dejar un hueco cuando son 3.
@@ -354,9 +358,7 @@ export default async function HomePage() {
       </HeroSlider>
 
       {/* Memorias Parroquiales 2026: solo del 31 de diciembre, 9 p. m., al 6 de enero. */}
-      {currentMoment(now) === 'abierto' && (
-        <MemoriasPromo poster={memoriasFiles(now)?.poster ?? null} />
-      )}
+      {memorias && <MemoriasPromo poster={memorias.poster} />}
 
       {/* Accesos rápidos con imagen */}
       <section className="py-[clamp(28px,4vw,44px)]">

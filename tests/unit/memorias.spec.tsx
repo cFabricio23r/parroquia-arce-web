@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoriasPlayer } from '@/components/site/memorias/MemoriasPlayer'
 import { MemoriasPromo } from '@/components/site/memorias/MemoriasPromo'
 import { clock, MEMORIAS, memoriasMoment } from '@/lib/memorias'
-import { currentMoment, memoriasFiles } from '@/lib/memorias-server'
+import { currentMoment, memoriasFiles, memoriasUploaded } from '@/lib/memorias-server'
 import { signedObjectUrl } from '@/lib/signed-url'
 
 const sv = (local: string) => new Date(`${local}-06:00`)
@@ -61,6 +61,25 @@ describe('enlace firmado', () => {
     const end = MEMORIAS.opensAt.getTime() + Number(url.searchParams.get('X-Amz-Expires')) * 1000
     expect(end).toBe(MEMORIAS.closesAt.getTime())
     expect(url.href).not.toContain('secreto')
+  })
+})
+
+describe('si el video todavía no está', () => {
+  it('solo un "no existe" claro oculta las memorias', async () => {
+    const answer = (status: number) =>
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => new Response(null, { status })),
+      )
+    answer(404)
+    expect(await memoriasUploaded('https://x/v.mp4')).toBe(false)
+    answer(206)
+    expect(await memoriasUploaded('https://x/v.mp4')).toBe(true)
+    answer(503)
+    expect(await memoriasUploaded('https://x/v.mp4')).toBe(true)
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('sin red')))
+    expect(await memoriasUploaded('https://x/v.mp4')).toBe(true)
+    vi.unstubAllGlobals()
   })
 })
 

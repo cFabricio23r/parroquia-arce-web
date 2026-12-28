@@ -1,7 +1,7 @@
 import { MEMORIAS, memoriasMoment, type MemoriasMoment } from '@/lib/memorias'
 import { signedObjectUrl } from '@/lib/signed-url'
 
-const isPreview = () => process.env.VERCEL_ENV === 'preview'
+export const isPreview = () => process.env.VERCEL_ENV === 'preview'
 
 /**
  * En que momento esta la publicacion. En las vistas previas de Vercel, que piden
@@ -34,4 +34,23 @@ export function memoriasFiles(now = new Date()): { video: string; poster: string
       { path: `${MEMORIAS.bucket}/${file}`, from, until },
     )
   return { video: sign(MEMORIAS.video), poster: sign(MEMORIAS.poster) }
+}
+
+/**
+ * Si el video ya esta subido. Con la hora cumplida pero sin archivo, la web no
+ * anuncia nada: mejor que una pagina con un reproductor roto. Solo cuenta un
+ * "no existe" claro; si Storage tarda o falla un momento, se sigue adelante.
+ */
+export async function memoriasUploaded(video: string): Promise<boolean> {
+  try {
+    const res = await fetch(video, {
+      headers: { range: 'bytes=0-0' },
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(4000),
+    })
+    await res.body?.cancel()
+    return res.status < 400 || res.status >= 500
+  } catch {
+    return true
+  }
 }
