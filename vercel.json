@@ -1,0 +1,1 @@
+{ "buildCommand": "npx vitest run tests/unit/memorias.spec.tsx tests/unit/launch-polish.spec.tsx && npm run build" }
