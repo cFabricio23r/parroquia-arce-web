@@ -30,6 +30,8 @@ import { ReflectionFeature } from '@/components/reflections/ReflectionFeature'
 import { SponsorStrip } from '@/components/sponsors/SponsorStrip'
 import { getActiveSponsors } from '@/lib/sponsors'
 import { jsonLdString, parishJsonLd, websiteJsonLd } from '@/lib/seo'
+import { MemoriasPromo } from '@/components/site/memorias/MemoriasPromo'
+import { currentMoment, memoriasFiles } from '@/lib/memorias-server'
 
 export const metadata: Metadata = {
   // absolute: el titulo de la portada es lo que Google muestra como nombre del
@@ -350,6 +352,11 @@ export default async function HomePage() {
           </div>
         )}
       </HeroSlider>
+
+      {/* Memorias Parroquiales 2026: solo del 31 de diciembre, 9 p. m., al 6 de enero. */}
+      {currentMoment(now) === 'abierto' && (
+        <MemoriasPromo poster={memoriasFiles(now)?.poster ?? null} />
+      )}
 
       {/* Accesos rápidos con imagen */}
       <section className="py-[clamp(28px,4vw,44px)]">
