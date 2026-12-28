@@ -289,7 +289,7 @@ const DICIEMBRE: CalendarizationRow[] = [
   row({ d: 28, m: 12, title: 'Seminario de Vida en El Espíritu Santo', location: CASA_RETIRO, audience: PARROQUIA, responsible: 'RCC Ciudad Arce', start: null, note: TODO_EL_DIA }),
   comisionEvangelizacion(29, 12),
   row({ d: 29, m: 12, title: 'Seminario de Vida en El Espíritu Santo', location: CASA_RETIRO, audience: PARROQUIA, responsible: 'RCC Ciudad Arce', start: null, note: TODO_EL_DIA }),
-  row({ d: 31, m: 12, title: 'Memorias parroquiales', location: TEMPLO, audience: PARROQUIA, responsible: 'Medios de comunicación', start: '18:00' }),
+  row({ d: 31, m: 12, title: 'Memorias parroquiales', location: TEMPLO, audience: PARROQUIA, responsible: 'Medios de comunicación', start: '19:00' }),
   row({ d: 31, m: 12, title: 'Misa de fin de año', location: TEMPLO, audience: PARROQUIA, responsible: 'Liturgia', start: '20:00', type: 'misa' }),
 ]
 
