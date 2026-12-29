@@ -4,16 +4,14 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import { Icon } from '@/components/ui/Icon'
 import config from '@/payload.config'
-import type { Event } from '@/payload-types'
 import { Container } from '@/components/ui/Container'
 import { PageHero } from '@/components/site/PageHero'
-import { Badge } from '@/components/ui/Badge'
+import { AgendaBrowser } from '@/components/agenda/AgendaBrowser'
 import { Button } from '@/components/ui/Button'
 import { MediaImage } from '@/components/news/MediaImage'
 import { Reveal } from '@/components/news/Reveal'
-import { eventTimeLabel } from '@/lib/event-time'
-import { svDate, svParts, svStartOfToday } from '@/lib/sv-date'
-import { eventTypeLabel } from '@/lib/event-types'
+import { toAgendaItem } from '@/lib/agenda'
+import { svDate, svStartOfToday } from '@/lib/sv-date'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Agenda parroquial',
@@ -22,58 +20,6 @@ export const metadata: Metadata = pageMetadata({
   path: '/eventos',
 })
 export const revalidate = 300
-
-const MESES = [
-  'Enero',
-  'Febrero',
-  'Marzo',
-  'Abril',
-  'Mayo',
-  'Junio',
-  'Julio',
-  'Agosto',
-  'Septiembre',
-  'Octubre',
-  'Noviembre',
-  'Diciembre',
-]
-const MES_CORTO = [
-  'Ene',
-  'Feb',
-  'Mar',
-  'Abr',
-  'May',
-  'Jun',
-  'Jul',
-  'Ago',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dic',
-]
-
-const typeVariant = (t?: string | null): 'blue' | 'sky' | 'amber' => {
-  if (t === 'patronal' || t === 'vigilia' || t === 'novena') return 'amber'
-  if (t === 'reunion' || t === 'jornada') return 'sky'
-  return 'blue'
-}
-
-/** Agrupa los eventos por "Mes Año" preservando el orden cronológico. */
-function groupByMonth(events: Event[]) {
-  const groups: { key: string; label: string; events: Event[] }[] = []
-  for (const e of events) {
-    const { year, month } = svParts(e.startsAt)
-    const key = `${year}-${month}`
-    const label = `${MESES[month]} ${year}`
-    let g = groups.find((x) => x.key === key)
-    if (!g) {
-      g = { key, label, events: [] }
-      groups.push(g)
-    }
-    g.events.push(e)
-  }
-  return groups
-}
 
 export default async function EventosPage() {
   const payload = await getPayload({ config: await config })
@@ -91,8 +37,8 @@ export default async function EventosPage() {
     limit: 1000,
   })
 
-  const featured = docs.find((e) => e.isFeatured) ?? docs[0]
-  const months = groupByMonth(docs)
+  // Solo lo marcado como destacado en /admin: repetir la primera de la lista no destaca nada.
+  const featured = docs.find((e) => e.isFeatured)
 
   return (
     <>
@@ -121,17 +67,6 @@ export default async function EventosPage() {
             </div>
           ) : (
             <>
-              <nav aria-label="Meses de la agenda" className="mb-6 flex flex-wrap gap-2">
-                {months.map((month) => (
-                  <a
-                    key={month.key}
-                    href={`#month-${month.key}`}
-                    className="inline-flex min-h-11 items-center rounded-pill border border-border bg-white px-4 py-2 font-semibold text-blue hover:bg-blue-tint"
-                  >
-                    {month.label}
-                  </a>
-                ))}
-              </nav>
               {featured && (
                 <Reveal>
                   <Link
@@ -179,52 +114,7 @@ export default async function EventosPage() {
                 </Reveal>
               )}
 
-              {months.map(({ key, label, events }) => (
-                <section key={key} id={`month-${key}`} aria-label={label}>
-                  <Reveal className="mb-4 mt-[34px] font-display text-[22px] font-semibold text-blue">
-                    {label}
-                  </Reveal>
-                  <div className="flex flex-col gap-[14px]">
-                    {events.map((e) => {
-                      const { month, day } = svParts(e.startsAt)
-                      return (
-                        <Reveal key={e.id}>
-                          <Link
-                            href={`/eventos/${e.slug}`}
-                            className="group grid grid-cols-[auto_1fr_auto] items-center gap-6 rounded-lg border border-border bg-white p-4 sm:p-[22px_26px] transition-transform duration-200 hover:-translate-y-0.5 max-[600px]:grid-cols-[auto_1fr]"
-                          >
-                            <span className="grid h-16 w-16 flex-none place-items-center rounded-md bg-blue-tint text-center text-blue">
-                              <span className="block font-display text-[26px] font-semibold leading-none">
-                                {String(day).padStart(2, '0')}
-                              </span>
-                              <span className="mt-[2px] text-[12px] font-bold uppercase tracking-[.08em]">
-                                {MES_CORTO[month]}
-                              </span>
-                            </span>
-                            <div>
-                              <h4 className="font-display text-[21px] font-semibold leading-[1.05]">
-                                {e.title}
-                              </h4>
-                              <div className="mt-[5px] flex items-center gap-[7px] text-[15.5px] text-muted">
-                                <Icon name="pin" className="h-[15px] w-[15px] flex-none text-sky" />
-                                {eventTimeLabel(e)} · {e.locationName}
-                              </div>
-                            </div>
-                            {e.eventType && (
-                              <Badge
-                                variant={typeVariant(e.eventType)}
-                                className="max-[600px]:hidden"
-                              >
-                                {eventTypeLabel(e.eventType)}
-                              </Badge>
-                            )}
-                          </Link>
-                        </Reveal>
-                      )
-                    })}
-                  </div>
-                </section>
-              ))}
+              <AgendaBrowser items={docs.map(toAgendaItem)} />
             </>
           )}
         </Container>
