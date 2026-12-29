@@ -1,4 +1,5 @@
 import type { MassRow } from '@/lib/parish-schedule'
+import { hasExactTime } from '@/lib/event-time'
 import { svDate, svParts, svStartOfToday, svTime } from '@/lib/sv-date'
 
 /**
@@ -21,6 +22,8 @@ export type MassEvent = {
   startsAt: string
   eventType?: string | null
   locationName?: string | null
+  endsAt?: string | null
+  description?: unknown
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -104,6 +107,7 @@ function weeklyScheduleIsUncertain(year: number, month: number, day: number): bo
 }
 
 const isTempleMass = (e: MassEvent) =>
+  hasExactTime(e) &&
   /^templo/i.test(e.locationName?.trim() ?? '') &&
   (e.eventType === 'misa' || (e.eventType === 'patronal' && /^misa/i.test(e.title.trim())))
 

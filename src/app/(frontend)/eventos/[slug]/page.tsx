@@ -8,7 +8,8 @@ import config from '@/payload.config'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { MediaImage } from '@/components/news/MediaImage'
-import { svDate, svTime } from '@/lib/sv-date'
+import { eventTimeLabel } from '@/lib/event-time'
+import { svDate, svStartOfToday } from '@/lib/sv-date'
 import { eventTypeLabel } from '@/lib/event-types'
 
 export const revalidate = 300
@@ -27,8 +28,13 @@ export async function generateStaticParams() {
   const payload = await getPayload({ config: await config })
   const res = await payload.find({
     collection: 'events',
-    where: { status: { equals: 'published' } },
-    limit: 500,
+    // Se arman al desplegar solo las próximas; el resto se genera al primer pedido.
+    where: {
+      status: { equals: 'published' },
+      startsAt: { greater_than_equal: svStartOfToday().toISOString() },
+    },
+    sort: 'startsAt',
+    limit: 200,
     depth: 0,
   })
   return res.docs.map((e) => ({ slug: e.slug }))
@@ -63,7 +69,7 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
     month: 'long',
     year: 'numeric',
   })
-  const hora = item.endsAt ? `${svTime(item.startsAt)} a ${svTime(item.endsAt)}` : svTime(item.startsAt)
+  const hora = eventTimeLabel(item, { range: true })
 
   return (
     <article>
