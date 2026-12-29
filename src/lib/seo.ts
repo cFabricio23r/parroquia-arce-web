@@ -3,6 +3,7 @@ import { LOGO_URL, PARISH_PHONE_INTL, SITE_URL } from '@/lib/site-url'
 import { FACEBOOK_PAGE, YOUTUBE_CHANNEL } from '@/lib/social-live'
 import { optimizedUrl } from '@/lib/image'
 import { hasRichText } from '@/lib/rich-text'
+import { eventTimeLabel, hasExactTime, svDay } from '@/lib/event-time'
 import { svDate, svIso, svTime } from '@/lib/sv-date'
 
 /**
@@ -110,6 +111,7 @@ type EventLike = {
   endsAt?: string | null
   locationName?: string | null
   cover?: ImageLike
+  description?: unknown
 }
 
 /**
@@ -132,9 +134,11 @@ export function eventDescription(event: EventLike): string {
     month: 'long',
     year: 'numeric',
   })
-  const hora = event.endsAt
-    ? `de ${svTime(event.startsAt)} a ${svTime(event.endsAt)}`
-    : svTime(event.startsAt)
+  const hora = !hasExactTime(event)
+    ? eventTimeLabel(event).toLowerCase()
+    : event.endsAt
+      ? `de ${svTime(event.startsAt)} a ${svTime(event.endsAt)}`
+      : svTime(event.startsAt)
   const lugar = event.locationName ? `, en ${event.locationName}` : ''
   return `${event.title}: ${fecha}, ${hora}${lugar}. ${PARISH_NAME}, Ciudad Arce.`
 }
@@ -152,8 +156,9 @@ export function eventJsonLd(event: EventLike) {
     '@type': 'Event',
     name: event.title,
     description: eventDescription(event),
-    startDate: svIso(event.startsAt),
-    ...(event.endsAt ? { endDate: svIso(event.endsAt) } : {}),
+    // Sin hora confirmada va solo la fecha: la guardada es de relleno.
+    startDate: hasExactTime(event) ? svIso(event.startsAt) : svDay(event.startsAt),
+    ...(event.endsAt && hasExactTime(event) ? { endDate: svIso(event.endsAt) } : {}),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     url: `${SITE_URL}/eventos/${event.slug}`,

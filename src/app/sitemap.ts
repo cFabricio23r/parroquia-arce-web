@@ -54,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const res = await payload.find({
         collection,
         where: { status: { equals: 'published' } },
-        limit: 1000,
+        limit: 5000,
         depth: 0,
         pagination: false,
         select: SELECT[collection],

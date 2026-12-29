@@ -12,7 +12,8 @@ import { MediaImage } from '@/components/news/MediaImage'
 import { Reveal } from '@/components/news/Reveal'
 import { HeroSlider } from '@/components/site/HeroSlider'
 import { newsCategoryVariant, newsCategoryLabel, formatDate } from '@/lib/news-format'
-import { svDate, svParts, svStartOfToday, svTime } from '@/lib/sv-date'
+import { eventTimeLabel } from '@/lib/event-time'
+import { svDate, svParts, svStartOfToday } from '@/lib/sv-date'
 import { eventTypeLabel } from '@/lib/event-types'
 import { NextMass } from '@/components/site/NextMass'
 import { upcomingMasses } from '@/lib/next-mass'
@@ -252,7 +253,7 @@ export default async function HomePage() {
         String(day).padStart(2, '0'),
         MES_CORTO[month],
         e.title,
-        `${svTime(e.startsAt)} · ${e.locationName}`,
+        `${eventTimeLabel(e)} · ${e.locationName}`,
         eventTypeLabel(e.eventType),
         eventTypeVariant(e.eventType),
       ]
@@ -498,7 +499,7 @@ export default async function HomePage() {
                   </h3>
                   <p className="mb-5 text-[15px] text-[#D2E2F4]">
                     {featuredEvent
-                      ? `${svDate(featuredEvent.startsAt, { weekday: 'long', day: 'numeric', month: 'long' })} · ${svTime(featuredEvent.startsAt)} · ${featuredEvent.locationName}`
+                      ? `${svDate(featuredEvent.startsAt, { weekday: 'long', day: 'numeric', month: 'long' })} · ${eventTimeLabel(featuredEvent)} · ${featuredEvent.locationName}`
                       : 'Mirá la agenda de misas, vigilias y encuentros de la comunidad.'}
                   </p>
                   <Button href="/eventos" variant="white">

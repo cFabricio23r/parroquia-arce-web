@@ -11,7 +11,8 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { MediaImage } from '@/components/news/MediaImage'
 import { Reveal } from '@/components/news/Reveal'
-import { svDate, svParts, svStartOfToday, svTime } from '@/lib/sv-date'
+import { eventTimeLabel } from '@/lib/event-time'
+import { svDate, svParts, svStartOfToday } from '@/lib/sv-date'
 import { eventTypeLabel } from '@/lib/event-types'
 
 export const metadata: Metadata = pageMetadata({
@@ -85,9 +86,9 @@ export default async function EventosPage() {
       startsAt: { greater_than_equal: svStartOfToday().toISOString() },
     },
     sort: 'startsAt',
-    // La agenda parroquial carga dos meses completos (~115 eventos). Con 100
-    // el listado se cortaba en silencio.
-    limit: 300,
+    // La agenda carga el año entero (592 actividades en 2027). Con 300 el
+    // listado se cortaba en silencio en junio.
+    limit: 1000,
   })
 
   const featured = docs.find((e) => e.isFeatured) ?? docs[0]
@@ -206,7 +207,7 @@ export default async function EventosPage() {
                               </h4>
                               <div className="mt-[5px] flex items-center gap-[7px] text-[15.5px] text-muted">
                                 <Icon name="pin" className="h-[15px] w-[15px] flex-none text-sky" />
-                                {svTime(e.startsAt)} · {e.locationName}
+                                {eventTimeLabel(e)} · {e.locationName}
                               </div>
                             </div>
                             {e.eventType && (
