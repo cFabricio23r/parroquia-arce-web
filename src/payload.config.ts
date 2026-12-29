@@ -28,6 +28,7 @@ import { Contact } from './globals/Contact'
 import { Settings } from './globals/Settings'
 import { Clergy } from './globals/Clergy'
 import { Activity } from './globals/Activity'
+import { Youth } from './globals/Youth'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -74,7 +75,7 @@ export default buildConfig({
     PrayerRequests,
     AppInstalls,
   ],
-  globals: [Home, Contact, Settings, Clergy, Activity],
+  globals: [Home, Contact, Settings, Clergy, Activity, Youth],
   // El panel lo usan voluntarios de la parroquia: la UI de Payload (botones,
   // columnas, filtros, mensajes de error, login) va toda en espanol. Se declara
   // `es` como unico idioma soportado para que no aparezca el selector.
@@ -116,7 +117,8 @@ export default buildConfig({
       clientCacheKey: 's3:audio',
       // Solo comunicaciones/super-admin piden URLs firmadas (mismo permiso que crear audios).
       clientUploads: {
-        access: ({ req }) => Boolean(canManageComms({ req } as Parameters<typeof canManageComms>[0])),
+        access: ({ req }) =>
+          Boolean(canManageComms({ req } as Parameters<typeof canManageComms>[0])),
       },
       collections: {
         audio: { generateFileURL: publicFileURL },

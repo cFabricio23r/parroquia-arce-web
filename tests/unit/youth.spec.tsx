@@ -30,3 +30,37 @@ describe('actividades de jóvenes', () => {
     expect(isYouthEvent(event('Reunión del CPJR'))).toBe(false)
   })
 })
+
+describe('datos del panel «Jóvenes»', () => {
+  it('arma el enlace de WhatsApp con el 503', async () => {
+    const { whatsappUrl } = await import('@/lib/youth')
+    expect(whatsappUrl('7000 0000')).toBe('https://wa.me/50370000000')
+    expect(whatsappUrl('+503 7000-0000')).toBe('https://wa.me/50370000000')
+    expect(whatsappUrl('')).toBeNull()
+    expect(whatsappUrl('123')).toBeNull()
+  })
+
+  it('solo acepta enlaces https', async () => {
+    const { safeLink } = await import('@/lib/youth')
+    expect(safeLink(' https://www.instagram.com/x/ ')).toBe('https://www.instagram.com/x/')
+    expect(safeLink('javascript:alert(1)')).toBeNull()
+    expect(safeLink('http://x.com')).toBeNull()
+    expect(safeLink(null)).toBeNull()
+  })
+
+  it('descarta relaciones sin poblar y borradores', async () => {
+    const { populated } = await import('@/lib/youth')
+    const list = [3, { id: 1, status: 'published' }, { id: 2, status: 'draft' }]
+    expect(populated(list).map((g) => g.id)).toEqual([1])
+  })
+
+  it('saca el sector de cada grupo', async () => {
+    const { sectorLabels } = await import('@/lib/youth')
+    const map = sectorLabels([
+      { name: 'Santa Rosa', number: 22, groups: [7] },
+      { name: 'Flor Amarilla', number: null, groups: [{ id: 8 }] },
+    ])
+    expect(map.get(7)).toBe('Sector 22')
+    expect(map.get(8)).toBe('Flor Amarilla')
+  })
+})

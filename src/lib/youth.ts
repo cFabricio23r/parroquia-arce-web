@@ -21,3 +21,44 @@ function plainText(node: unknown): string {
 export function isYouthEvent(e: Pick<Event, 'title' | 'description'>): boolean {
   return YOUTH_WORDS.test(e.title) || YOUTH_WORDS.test(plainText(e.description))
 }
+
+/** El número de WhatsApp como lo quiere `wa.me`: solo dígitos, con el 503. */
+export function whatsappUrl(number?: string | null): string | null {
+  const digits = (number ?? '').replace(/\D/g, '')
+  if (digits.length < 8) return null
+  return `https://wa.me/${digits.length === 8 ? `503${digits}` : digits}`
+}
+
+/** Un enlace cargado a mano solo se usa si es https. */
+export function safeLink(url?: string | null): string | null {
+  const text = (url ?? '').trim()
+  return /^https:\/\/\S+$/i.test(text) ? text : null
+}
+
+/** De una relación de Payload, solo los documentos poblados y publicados. */
+export function populated<T extends { id: number; status?: string | null }>(
+  list?: (number | T)[] | null,
+): T[] {
+  return (list ?? []).filter(
+    (d): d is T => typeof d === 'object' && d !== null && (d.status ?? 'published') === 'published',
+  )
+}
+
+type SectorRef = {
+  name: string
+  number?: number | null
+  groups?: (number | { id: number })[] | null
+}
+
+/** «Sector 22», o el nombre si no tiene número. El sector sale de «Sectores → Grupos». */
+export function sectorLabels(sectors: SectorRef[]): Map<number, string> {
+  const map = new Map<number, string>()
+  for (const s of sectors) {
+    const label = s.number != null ? `Sector ${s.number}` : s.name
+    for (const g of s.groups ?? []) {
+      const id = typeof g === 'object' ? g.id : g
+      if (!map.has(id)) map.set(id, label)
+    }
+  }
+  return map
+}
