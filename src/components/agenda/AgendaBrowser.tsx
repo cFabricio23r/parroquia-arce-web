@@ -76,7 +76,7 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
             aria-label="Elegir el mes"
             value={month}
             onChange={(e) => show(e.target.value, type)}
-            className="h-12 w-full cursor-pointer appearance-none rounded-pill border border-border bg-white px-10 text-center font-display text-[21px] font-semibold text-blue [text-align-last:center] hover:bg-blue-tint"
+            className="h-12 w-full cursor-pointer appearance-none rounded-pill border border-border bg-white px-8 text-center font-display text-[18px] sm:px-10 sm:text-[21px] font-semibold text-blue [text-align-last:center] hover:bg-blue-tint"
           >
             {months.map((m) => (
               <option key={m} value={m}>
@@ -86,7 +86,7 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
           </select>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-5 top-1/2 h-[9px] w-[9px] -translate-y-[70%] rotate-45 border-b-2 border-r-2 border-blue"
+            className="pointer-events-none absolute right-4 top-1/2 sm:right-5 h-[9px] w-[9px] -translate-y-[70%] rotate-45 border-b-2 border-r-2 border-blue"
           />
         </div>
         <button
