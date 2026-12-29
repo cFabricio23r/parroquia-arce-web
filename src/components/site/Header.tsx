@@ -13,6 +13,7 @@ const NAV_BASE: NavItem[] = [
   { href: '/', label: 'Inicio' },
   { href: '/sectores', label: 'Sectores' },
   { href: '/grupos', label: 'Grupos' },
+  { href: '/jovenes', label: 'Jóvenes' },
   { href: '/eventos', label: 'Eventos' },
   { href: '/radio', label: 'Radio' },
   { href: '/actividad', label: 'Actividad' },
