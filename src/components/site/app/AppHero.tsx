@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { PhoneMockup } from '@/components/site/app/PhoneMockup'
 import { DOWNLOAD_PAGE, formatAppMeta, type AppDownload } from '@/lib/app-download'
+import { TESTERS_ANCHOR } from '@/lib/app-testers'
 
 // Franja navy de apertura de /app. Presentacional puro: recibe la descarga ya
 // derivada. En el DOM va primero el texto + boton y despues el celular, asi en
@@ -11,7 +12,14 @@ import { DOWNLOAD_PAGE, formatAppMeta, type AppDownload } from '@/lib/app-downlo
 
 const HIGHLIGHTS = ['Radio en vivo', 'Evangelio del día', 'Agenda', 'Sectores y grupos']
 
-export function AppHero({ download }: { download: AppDownload }) {
+export function AppHero({
+  download,
+  testers = false,
+}: {
+  download: AppDownload
+  /** La prueba de Google Play está abierta: se anuncia arriba y lleva a sus pasos. */
+  testers?: boolean
+}) {
   const meta = download.ready ? formatAppMeta(download) : null
   const store = download.ready && download.store === true
 
@@ -36,6 +44,12 @@ export function AppHero({ download }: { download: AppDownload }) {
 
             {download.ready ? (
               <>
+                {testers && (
+                  <p className="mb-4 inline-flex items-center gap-2 rounded-pill bg-amber px-[14px] py-[6px] text-[14px] font-bold text-navy-deep">
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-navy-deep" />
+                    Nuevo: ya está en Google Play, en prueba
+                  </p>
+                )}
                 <h1 className="font-display text-[clamp(40px,5.4vw,68px)] font-medium leading-[1.02] tracking-[-.01em]">
                   La parroquia, <em className="italic text-sky-light">en tu celular</em>
                 </h1>
@@ -52,12 +66,37 @@ export function AppHero({ download }: { download: AppDownload }) {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={DOWNLOAD_PAGE}
-                  className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft sm:w-auto"
-                >
-                  {store ? 'Descargar en Google Play' : 'Descargar para Android'}
-                </a>
+                {testers ? (
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a
+                      href={`#${TESTERS_ANCHOR}`}
+                      className="inline-flex min-h-14 items-center justify-center gap-[10px] rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="h-5 w-5"
+                        fill="currentColor"
+                      >
+                        <path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5Z" />
+                      </svg>
+                      Probala en Google Play
+                    </a>
+                    <a
+                      href={DOWNLOAD_PAGE}
+                      className="inline-flex min-h-14 items-center justify-center rounded-pill border-[1.5px] border-white/50 px-[30px] py-[17px] text-center text-[17px] font-bold text-white [transition:background_.2s] hover:bg-white/10"
+                    >
+                      Descargar para Android
+                    </a>
+                  </div>
+                ) : (
+                  <a
+                    href={DOWNLOAD_PAGE}
+                    className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft sm:w-auto"
+                  >
+                    {store ? 'Descargar en Google Play' : 'Descargar para Android'}
+                  </a>
+                )}
                 {meta && <p className="mt-3 text-[15px] font-semibold text-white">{meta}</p>}
                 {store ? (
                   <p className="mt-2 text-[16px] text-white/85">
@@ -70,7 +109,9 @@ export function AppHero({ download }: { download: AppDownload }) {
                       Te recomendamos usar Wi-Fi: el archivo es pesado para los datos móviles.
                     </p>
                     <p className="mt-5 text-[15px] text-white/80">
-                      Próximamente en Google Play y App Store.
+                      {testers
+                        ? 'En Google Play está en prueba: anotate y ayudanos a abrirla a todos.'
+                        : 'Próximamente en Google Play y App Store.'}
                     </p>
                   </>
                 )}

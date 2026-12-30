@@ -44,3 +44,22 @@ describe('probar la app en Google Play', () => {
     expect(showTesters('preview')).toBe(true)
   })
 })
+
+describe('Google Play en la parte de arriba', () => {
+  it('con la prueba abierta, el primer botón lleva a los pasos y el APK queda al lado', () => {
+    render(<AppPageBody download={apk} testers={{ groupUrl: group }} />)
+    expect(screen.getByRole('link', { name: 'Probala en Google Play' }).getAttribute('href')).toBe(
+      '#probar',
+    )
+    expect(document.getElementById('probar')).toBeTruthy()
+    expect(screen.getAllByRole('link', { name: 'Descargar para Android' }).length).toBeGreaterThan(
+      0,
+    )
+    expect(screen.getByText(/Nuevo: ya está en Google Play/)).toBeTruthy()
+  })
+
+  it('sin prueba, arriba no se nombra el botón de Google Play', () => {
+    render(<AppPageBody download={apk} />)
+    expect(screen.queryByRole('link', { name: 'Probala en Google Play' })).toBeNull()
+  })
+})
