@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { AppPageBody } from '@/components/site/app/AppPageBody'
 import type { AppDownload } from '@/lib/app-download'
-import { showTesters, TESTING_URL } from '@/lib/app-testers'
+import { showTesters, TESTER_GROUP_URL, TESTING_URL } from '@/lib/app-testers'
 
 const apk: AppDownload = { ready: true, url: 'https://x.org/a.apk', version: null, sizeMb: null }
 const play = 'https://play.google.com/store/apps/details?id=org.parroquiaarce.app'
@@ -37,9 +37,10 @@ describe('probar la app en Google Play', () => {
     expect(screen.getByRole('link', { name: 'Descargar en Google Play' })).toBeTruthy()
   })
 
-  it('sin grupo cargado solo sale en las vistas previas', () => {
-    expect(showTesters('production')).toBe(false)
+  it('con grupo cargado sale en todos lados; sin grupo, solo en las vistas previas', () => {
+    const loaded = TESTER_GROUP_URL !== ''
+    expect(showTesters('production')).toBe(loaded)
+    expect(showTesters(undefined)).toBe(loaded)
     expect(showTesters('preview')).toBe(true)
-    expect(showTesters(undefined)).toBe(false)
   })
 })

@@ -6,7 +6,8 @@
  */
 
 /** Grupo de Google de verificadores. Vacío = la sección no sale en el sitio real. */
-export const TESTER_GROUP_URL = ''
+export const TESTER_GROUP_URL: string =
+  'https://groups.google.com/g/prueba-app-parroquia-ciudad-arce'
 
 export const TESTING_URL = 'https://play.google.com/apps/testing/org.parroquiaarce.app'
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=org.parroquiaarce.app'
