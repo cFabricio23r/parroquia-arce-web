@@ -17,10 +17,11 @@ export function AppPageBody({
   return (
     <>
       <AppHero download={download} />
+      {/* Arriba del recorrido: es lo que hoy más se le pide a la gente. Con la app ya
+          abierta en Google Play no hace falta anotarse. */}
+      {testers && !(download.ready && download.store) && <AppTesters groupUrl={testers.groupUrl} />}
       <AppTour />
       <AppInstall download={download} />
-      {/* Con la app ya abierta en Google Play no hace falta anotarse. */}
-      {testers && !(download.ready && download.store) && <AppTesters groupUrl={testers.groupUrl} />}
     </>
   )
 }
