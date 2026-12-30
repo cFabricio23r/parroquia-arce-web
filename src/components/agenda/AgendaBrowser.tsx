@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { useMemo, useRef, useSyncExternalStore } from 'react'
 import { Badge, type Variant } from '@/components/ui/Badge'
 import { Icon } from '@/components/ui/Icon'
-import { type AgendaItem, daysOf, monthLabel, monthsOf, typesOf } from '@/lib/agenda'
+import { type AgendaItem, daysOf, firstMonthOf, monthLabel, monthsOf, typesOf } from '@/lib/agenda'
 import { eventTypeLabel } from '@/lib/event-types'
 
 const typeVariant = (t: string): Variant =>
@@ -36,13 +36,19 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
   const types = useMemo(() => typesOf(items), [items])
   const params = new URLSearchParams(useSyncExternalStore(onUrlChange, readSearch, noSearch))
   // Un mes o un tipo que ya no existe se ignora: el enlace viejo abre la agenda normal.
-  const month = months.find((m) => m === params.get('mes')) ?? months[0] ?? ''
   const type = types.find((t) => t.value === params.get('tipo'))?.value ?? ''
+  // Un enlace con filtro y sin mes (el de «Jóvenes») abre el primer mes que tiene algo.
+  const month =
+    months.find((m) => m === params.get('mes')) ??
+    (type ? firstMonthOf(items, type) : undefined) ??
+    months[0] ??
+    ''
   const top = useRef<HTMLDivElement>(null)
 
   function show(nextMonth: string, nextType: string) {
     const search = new URLSearchParams()
-    if (nextMonth !== months[0]) search.set('mes', nextMonth)
+    // Con filtro el mes va siempre: sin él, el enlace saltaría al primer mes con algo.
+    if (nextMonth !== months[0] || nextType) search.set('mes', nextMonth)
     if (nextType) search.set('tipo', nextType)
     const query = search.toString()
     window.history.replaceState(

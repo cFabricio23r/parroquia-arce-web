@@ -64,3 +64,43 @@ describe('datos del panel «Jóvenes»', () => {
     expect(map.get(8)).toBe('Flor Amarilla')
   })
 })
+
+describe('«Quiero ir» y filtro de jóvenes', () => {
+  it('reconoce solo lo de la Pastoral Juvenil para su WhatsApp', async () => {
+    const { isPastoralJuvenilEvent, whatsappMessageUrl, wantToGoMessage } =
+      await import('@/lib/youth')
+    expect(isPastoralJuvenilEvent({ title: 'Retiro de inicio de PJ', description: null })).toBe(
+      true,
+    )
+    expect(isPastoralJuvenilEvent({ title: 'Turno JUMI', description: null })).toBe(false)
+    expect(whatsappMessageUrl('7000 0000', wantToGoMessage('Retiro'))).toBe(
+      `https://wa.me/50370000000?text=${encodeURIComponent('Hola, vi «Retiro» en la web de la parroquia y quiero ir.')}`,
+    )
+    expect(whatsappMessageUrl('', 'x')).toBeNull()
+  })
+
+  it('la agenda ofrece «Jóvenes» y abre su primer mes', async () => {
+    const { daysOf, firstMonthOf, typesOf, YOUTH_FILTER } = await import('@/lib/agenda')
+    const item = (id: string, day: string, type: string, youth: boolean) => ({
+      id,
+      slug: id,
+      title: id,
+      day,
+      time: '',
+      place: '',
+      type,
+      youth,
+    })
+    const items = [
+      item('a', '2027-01-05', 'misa', false),
+      item('b', '2027-02-06', 'reunion', true),
+      item('c', '2027-02-07', '', true),
+    ]
+    expect(typesOf(items)[0]).toEqual({ value: YOUTH_FILTER, label: 'Jóvenes' })
+    expect(firstMonthOf(items, YOUTH_FILTER)).toBe('2027-02')
+    expect(daysOf(items, '2027-02', YOUTH_FILTER).flatMap((d) => d.items.map((i) => i.id))).toEqual(
+      ['b', 'c'],
+    )
+    expect(typesOf([items[0]]).some((t) => t.value === YOUTH_FILTER)).toBe(false)
+  })
+})

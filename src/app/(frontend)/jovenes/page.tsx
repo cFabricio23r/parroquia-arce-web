@@ -218,8 +218,11 @@ export default async function JovenesPage() {
         <Container>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <h2 className={h2}>Lo que viene</h2>
-            <Link href="/eventos" className="whitespace-nowrap text-[15.5px] font-bold text-blue">
-              Ver toda la agenda →
+            <Link
+              href="/eventos?tipo=jovenes"
+              className="whitespace-nowrap text-[15.5px] font-bold text-blue"
+            >
+              Ver la agenda de jóvenes →
             </Link>
           </div>
 

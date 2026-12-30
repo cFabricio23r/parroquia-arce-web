@@ -62,3 +62,22 @@ export function sectorLabels(sectors: SectorRef[]): Map<number, string> {
   }
   return map
 }
+
+/** Lo que es de la Pastoral Juvenil en sentido estricto (no JUMI ni vocaciones). */
+const PJ_WORDS = /pastoral juvenil|grupos? juvenil(es)?|\bP\.?\s?J\b/i
+
+/** Una actividad de la Pastoral Juvenil: la única a la que responde su WhatsApp. */
+export function isPastoralJuvenilEvent(e: Pick<Event, 'title' | 'description'>): boolean {
+  return PJ_WORDS.test(e.title) || PJ_WORDS.test(plainText(e.description))
+}
+
+/** Enlace de WhatsApp con el mensaje ya escrito, o null si no hay número. */
+export function whatsappMessageUrl(number: string | null | undefined, message: string) {
+  const base = whatsappUrl(number)
+  return base ? `${base}?text=${encodeURIComponent(message)}` : null
+}
+
+export const wantToGoMessage = (title: string) =>
+  `Hola, vi «${title}» en la web de la parroquia y quiero ir.`
+export const wantToJoinMessage = (name: string) =>
+  `Hola, vi «${name}» en la web de la parroquia y quiero sumarme.`
