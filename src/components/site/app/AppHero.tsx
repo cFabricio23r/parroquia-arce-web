@@ -11,6 +11,7 @@ import { DOWNLOAD_PAGE, formatAppMeta, type AppDownload } from '@/lib/app-downlo
 
 export function AppHero({ download }: { download: AppDownload }) {
   const meta = download.ready ? formatAppMeta(download) : null
+  const store = download.ready && download.store === true
 
   return (
     <section
@@ -43,15 +44,24 @@ export function AppHero({ download }: { download: AppDownload }) {
                   href={DOWNLOAD_PAGE}
                   className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft sm:w-auto"
                 >
-                  Descargar para Android
+                  {store ? 'Descargar en Google Play' : 'Descargar para Android'}
                 </a>
                 {meta && <p className="mt-3 text-[15px] font-semibold text-white">{meta}</p>}
-                <p className="mt-2 text-[16px] text-white/85">
-                  Te recomendamos usar Wi-Fi: el archivo es pesado para los datos móviles.
-                </p>
-                <p className="mt-5 text-[15px] text-white/80">
-                  Próximamente en Google Play y App Store.
-                </p>
+                {store ? (
+                  <p className="mt-2 text-[16px] text-white/85">
+                    Gratis, para celulares Android. Se instala y se actualiza sola desde Google
+                    Play.
+                  </p>
+                ) : (
+                  <>
+                    <p className="mt-2 text-[16px] text-white/85">
+                      Te recomendamos usar Wi-Fi: el archivo es pesado para los datos móviles.
+                    </p>
+                    <p className="mt-5 text-[15px] text-white/80">
+                      Próximamente en Google Play y App Store.
+                    </p>
+                  </>
+                )}
 
                 {/* Solo escritorio: en el celular ya estas en el aparato donde instalarla. */}
                 <div className="mt-8 hidden max-w-[420px] rounded-xl border border-white/20 bg-white/10 p-4 lg:block">

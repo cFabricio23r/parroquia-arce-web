@@ -1,16 +1,26 @@
 import { AppHero } from '@/components/site/app/AppHero'
 import { AppTour } from '@/components/site/app/AppTour'
 import { AppInstall } from '@/components/site/app/AppInstall'
+import { AppTesters } from '@/components/site/app/AppTesters'
 import type { AppDownload } from '@/lib/app-download'
 
 // Cuerpo de /app: hero + recorrido + instalacion. Presentacional puro, asi la
 // pagina entera se testea sin Payload.
-export function AppPageBody({ download }: { download: AppDownload }) {
+export function AppPageBody({
+  download,
+  testers,
+}: {
+  download: AppDownload
+  /** Grupo de verificadores de Google Play; `undefined` = sin sección. */
+  testers?: { groupUrl: string }
+}) {
   return (
     <>
       <AppHero download={download} />
       <AppTour />
       <AppInstall download={download} />
+      {/* Con la app ya abierta en Google Play no hace falta anotarse. */}
+      {testers && !(download.ready && download.store) && <AppTesters groupUrl={testers.groupUrl} />}
     </>
   )
 }

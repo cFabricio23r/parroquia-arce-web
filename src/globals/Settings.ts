@@ -32,7 +32,8 @@ export const Settings: GlobalConfig = {
           label: 'Radio al aire',
           defaultValue: true,
           admin: {
-            description: 'Si esta apagado, la web muestra la radio como "Fuera del aire" y deshabilita el play.',
+            description:
+              'Si esta apagado, la web muestra la radio como "Fuera del aire" y deshabilita el play.',
           },
         },
         {
@@ -41,7 +42,8 @@ export const Settings: GlobalConfig = {
           label: 'URL del stream',
           defaultValue: 'https://streaming01.shockmedia.com.ar/9212/stream',
           admin: {
-            description: 'Enlace directo al audio (Icecast/HLS). El reproductor lo usa para transmitir en vivo.',
+            description:
+              'Enlace directo al audio (Icecast/HLS). El reproductor lo usa para transmitir en vivo.',
           },
         },
       ],
@@ -52,7 +54,7 @@ export const Settings: GlobalConfig = {
       label: 'App móvil',
       admin: {
         description:
-          'Descarga de la app para Android en /app. El APK vive en un repo público de GitHub: aquí solo se carga el enlace.',
+          'Descarga de la app para Android en /app: aquí solo se carga el enlace (Google Play o el archivo APK).',
       },
       fields: [
         {
@@ -68,14 +70,14 @@ export const Settings: GlobalConfig = {
         {
           name: 'androidUrl',
           type: 'text',
-          label: 'Enlace del APK',
+          label: 'Enlace de descarga (Google Play o APK)',
           validate: (value: string | null | undefined) =>
             !value?.trim() ||
             isDownloadUrl(value.trim()) ||
             'Tiene que ser un enlace completo que empiece con https://',
           admin: {
             description:
-              'Formato: https://github.com/<cuenta>/parroquia-arce-releases/releases/latest/download/parroquia-ciudad-arce.apk — subí el APK siempre con ese mismo nombre y este enlace no cambia.',
+              'Con el enlace de Google Play (https://play.google.com/store/apps/details?id=…) la página manda a la tienda y quita los pasos de instalación a mano. Con cualquier otro enlace https:// se trata como un archivo APK.',
           },
         },
         {

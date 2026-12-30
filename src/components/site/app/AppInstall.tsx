@@ -16,7 +16,8 @@ export const STEPS = [
 export const WARNING_STEP = 2
 
 export function AppInstall({ download }: { download: AppDownload }) {
-  if (!download.ready) return null
+  // Desde Google Play se instala con un toque: los pasos del APK sobran.
+  if (!download.ready || download.store) return null
 
   return (
     <section aria-labelledby="app-instalar-titulo" className="bg-bg-soft py-[clamp(48px,6vw,80px)]">

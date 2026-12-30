@@ -76,17 +76,24 @@ export function AppTour() {
                     <h3 className="font-display text-[clamp(24px,2.8vw,32px)] font-medium leading-[1.1]">
                       {item.label}
                     </h3>
-                    <p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-muted">{item.phrase}</p>
+                    <p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-muted">
+                      {item.phrase}
+                    </p>
                     <ul className="mt-5 space-y-2 text-[16px] leading-snug">
                       {item.details.map((detail) => (
                         <li key={detail} className="flex gap-3">
-                          <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
+                          <span
+                            aria-hidden="true"
+                            className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue"
+                          />
                           <span>{detail}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div className={`flex justify-center ${phoneRight ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div
+                    className={`flex justify-center ${phoneRight ? 'lg:order-2' : 'lg:order-1'}`}
+                  >
                     <PhoneMockup
                       src={item.src}
                       alt={item.alt}

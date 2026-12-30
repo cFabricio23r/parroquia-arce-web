@@ -16,8 +16,12 @@ describe('deriveAppDownload', () => {
   })
 
   it('no esta listo con https:// sin dominio', () => {
-    expect(deriveAppDownload({ app: { available: true, androidUrl: 'https://' } }).ready).toBe(false)
-    expect(deriveAppDownload({ app: { available: true, androidUrl: 'https:// x' } }).ready).toBe(false)
+    expect(deriveAppDownload({ app: { available: true, androidUrl: 'https://' } }).ready).toBe(
+      false,
+    )
+    expect(deriveAppDownload({ app: { available: true, androidUrl: 'https:// x' } }).ready).toBe(
+      false,
+    )
   })
 
   it('no esta listo con una URL http://', () => {
@@ -48,7 +52,9 @@ describe('deriveAppDownload', () => {
 
   it('la lista devuelve exactamente ready, url, version y sizeMb', () => {
     expect(
-      deriveAppDownload({ app: { available: true, androidUrl: url, version: '1.0.0', sizeMb: 10 } }),
+      deriveAppDownload({
+        app: { available: true, androidUrl: url, version: '1.0.0', sizeMb: 10 },
+      }),
     ).toEqual({ ready: true, url, version: '1.0.0', sizeMb: 10 })
   })
 })
@@ -74,5 +80,30 @@ describe('isDownloadUrl', () => {
     expect(isDownloadUrl('https://')).toBe(false)
     expect(isDownloadUrl('https:// x')).toBe(false)
     expect(isDownloadUrl('http://x.org/a.apk')).toBe(false)
+  })
+})
+
+describe('enlace de Google Play', () => {
+  const play = 'https://play.google.com/store/apps/details?id=org.parroquiaarce.app'
+
+  it('marca la descarga como de tienda', () => {
+    expect(deriveAppDownload({ app: { available: true, androidUrl: play } })).toEqual({
+      ready: true,
+      url: play,
+      version: null,
+      sizeMb: null,
+      store: true,
+    })
+  })
+
+  it('un APK o un dominio parecido no son tienda', () => {
+    expect(deriveAppDownload({ app: { available: true, androidUrl: url } })).not.toHaveProperty(
+      'store',
+    )
+    expect(
+      deriveAppDownload({
+        app: { available: true, androidUrl: 'https://play.google.com.x.org/a' },
+      }),
+    ).not.toHaveProperty('store')
   })
 })
