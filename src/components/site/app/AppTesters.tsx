@@ -23,7 +23,7 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
   const steps: Step[] = [
     {
       title: 'Unite al grupo',
-      text: 'Entrá con la cuenta de Google que usás en Play Store y tocá «Unirse al grupo», arriba, junto al nombre. Si ves un aviso de que no tenés permiso, es normal: tocá ese botón igual.',
+      text: 'Con tu cuenta de Google de Play Store, tocá «Unirse al grupo», arriba. Si dice que no tenés permiso, es normal.',
       action: groupUrl ? { href: groupUrl, label: 'Unirme al grupo' } : undefined,
     },
     {
