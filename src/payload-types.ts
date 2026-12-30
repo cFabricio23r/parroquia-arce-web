@@ -119,6 +119,7 @@ export interface Config {
     settings: Setting;
     clergy: Clergy;
     activity: Activity;
+    youth: Youth;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
@@ -126,6 +127,7 @@ export interface Config {
     settings: SettingsSelect<false> | SettingsSelect<true>;
     clergy: ClergySelect<false> | ClergySelect<true>;
     activity: ActivitySelect<false> | ActivitySelect<true>;
+    youth: YouthSelect<false> | YouthSelect<true>;
   };
   locale: null;
   widgets: {
@@ -183,6 +185,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Las fotos se achican solas a 2560 px para que la web cargue rápido. Si la necesitás en alta (lona, afiche), guardá el original en tu equipo.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -1870,6 +1874,54 @@ export interface Activity {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "youth".
+ */
+export interface Youth {
+  id: number;
+  /**
+   * La foto grande de arriba. Conviene una foto ancha del grupo. Sin foto, la portada queda en azul.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * Texto chico sobre el título. Ej.: Pastoral Juvenil · 44 años.
+   */
+  eyebrow?: string | null;
+  /**
+   * Si lo dejás vacío: «Jóvenes en».
+   */
+  title?: string | null;
+  /**
+   * Sale en celeste y cursiva. Si lo dejás vacío: «la parroquia».
+   */
+  emphasis?: string | null;
+  /**
+   * Una o dos frases debajo del título.
+   */
+  lead?: string | null;
+  /**
+   * Solo el número, con o sin el 503. Ej.: 7000 0000.
+   */
+  whatsapp?: string | null;
+  instagram?: string | null;
+  facebook?: string | null;
+  groupsIntro?: string | null;
+  /**
+   * Los grupos juveniles de cada sector, en el orden en que salen. Primero creá cada uno en «Grupos y ministerios» (con su día, hora y lugar de reunión) y agregalo al sector que le toca en «Sectores».
+   */
+  groups?: (number | Group)[] | null;
+  /**
+   * Otros grupos para jóvenes, niños o vocaciones: JUMI, Pastoral Vocacional, IAM. Si lo dejás vacío salen los de la línea «Niñez, Juventud y Vocación».
+   */
+  otherGroups?: (number | Group)[] | null;
+  /**
+   * Varias fotos. Se reordenan arrastrando. El pie de foto sale del campo "Pie de foto" de cada imagen.
+   */
+  gallery?: (number | Media)[] | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -2035,6 +2087,27 @@ export interface ActivitySelect<T extends boolean = true> {
         url?: T;
         endsAt?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "youth_select".
+ */
+export interface YouthSelect<T extends boolean = true> {
+  heroImage?: T;
+  eyebrow?: T;
+  title?: T;
+  emphasis?: T;
+  lead?: T;
+  whatsapp?: T;
+  instagram?: T;
+  facebook?: T;
+  groupsIntro?: T;
+  groups?: T;
+  otherGroups?: T;
+  gallery?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

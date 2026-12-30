@@ -142,13 +142,30 @@
     border-color: var(--color-line-soft);
   }
 }
+/* Respuesta al toque. En un celular no hay cursor: sin esto, tocar una tarjeta
+   o un enlace no devuelve nada hasta que carga la página siguiente. */
+.card-hover:active {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-line-soft);
+  transition-duration: 80ms;
+}
+:where(a, button, summary):where(:not(.card-hover, :disabled)) {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none) {
+  :where(a, button, summary):where(:not(.card-hover, :disabled)):active {
+    opacity: 0.6;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .card-hover {
     transition:
       box-shadow 0.2s,
       border-color 0.2s;
   }
-  .card-hover:hover {
+  .card-hover:hover,
+  .card-hover:active {
     transform: none;
   }
 }

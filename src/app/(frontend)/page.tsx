@@ -387,7 +387,7 @@ export default async function HomePage() {
                             ? 'pin'
                             : href === '/noticias'
                               ? 'calendar'
-                              : 'chat'
+                              : 'radio'
                       }
                       className="h-6 w-6"
                     />
@@ -459,9 +459,12 @@ export default async function HomePage() {
                       </h4>
                       <p className="text-[15px] text-muted">{loc}</p>
                     </div>
-                    <Badge variant={variant} className="max-[600px]:hidden">
-                      {cat}
-                    </Badge>
+                    {/* Sin tipo no hay etiqueta: antes quedaba una pastilla vacía. */}
+                    {cat ? (
+                      <Badge variant={variant} className="max-[600px]:hidden">
+                        {cat}
+                      </Badge>
+                    ) : null}
                   </Link>
                 ))}
               </div>

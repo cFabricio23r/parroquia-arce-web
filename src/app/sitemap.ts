@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   '/horarios',
   '/sectores',
   '/grupos',
+  '/jovenes',
   '/eventos',
   '/noticias',
   '/sacerdotes',
@@ -47,7 +48,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const contact = await payload.findGlobal({ slug: 'contact', depth: 0 })
     if (contact.updatedAt) {
       for (const entry of entries) {
-        if (/\/(horarios|contacto)$/.test(entry.url)) entry.lastModified = new Date(contact.updatedAt)
+        if (/\/(horarios|contacto)$/.test(entry.url))
+          entry.lastModified = new Date(contact.updatedAt)
       }
     }
     for (const [collection, base] of DYNAMIC) {
@@ -107,7 +109,10 @@ const SELECT: Record<Collection, Record<string, true>> = {
  */
 function include(collection: Collection, doc: SitemapDoc): boolean {
   if (collection === 'events') {
-    return Boolean(doc.startsAt) && !isPastEvent({ startsAt: doc.startsAt as string, endsAt: doc.endsAt })
+    return (
+      Boolean(doc.startsAt) &&
+      !isPastEvent({ startsAt: doc.startsAt as string, endsAt: doc.endsAt })
+    )
   }
   if (collection === 'sectors' || collection === 'groups') return hasBodyText(doc)
   return true

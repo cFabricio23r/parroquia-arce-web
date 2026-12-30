@@ -36,6 +36,7 @@ export async function Footer() {
     ...(hasMisas ? [{ href: '/horarios', label: 'Horarios y sacramentos' }] : []),
     { href: '/sectores', label: 'Sectores y ermitas' },
     { href: '/grupos', label: 'Grupos y ministerios' },
+    { href: '/jovenes', label: 'Jóvenes' },
     { href: '/eventos', label: 'Agenda de eventos' },
     ...(clergy.length ? [{ href: '/sacerdotes', label: 'Nuestros sacerdotes' }] : []),
     { href: '/noticias', label: 'Noticias y formación' },

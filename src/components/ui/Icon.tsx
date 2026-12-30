@@ -10,10 +10,12 @@ export type IconName =
   | 'chat'
   | 'mail'
   | 'link'
+  | 'share'
   | 'cross'
   | 'heart'
   | 'book'
   | 'music'
+  | 'radio'
   | 'leaf'
 
 const PATHS: Record<IconName, ReactNode> = {
@@ -56,6 +58,13 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="m3.8 7 7.2 5.2a1.7 1.7 0 0 0 2 0L20.2 7" />
     </>
   ),
+  share: (
+    <>
+      <path d="M12 15V4" />
+      <path d="m8 8 4-4 4 4" />
+      <path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+    </>
+  ),
   link: (
     <>
       <path d="M10.4 13.6a3.6 3.6 0 0 0 5.2 0l2.6-2.6a3.7 3.7 0 0 0-5.2-5.2l-1.3 1.3" />
@@ -65,6 +74,12 @@ const PATHS: Record<IconName, ReactNode> = {
   cross: <path d="M12 3.5v17M6.5 9h11" />,
   heart: (
     <path d="M12 19.5S4.5 15 4.5 9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7.5 1.6C19.5 15 12 19.5 12 19.5Z" />
+  ),
+  radio: (
+    <>
+      <circle cx="12" cy="12" r="2" />
+      <path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.4 9.4 0 0 0 0 13.2M18.6 5.4a9.4 9.4 0 0 1 0 13.2" />
+    </>
   ),
   music: (
     <>

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
+import { ShareButton } from '@/components/site/ShareButton'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { MediaImage } from '@/components/news/MediaImage'
@@ -44,7 +45,8 @@ export async function generateMetadata({
   return pageMetadata({
     title: item.title,
     description:
-      item.excerpt || `${item.title}. Noticias de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
+      item.excerpt ||
+      `${item.title}. Noticias de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
     path: `/noticias/${item.slug}`,
     image: item.cover,
     ogType: 'article',
@@ -83,6 +85,7 @@ export default async function NoticiaDetalle({ params }: { params: Promise<{ slu
             <h1 className="mt-3 max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">
               {item.title}
             </h1>
+            <ShareButton title={item.title} path={`/noticias/${item.slug}`} className="mt-5" />
             {item.publishedAt && (
               <div className="mt-4 text-[15.5px] font-semibold text-muted">
                 {formatDate(item.publishedAt)}
