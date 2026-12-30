@@ -36,7 +36,7 @@ export function RadioSchedule({ programs }: { programs: RadioProgramView[] }) {
             className={`rounded-pill border px-[14px] py-[6px] text-[13.5px] font-semibold transition-colors ${
               group.day === active.day
                 ? 'border-navy bg-navy text-white'
-                : 'border-border bg-white text-muted hover:border-sky hover:text-blue'
+                : 'border-border bg-surface text-muted hover:border-sky hover:text-link'
             }`}
           >
             {group.label}
@@ -57,10 +57,10 @@ export function RadioSchedule({ programs }: { programs: RadioProgramView[] }) {
                 // 84px: "12:00 p.m." es la cadena mas larga y a 68px se partia en
                 // dos lineas, dejando esa fila mas alta que las demas.
                 className={`grid grid-cols-[84px_1fr] items-center gap-[16px] rounded-lg border p-[14px_18px] ${
-                  onAir ? 'border-amber bg-[#fffaf3]' : 'border-border bg-white'
+                  onAir ? 'border-amber bg-amber-soft/30' : 'border-border bg-surface'
                 }`}
               >
-                <div className="whitespace-nowrap text-center font-display text-[15px] font-bold leading-tight text-blue">
+                <div className="whitespace-nowrap text-center font-display text-[15px] font-bold leading-tight text-link">
                   {formatTime12h(program.startTime)}
                   {program.endTime && (
                     <div className="text-[12px] font-normal text-muted">

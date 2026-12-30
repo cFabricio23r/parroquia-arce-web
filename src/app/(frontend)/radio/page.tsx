@@ -61,8 +61,8 @@ export default async function RadioPage() {
             </div>
             <RadioHero programs={programs} />
             <p className="relative mx-auto mt-5 max-w-[60ch] text-center text-[17px] leading-relaxed text-[#B6C6DD]">
-              Una compañía para vivir la fe cada día, con música católica y la programación de nuestra
-              parroquia.
+              Una compañía para vivir la fe cada día, con música católica y la programación de
+              nuestra parroquia.
             </p>
           </div>
         </Container>

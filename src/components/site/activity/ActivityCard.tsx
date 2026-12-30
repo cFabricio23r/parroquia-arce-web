@@ -20,7 +20,7 @@ export function ActivityCard({
         target="_blank"
         rel="noopener noreferrer"
         data-activity-id={post.id}
-        className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white transition-[transform,border-color] duration-200 hover:border-blue/40 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+        className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-[transform,border-color] duration-200 hover:border-blue/40 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
       >
         <div
           className={`relative shrink-0 overflow-hidden bg-blue-tint ${featured ? 'aspect-[4/3]' : secondary ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[16/10]'}`}
@@ -38,7 +38,7 @@ export function ActivityCard({
               className="h-full w-full object-cover"
             />
           ) : (
-            <div aria-hidden="true" className="grid h-full place-items-center text-blue/30">
+            <div aria-hidden="true" className="grid h-full place-items-center text-link/30">
               <svg width="56" height="64" viewBox="0 0 56 64" fill="none">
                 <path
                   d="M28 3v18M19 12h18M8 61V35l20-17 20 17v26H8Z"
@@ -52,12 +52,12 @@ export function ActivityCard({
         </div>
         <div className={`flex flex-1 flex-col ${featured ? 'p-6 md:p-7' : 'p-5'}`}>
           {featured && (
-            <span className="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-blue">
+            <span className="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-link">
               Lo más reciente
             </span>
           )}
           <h3
-            className={`line-clamp-3 break-words font-display font-medium leading-tight text-navy-deep ${featured ? 'text-[28px] md:text-[32px]' : 'text-[22px]'}`}
+            className={`line-clamp-3 break-words font-display font-medium leading-tight text-text ${featured ? 'text-[28px] md:text-[32px]' : 'text-[22px]'}`}
           >
             {post.title}
           </h3>
@@ -70,14 +70,14 @@ export function ActivityCard({
           )}
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-5 text-xs">
             {post.kind && (
-              <span className="rounded-full bg-blue-tint px-2 py-1 font-semibold text-blue">
+              <span className="rounded-full bg-blue-tint px-2 py-1 font-semibold text-link">
                 {{ photo: 'Foto', video: 'Video', text: 'Texto', other: 'Publicación' }[post.kind]}
               </span>
             )}
             <time className="text-muted" dateTime={post.date}>
               {activityDate(post.date)}
             </time>
-            <span className="whitespace-nowrap font-semibold text-blue underline decoration-blue/30 underline-offset-4">
+            <span className="whitespace-nowrap font-semibold text-link underline decoration-blue/30 underline-offset-4">
               Facebook{' '}
               <span
                 aria-hidden="true"

@@ -11,9 +11,9 @@ const base =
  * `text-sky` (3,1:1) y #B96E12 (3,6:1) la letra de 13,5 px no llegaba a 4,5:1.
  */
 const variants: Record<Variant, string> = {
-  blue: 'bg-blue-tint text-blue',
-  sky: 'bg-sky-tint text-[#136A8F]',
-  amber: 'bg-amber-soft text-[#8A4B06]',
+  blue: 'bg-blue-tint text-link',
+  sky: 'bg-sky-tint text-sky-ink',
+  amber: 'bg-amber-soft text-amber-ink',
   live: 'bg-amber text-white',
 }
 

@@ -10,7 +10,7 @@ const typeVariant = (t: string): Variant =>
   t === 'patronal' || t === 'vigilia' || t === 'novena' ? 'amber' : 'blue'
 
 const arrow =
-  'grid h-12 w-12 flex-none place-items-center rounded-full border border-border bg-white text-[22px] leading-none text-blue hover:bg-blue-tint disabled:cursor-default disabled:opacity-35 disabled:hover:bg-white'
+  'grid h-12 w-12 flex-none place-items-center rounded-full border border-border bg-surface text-[22px] leading-none text-link hover:bg-blue-tint disabled:cursor-default disabled:opacity-35 disabled:hover:bg-surface'
 
 // La dirección es el estado. En el servidor no hay búsqueda: la página es la misma
 // para todos (ISR) y el mes del enlace se aplica al abrir.
@@ -82,7 +82,7 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
             aria-label="Elegir el mes"
             value={month}
             onChange={(e) => show(e.target.value, type)}
-            className="h-12 w-full cursor-pointer appearance-none rounded-pill border border-border bg-white px-8 text-center font-display text-[18px] sm:px-10 sm:text-[21px] font-semibold text-blue [text-align-last:center] hover:bg-blue-tint"
+            className="h-12 w-full cursor-pointer appearance-none rounded-pill border border-border bg-surface px-8 text-center font-display text-[18px] sm:px-10 sm:text-[21px] font-semibold text-link [text-align-last:center] hover:bg-blue-tint"
           >
             {months.map((m) => (
               <option key={m} value={m}>
@@ -121,7 +121,7 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
               className={`min-h-11 flex-none rounded-pill border px-4 py-2 text-[15px] font-semibold ${
                 type === t.value
                   ? 'border-blue bg-blue text-white'
-                  : 'border-border bg-white text-blue hover:bg-blue-tint'
+                  : 'border-border bg-surface text-link hover:bg-blue-tint'
               }`}
             >
               {t.label}
@@ -140,9 +140,9 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
         {days.map((d) => (
           <li
             key={d.day}
-            className="grid grid-cols-[auto_1fr] gap-x-4 rounded-lg border border-border bg-white p-4 sm:gap-x-6 sm:px-[26px] sm:py-5"
+            className="grid grid-cols-[auto_1fr] gap-x-4 rounded-lg border border-border bg-surface p-4 sm:gap-x-6 sm:px-[26px] sm:py-5"
           >
-            <h3 className="flex h-[72px] w-[72px] flex-none flex-col items-center justify-center gap-1 rounded-md bg-blue-tint text-blue">
+            <h3 className="flex h-[72px] w-[72px] flex-none flex-col items-center justify-center gap-1 rounded-md bg-blue-tint text-link">
               <span className="font-display text-[28px] font-semibold leading-none">
                 {d.number}
               </span>
@@ -157,11 +157,11 @@ export function AgendaBrowser({ items }: { items: AgendaItem[] }) {
                     className="group flex min-h-11 items-center justify-between gap-4"
                   >
                     <span className="min-w-0">
-                      <span className="block font-display text-[20px] font-semibold leading-[1.15] group-hover:text-blue">
+                      <span className="block font-display text-[20px] font-semibold leading-[1.15] group-hover:text-link">
                         {e.title}
                       </span>
                       <span className="mt-1 block text-[15.5px] text-muted">
-                        <strong className="font-bold text-blue">{e.time}</strong>
+                        <strong className="font-bold text-link">{e.time}</strong>
                         {e.place && ` · ${e.place}`}
                       </span>
                     </span>

@@ -7,7 +7,7 @@ export function MiniNews({ item }: { item: News }) {
   return (
     <Link
       href={`/noticias/${item.slug}`}
-      className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border border-border bg-white p-[18px_20px] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-soft hover:shadow-md max-[600px]:grid-cols-1"
+      className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border border-border bg-surface p-[18px_20px] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-soft hover:shadow-md max-[600px]:grid-cols-1"
     >
       <Badge variant={newsCategoryVariant(item.category)} className="self-start">
         {newsCategoryLabel(item.category)}

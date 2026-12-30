@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Icon } from '@/components/ui/Icon'
 
-type IconName = 'pin' | 'clock' | 'calendar' | 'arrow' | 'users' | 'phone' | 'chat' | 'mail' | 'link'
+type IconName =
+  'pin' | 'clock' | 'calendar' | 'arrow' | 'users' | 'phone' | 'chat' | 'mail' | 'link'
 
 /**
  * La tarjeta del aside del detalle de un sector.
@@ -30,7 +31,7 @@ export function SidebarCard({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-border bg-white shadow-sm ${className}`}
+      className={`overflow-hidden rounded-xl border border-border bg-surface shadow-sm ${className}`}
     >
       <div
         className="h-[3px] w-full"
@@ -39,7 +40,7 @@ export function SidebarCard({
       />
       <div className="p-6">
         <div className="mb-4 flex items-center gap-[10px]">
-          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-md bg-blue-tint text-blue">
+          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-md bg-blue-tint text-link">
             <Icon name={icon} className="h-[17px] w-[17px]" />
           </span>
           <h2 className="font-display text-[19px] font-medium leading-tight">{title}</h2>

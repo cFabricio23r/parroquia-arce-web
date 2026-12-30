@@ -53,7 +53,9 @@ export default async function NoticiasPage() {
       {/* Page hero — ds.css:146-153 */}
       <section
         className="border-b border-line-soft"
-        style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
+        style={{
+          background: 'linear-gradient(180deg, var(--color-bg-soft), var(--color-surface))',
+        }}
       >
         <Container>
           <div className="pb-8 pt-8 sm:pb-12 sm:pt-[54px]">
@@ -63,10 +65,11 @@ export default async function NoticiasPage() {
               <span>Noticias y formación</span>
             </div>
             <h1 className="font-display text-[clamp(40px,5.4vw,68px)] font-medium leading-[1.02]">
-              Noticias y <em className="italic text-blue">formación</em>
+              Noticias y <em className="italic text-link">formación</em>
             </h1>
             <p className="mt-4 max-w-[60ch] text-[19px] text-muted">
-              Compartimos la vida de nuestra parroquia y recursos para conocer mejor la fe católica y vivir el Evangelio cada día.
+              Compartimos la vida de nuestra parroquia y recursos para conocer mejor la fe católica
+              y vivir el Evangelio cada día.
             </p>
           </div>
         </Container>
@@ -75,7 +78,9 @@ export default async function NoticiasPage() {
       <section className="py-[clamp(36px,6vw,72px)]">
         <Container>
           {featured ? (
-            <div className={`mb-10 grid gap-6 ${sideStack.length ? "grid-cols-[1.4fr_1fr] max-[980px]:grid-cols-1" : "mx-auto max-w-[820px] grid-cols-1"}`}>
+            <div
+              className={`mb-10 grid gap-6 ${sideStack.length ? 'grid-cols-[1.4fr_1fr] max-[980px]:grid-cols-1' : 'mx-auto max-w-[820px] grid-cols-1'}`}
+            >
               <Reveal>
                 <LeadCard item={featured} />
               </Reveal>

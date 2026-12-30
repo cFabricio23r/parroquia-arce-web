@@ -196,7 +196,7 @@ export function Header({
 
       {/* Nav — ds.css:87-101 */}
       <header
-        className={`sticky top-0 z-[60] border-b bg-white/[.86] backdrop-blur-[14px] transition-[box-shadow,border-color] duration-200 ${
+        className={`sticky top-0 z-[60] border-b bg-surface/[.86] backdrop-blur-[14px] transition-[box-shadow,border-color] duration-200 ${
           scrolled ? 'border-line-soft shadow-sm' : 'border-transparent'
         }`}
       >
@@ -222,8 +222,8 @@ export function Header({
                   key={i.href}
                   href={i.href}
                   aria-current={isActive(i.href) ? 'page' : undefined}
-                  className={`inline-flex items-center gap-[5px] whitespace-nowrap rounded-[9px] px-[9px] py-[9px] text-[15px] transition-colors hover:bg-blue-tint hover:text-blue ${
-                    isActive(i.href) ? 'font-bold text-blue' : 'font-medium text-[#33455F]'
+                  className={`inline-flex items-center gap-[5px] whitespace-nowrap rounded-[9px] px-[9px] py-[9px] text-[15px] transition-colors hover:bg-blue-tint hover:text-link ${
+                    isActive(i.href) ? 'font-bold text-link' : 'font-medium text-ink-soft'
                   }`}
                 >
                   {i.label}
@@ -247,7 +247,7 @@ export function Header({
               href="/buscar"
               aria-label="Buscar"
               aria-current={isActive('/buscar') ? 'page' : undefined}
-              className="ml-auto grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[11px] text-blue hover:bg-blue-tint lg:ml-0"
+              className="ml-auto grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[11px] text-link hover:bg-blue-tint lg:ml-0"
             >
               <svg
                 width="22"
@@ -307,7 +307,7 @@ export function Header({
         role="dialog"
         aria-modal={open ? true : undefined}
         inert={!open}
-        className={`fixed bottom-0 right-0 top-0 z-[90] flex w-[min(86vw,360px)] flex-col overflow-y-auto overscroll-contain bg-white p-[22px] transition-transform duration-[280ms] ease-[cubic-bezier(.32,.72,0,1)] ${
+        className={`fixed bottom-0 right-0 top-0 z-[90] flex w-[min(86vw,360px)] flex-col overflow-y-auto overscroll-contain bg-surface p-[22px] transition-transform duration-[280ms] ease-[cubic-bezier(.32,.72,0,1)] ${
           // La sombra solo con el menu abierto: cerrado queda pegado al borde y su
           // sombra se veia como una franja gris en todas las paginas.
           open ? 'translate-x-0 shadow-lg' : 'translate-x-full'
@@ -338,8 +338,8 @@ export function Header({
               key={i.href}
               href={i.href}
               aria-current={isActive(i.href) ? 'page' : undefined}
-              className={`rounded-[12px] px-4 py-[14px] text-[17px] font-semibold hover:bg-blue-tint hover:text-blue ${
-                isActive(i.href) ? 'bg-blue-tint text-blue' : 'text-text'
+              className={`rounded-[12px] px-4 py-[14px] text-[17px] font-semibold hover:bg-blue-tint hover:text-link ${
+                isActive(i.href) ? 'bg-blue-tint text-link' : 'text-text'
               }`}
             >
               {i.label}

@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const PRIVACY_EMAIL = 'fabricio.23@live.com'
-const H2 = 'mb-3 mt-10 font-display text-[26px] font-medium text-navy first:mt-0'
+const H2 = 'mb-3 mt-10 font-display text-[26px] font-medium text-heading-2 first:mt-0'
 
 export default function PrivacidadPage() {
   return (
@@ -73,7 +73,7 @@ export default function PrivacidadPage() {
               Escribinos a{' '}
               <a
                 href={`mailto:${PRIVACY_EMAIL}`}
-                className="font-semibold text-blue underline underline-offset-4"
+                className="font-semibold text-link underline underline-offset-4"
               >
                 {PRIVACY_EMAIL}
               </a>{' '}

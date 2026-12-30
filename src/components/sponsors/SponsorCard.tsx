@@ -4,13 +4,13 @@ import { fixedImg } from '@/lib/image'
 const linkBase =
   'inline-flex min-h-11 items-center gap-2 rounded-pill px-4 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue [transition:background_.2s,color_.2s]'
 const filled = 'bg-blue text-white hover:bg-blue-700'
-const outlined = 'border border-blue text-blue hover:bg-blue-soft'
+const outlined = 'border border-blue text-link hover:bg-blue-soft'
 
 /** Tarjeta de patrocinador de /patrocinadores. Solo pinta los botones de red que existen. */
 export function SponsorCard({ sponsor }: { sponsor: SponsorView }) {
   const { name, logo, category, blurb, facebookUrl, instagramUrl } = sponsor
   return (
-    <article className="flex h-full min-w-0 flex-col gap-[14px] rounded-lg border border-border bg-white p-6 shadow-sm">
+    <article className="flex h-full min-w-0 flex-col gap-[14px] rounded-lg border border-border bg-surface p-6 shadow-sm">
       <div className="flex items-center gap-[14px]">
         {/* Cuadrado (los logos suelen serlo) en la imagen misma + object-contain: se ve entero, sin
             recorte ni deformar. Una caja grid con h-full dejaba que la imagen la desbordara. */}
@@ -22,7 +22,7 @@ export function SponsorCard({ sponsor }: { sponsor: SponsorView }) {
           loading="lazy"
         />
         <div className="min-w-0">
-          <h2 className="break-words font-display text-[22px] font-semibold leading-tight text-navy-deep">
+          <h2 className="break-words font-display text-[22px] font-semibold leading-tight text-heading">
             {name}
           </h2>
           {category && <p className="mt-0.5 text-[15px] text-muted">{category}</p>}

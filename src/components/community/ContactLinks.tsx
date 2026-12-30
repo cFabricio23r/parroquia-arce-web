@@ -6,8 +6,8 @@ import { Icon } from '@/components/ui/Icon'
  * no acertar. El icono va `aria-hidden` porque el texto que sigue ya lo dice.
  */
 const row =
-  'flex items-center gap-[10px] rounded-md px-2 py-[7px] -mx-2 text-blue transition-colors hover:bg-blue-tint'
-const dot = 'flex h-7 w-7 flex-none items-center justify-center rounded-md bg-blue-tint text-blue'
+  'flex items-center gap-[10px] rounded-md px-2 py-[7px] -mx-2 text-link transition-colors hover:bg-blue-tint'
+const dot = 'flex h-7 w-7 flex-none items-center justify-center rounded-md bg-blue-tint text-link'
 
 export type ContactData = {
   phone?: string | null

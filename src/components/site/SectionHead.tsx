@@ -14,7 +14,7 @@ export function SectionHead({
   return (
     <div className="mb-7 grid sm:mb-10 grid-cols-[1.1fr_.9fr] items-end gap-8 max-[1040px]:grid-cols-1 max-[1040px]:gap-[14px]">
       <h2 className="font-display text-[clamp(32px,4.2vw,52px)] font-medium leading-[1.04] tracking-[-.01em]">
-        {title} {emphasis && <em className="italic text-blue">{emphasis}</em>}
+        {title} {emphasis && <em className="italic text-link">{emphasis}</em>}
       </h2>
       {lead && <p className="max-w-[46ch] text-[18px] text-muted">{lead}</p>}
     </div>

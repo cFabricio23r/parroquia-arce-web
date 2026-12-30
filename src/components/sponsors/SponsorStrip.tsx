@@ -14,19 +14,19 @@ export function SponsorStrip({ sponsors }: { sponsors: SponsorView[] }) {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-[6px] text-[13px] font-bold uppercase tracking-[.14em] text-blue">
+            <p className="mb-[6px] text-[13px] font-bold uppercase tracking-[.14em] text-link">
               Con gratitud
             </p>
             <h2
               id="sponsor-strip"
-              className="font-display text-[clamp(26px,3.4vw,32px)] font-medium text-navy-deep"
+              className="font-display text-[clamp(26px,3.4vw,32px)] font-medium text-heading"
             >
               Gracias a quienes sostienen esta página
             </h2>
           </div>
           <Link
             href="/patrocinadores"
-            className="inline-flex min-h-11 items-center text-[15px] font-semibold text-blue underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center text-[15px] font-semibold text-link underline-offset-4 hover:underline"
           >
             Conocé a nuestros patrocinadores →
           </Link>
@@ -36,7 +36,7 @@ export function SponsorStrip({ sponsors }: { sponsors: SponsorView[] }) {
             <li key={s.id}>
               <Link
                 href="/patrocinadores"
-                className="flex h-full flex-col items-center gap-4 rounded-lg border border-line-soft bg-white p-5 text-text transition-colors hover:border-sky"
+                className="flex h-full flex-col items-center gap-4 rounded-lg border border-line-soft bg-surface p-5 text-text transition-colors hover:border-sky"
               >
                 {/* Cuadrado (los logos suelen serlo) en la imagen misma + object-contain: se ve entero,
                     sin recorte (con una caja grid, la fila tomaba el alto natural y overflow-hidden lo cortaba).

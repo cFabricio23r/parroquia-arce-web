@@ -47,7 +47,7 @@ export function PreacherBadge({
           aria-hidden="true"
           className={`flex ${avatar} items-center justify-center rounded-full font-bold ${
             lg ? 'text-[32px]' : 'text-sm'
-          } ${dark ? 'bg-white/15 text-white' : 'bg-blue-tint text-blue'}`}
+          } ${dark ? 'bg-white/15 text-white' : 'bg-blue-tint text-link'}`}
         >
           {initials(name)}
         </span>

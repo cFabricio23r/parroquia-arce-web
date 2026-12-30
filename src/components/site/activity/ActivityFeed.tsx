@@ -94,7 +94,7 @@ export function ActivityFeed({
   return (
     <section ref={container} aria-labelledby="activity-heading" className="min-w-0">
       <div className="mb-6 flex items-center gap-4">
-        <h2 id="activity-heading" className="shrink-0 text-sm font-semibold text-navy-deep">
+        <h2 id="activity-heading" className="shrink-0 text-sm font-semibold text-heading">
           Publicaciones de la comunidad
         </h2>
         <span aria-hidden="true" className="h-px flex-1 bg-border" />
@@ -109,30 +109,30 @@ export function ActivityFeed({
           aria-label="Filtrar publicaciones"
         >
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <label className="min-w-0 text-sm font-semibold text-navy-deep">
+            <label className="min-w-0 text-sm font-semibold text-heading">
               Desde
               <input
                 type="date"
                 value={draft.from || ''}
                 onChange={(event) => setDraft({ ...draft, from: event.target.value })}
-                className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-white px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
+                className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
               />
             </label>
-            <label className="min-w-0 text-sm font-semibold text-navy-deep">
+            <label className="min-w-0 text-sm font-semibold text-heading">
               Hasta
               <input
                 type="date"
                 value={draft.to || ''}
                 onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-                className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-white px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
+                className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
               />
             </label>
-            <label className="min-w-0 text-sm font-semibold text-navy-deep">
+            <label className="min-w-0 text-sm font-semibold text-heading">
               Tipo de publicación
               <select
                 value={draft.kind || 'all'}
                 onChange={(event) => setDraft({ ...draft, kind: event.target.value })}
-                className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-white px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
+                className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
               >
                 <option value="all">Todas</option>
                 <option value="photo">Fotos</option>
@@ -154,7 +154,7 @@ export function ActivityFeed({
                 setDraft({})
                 void loadOlder(true, {})
               }}
-              className="min-h-12 rounded-full px-4 py-3 text-sm font-semibold text-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-blue"
+              className="min-h-12 rounded-full px-4 py-3 text-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-blue"
             >
               Limpiar filtros
             </button>
@@ -198,7 +198,7 @@ export function ActivityFeed({
           </>
         ) : (
           <div className="rounded-2xl border border-border bg-bg-soft px-6 py-10">
-            <h3 className="font-display text-2xl text-navy-deep">
+            <h3 className="font-display text-2xl text-heading">
               {state === 'ready' ? 'Sin publicaciones en esta página' : 'Encontrémonos en Facebook'}
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
@@ -227,7 +227,7 @@ export function ActivityFeed({
               error ? void loadOlder(retry.current.reset, retry.current.filters) : void loadOlder()
             }
             disabled={loading}
-            className="min-h-12 rounded-full border border-blue px-6 py-3 text-sm font-semibold text-blue transition-colors duration-150 hover:bg-blue-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue disabled:cursor-wait disabled:opacity-60"
+            className="min-h-12 rounded-full border border-blue px-6 py-3 text-sm font-semibold text-link transition-colors duration-150 hover:bg-blue-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue disabled:cursor-wait disabled:opacity-60"
           >
             {loading
               ? 'Cargando publicaciones…'
@@ -247,7 +247,7 @@ export function ActivityFeed({
           href={FACEBOOK_PAGE}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-block py-2 text-sm font-semibold text-blue underline underline-offset-4"
+          className="mt-6 inline-block py-2 text-sm font-semibold text-link underline underline-offset-4"
         >
           Ver toda la actividad en Facebook <span aria-hidden="true">→</span>
           <span className="sr-only"> (abre en otra pestaña)</span>

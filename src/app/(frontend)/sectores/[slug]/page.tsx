@@ -99,7 +99,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
   const cover = typeof item.cover === 'object' && item.cover?.url ? item.cover : null
   const onPhoto = Boolean(cover)
   const crumbClass = onPhoto ? 'text-white/75' : 'text-muted'
-  const crumbHover = onPhoto ? 'hover:text-white' : 'hover:text-blue'
+  const crumbHover = onPhoto ? 'hover:text-white' : 'hover:text-link'
   const leadClass = onPhoto ? 'text-white/85' : 'text-muted'
 
   // El mismo filtro que aplica TeamList. Sin el, el numero diria 14 mientras la
@@ -163,7 +163,9 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
         ) : (
           <div
             className="absolute inset-0 -z-10"
-            style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
+            style={{
+              background: 'linear-gradient(180deg, var(--color-bg-soft), var(--color-surface))',
+            }}
             aria-hidden="true"
           />
         )}
@@ -338,7 +340,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
           )}
 
           <div className="mt-12 border-t border-line-soft pt-6">
-            <Link href="/sectores" className="text-[15.5px] font-bold text-blue">
+            <Link href="/sectores" className="text-[15.5px] font-bold text-link">
               ← Volver a los sectores
             </Link>
           </div>

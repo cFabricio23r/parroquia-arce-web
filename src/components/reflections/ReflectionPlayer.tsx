@@ -9,7 +9,7 @@ const SKIP = 15
 const ERROR_MSG = 'No pudimos cargar el audio. Probá de nuevo en un momento.'
 
 const secondary =
-  'inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-border bg-white px-2 text-xs font-semibold text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue'
+  'inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-border bg-surface px-2 text-xs font-semibold text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue'
 
 /**
  * Reproductor de la reflexion semanal. Convive con la radio del sitio: al dar
@@ -91,7 +91,7 @@ export function ReflectionPlayer({ src, title }: { src: string; title: string })
   return (
     <section
       aria-label={`Reproductor: ${title}`}
-      className="rounded-[20px] border border-border bg-white p-6 shadow-[0_30px_60px_-28px_rgba(5,23,51,.3)] sm:px-7"
+      className="rounded-[20px] border border-border bg-surface p-6 shadow-[0_30px_60px_-28px_rgba(5,23,51,.3)] sm:px-7"
     >
       <audio
         ref={audioRef}
@@ -136,7 +136,7 @@ export function ReflectionPlayer({ src, title }: { src: string; title: string })
           +15
         </button>
         <div className="min-w-0 flex-1 basis-64">
-          <label htmlFor={progressId} className="mb-1 block text-sm font-semibold text-blue">
+          <label htmlFor={progressId} className="mb-1 block text-sm font-semibold text-link">
             Escuchá la reflexión
           </label>
           <input
@@ -158,7 +158,7 @@ export function ReflectionPlayer({ src, title }: { src: string; title: string })
         <button
           type="button"
           aria-label={`Velocidad de reproducción: ${rate}×`}
-          className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-border bg-blue-tint px-4 text-sm font-semibold text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+          className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-border bg-blue-tint px-4 text-sm font-semibold text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
           onClick={cycleRate}
         >
           {rate}×
@@ -170,7 +170,7 @@ export function ReflectionPlayer({ src, title }: { src: string; title: string })
           <button
             type="button"
             onClick={retry}
-            className="inline-flex h-11 items-center rounded-full border border-border bg-white px-4 font-semibold text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+            className="inline-flex h-11 items-center rounded-full border border-border bg-surface px-4 font-semibold text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
           >
             Reintentar
           </button>

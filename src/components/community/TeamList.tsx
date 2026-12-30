@@ -37,7 +37,7 @@ export function TeamList({
         key={m.id ?? i}
         className={
           variant === 'grid'
-            ? 'flex items-center gap-3 rounded-xl border border-border bg-white p-4'
+            ? 'flex items-center gap-3 rounded-xl border border-border bg-surface p-4'
             : 'flex items-center gap-3'
         }
       >

@@ -65,7 +65,7 @@ export function MapLink({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 rounded-pill border border-border bg-white px-[13px] py-[7px] text-[14.5px] font-bold text-blue transition-colors hover:border-blue"
+          className="inline-flex w-fit items-center gap-1.5 rounded-pill border border-border bg-surface px-[13px] py-[7px] text-[14.5px] font-bold text-link transition-colors hover:border-blue"
         >
           <Icon name="pin" className="h-[14px] w-[14px] flex-none" />
           Ver en el mapa

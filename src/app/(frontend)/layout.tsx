@@ -100,7 +100,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="es" className={`${display.variable} ${sans.variable}`}>
-      <body className="bg-white font-sans text-[1rem] leading-[1.55] text-text antialiased">
+      <body className="bg-surface font-sans text-[1rem] leading-[1.55] text-text antialiased">
         {/* El provider envuelve todo el chrome: el <audio> vive aca y sobrevive
             los cambios de ruta, asi la radio no se corta al navegar. */}
         <RadioProvider available={radioLive} streamUrl={radioStreamUrl}>

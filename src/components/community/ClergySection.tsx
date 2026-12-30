@@ -20,7 +20,7 @@ export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
             return (
               <article
                 key={profile.id}
-                className="min-w-0 overflow-hidden rounded-lg border border-border bg-white"
+                className="min-w-0 overflow-hidden rounded-lg border border-border bg-surface"
               >
                 {photo && (
                   <div className="aspect-[4/3] overflow-hidden">
@@ -32,7 +32,7 @@ export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
                   </div>
                 )}
                 <div className="flex flex-col items-start p-6 sm:p-8">
-                  <p className="mb-3 max-w-full break-words text-[13px] font-bold uppercase tracking-[.12em] text-blue">
+                  <p className="mb-3 max-w-full break-words text-[13px] font-bold uppercase tracking-[.12em] text-link">
                     {profile.role}
                   </p>
                   <h3 className="max-w-full break-words font-display text-[clamp(26px,3vw,34px)] font-medium leading-[1.12]">
@@ -46,7 +46,7 @@ export function ClergySection({ profiles }: { profiles: ClergyProfile[] }) {
                     <Link
                       href={`/sacerdotes#${profile.id}`}
                       aria-label={`Conocer la historia de ${profile.name}`}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
                     >
                       Conocer su historia <span aria-hidden="true">→</span>
                     </Link>
