@@ -6,6 +6,9 @@ import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
 import { ShareButton } from '@/components/site/ShareButton'
+import { WhatsappCta } from '@/components/site/WhatsappCta'
+import { isPastoralJuvenilEvent, wantToGoMessage, whatsappMessageUrl } from '@/lib/youth'
+import { getYouthContact } from '@/lib/youth-contact'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { MediaImage } from '@/components/news/MediaImage'
@@ -71,6 +74,12 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
     year: 'numeric',
   })
   const hora = eventTimeLabel(item, { range: true })
+  // «Quiero ir»: solo en actividades de la Pastoral Juvenil que no pasaron, y
+  // solo si el panel «Jóvenes» tiene su WhatsApp.
+  const wantToGo =
+    !isPastEvent(item) && isPastoralJuvenilEvent(item)
+      ? whatsappMessageUrl((await getYouthContact()).whatsapp, wantToGoMessage(item.title))
+      : null
 
   return (
     <article>
@@ -101,7 +110,10 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
             <h1 className="mt-3 max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">
               {item.title}
             </h1>
-            <ShareButton title={item.title} path={`/eventos/${item.slug}`} className="mt-5" />
+            <div className="mt-5 flex flex-wrap items-start gap-3">
+              {wantToGo && <WhatsappCta href={wantToGo} label="Quiero ir" />}
+              <ShareButton title={item.title} path={`/eventos/${item.slug}`} />
+            </div>
           </div>
         </Container>
       </section>

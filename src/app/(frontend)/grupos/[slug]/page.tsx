@@ -6,6 +6,9 @@ import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
 import { ShareButton } from '@/components/site/ShareButton'
+import { WhatsappCta } from '@/components/site/WhatsappCta'
+import { wantToJoinMessage, whatsappMessageUrl } from '@/lib/youth'
+import { getYouthContact } from '@/lib/youth-contact'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { MediaImage } from '@/components/news/MediaImage'
@@ -75,6 +78,12 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
 
   const meeting = item.meeting
   const hasMeeting = meeting?.day || meeting?.time || meeting?.place
+  // «Quiero sumarme»: en la Pastoral Juvenil y en los grupos que su panel lista.
+  const youthContact = await getYouthContact()
+  const wantToJoin =
+    item.slug === 'pastoral-juvenil' || youthContact.groupIds.includes(item.id)
+      ? whatsappMessageUrl(youthContact.whatsapp, wantToJoinMessage(item.name))
+      : null
   const { body, showHistorySection } = pickGroupBody(item.description, item.history)
 
   return (
@@ -121,7 +130,10 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
               <h1 className="max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">
                 {item.name}
               </h1>
-              <ShareButton title={item.name} path={`/grupos/${item.slug}`} className="mt-5" />
+              <div className="mt-5 flex flex-wrap items-start gap-3">
+                {wantToJoin && <WhatsappCta href={wantToJoin} label="Quiero sumarme" />}
+                <ShareButton title={item.name} path={`/grupos/${item.slug}`} />
+              </div>
             </div>
             {item.summary && (
               <p className="mt-4 max-w-[60ch] text-[19px] text-muted">{item.summary}</p>
