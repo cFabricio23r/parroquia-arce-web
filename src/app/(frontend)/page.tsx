@@ -393,7 +393,7 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <b className="block font-display text-[18.5px] font-medium text-navy">
+                    <b className="block font-display text-[18.5px] font-medium text-heading-2">
                       {title}
                     </b>
                     <span className="mt-[3px] block text-[14px] text-muted">{desc}</span>

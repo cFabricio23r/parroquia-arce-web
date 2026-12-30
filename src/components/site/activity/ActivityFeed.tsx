@@ -94,7 +94,7 @@ export function ActivityFeed({
   return (
     <section ref={container} aria-labelledby="activity-heading" className="min-w-0">
       <div className="mb-6 flex items-center gap-4">
-        <h2 id="activity-heading" className="shrink-0 text-sm font-semibold text-navy-deep">
+        <h2 id="activity-heading" className="shrink-0 text-sm font-semibold text-heading">
           Publicaciones de la comunidad
         </h2>
         <span aria-hidden="true" className="h-px flex-1 bg-border" />
@@ -109,7 +109,7 @@ export function ActivityFeed({
           aria-label="Filtrar publicaciones"
         >
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <label className="min-w-0 text-sm font-semibold text-navy-deep">
+            <label className="min-w-0 text-sm font-semibold text-heading">
               Desde
               <input
                 type="date"
@@ -118,7 +118,7 @@ export function ActivityFeed({
                 className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
               />
             </label>
-            <label className="min-w-0 text-sm font-semibold text-navy-deep">
+            <label className="min-w-0 text-sm font-semibold text-heading">
               Hasta
               <input
                 type="date"
@@ -127,7 +127,7 @@ export function ActivityFeed({
                 className="mt-2 block min-h-12 w-full min-w-0 rounded-lg border border-border bg-surface px-3 font-normal focus-visible:outline-2 focus-visible:outline-blue"
               />
             </label>
-            <label className="min-w-0 text-sm font-semibold text-navy-deep">
+            <label className="min-w-0 text-sm font-semibold text-heading">
               Tipo de publicación
               <select
                 value={draft.kind || 'all'}
@@ -198,7 +198,7 @@ export function ActivityFeed({
           </>
         ) : (
           <div className="rounded-2xl border border-border bg-bg-soft px-6 py-10">
-            <h3 className="font-display text-2xl text-navy-deep">
+            <h3 className="font-display text-2xl text-heading">
               {state === 'ready' ? 'Sin publicaciones en esta página' : 'Encontrémonos en Facebook'}
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">

@@ -6,7 +6,7 @@ export function SocialLinksCard() {
       <p className="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-link">
         Canales oficiales
       </p>
-      <h2 className="font-display text-2xl font-medium text-navy-deep">Sigamos en contacto</h2>
+      <h2 className="font-display text-2xl font-medium text-heading">Sigamos en contacto</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">
         También podés acompañarnos en nuestros canales oficiales.
       </p>

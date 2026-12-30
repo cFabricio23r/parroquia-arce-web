@@ -33,7 +33,7 @@ export function ActivityNotice({ notice }: { notice: ActiveNotice | null }) {
       </p>
       <h2
         id="activity-notice-title"
-        className="break-words font-display text-2xl font-medium text-navy-deep md:text-3xl"
+        className="break-words font-display text-2xl font-medium text-heading md:text-3xl"
       >
         {notice.title}
       </h2>

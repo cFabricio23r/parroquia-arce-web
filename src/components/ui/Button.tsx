@@ -18,7 +18,7 @@ const variants: Record<Variant, string> = {
   primary:
     'bg-blue text-white px-[22px] py-[13px] text-[15px] shadow-[0_10px_22px_-10px_rgba(19,76,146,.6)] hover:bg-blue-700',
   navy: 'bg-navy text-white px-[26px] py-[15px] text-[15.5px] hover:bg-navy-deep',
-  sky: 'bg-sky text-navy-deep px-[26px] py-[15px] text-[15.5px] shadow-[0_10px_22px_-10px_rgba(31,149,199,.55)] hover:bg-[#1A82AE]',
+  sky: 'bg-sky text-heading px-[26px] py-[15px] text-[15.5px] shadow-[0_10px_22px_-10px_rgba(31,149,199,.55)] hover:bg-[#1A82AE]',
   amber:
     'bg-amber text-navy-deep px-[26px] py-[15px] text-[15.5px] shadow-[0_10px_22px_-10px_rgba(232,143,33,.5)] hover:bg-[#D27E16]',
   soft: 'bg-blue-soft text-link px-[24px] py-[14px] text-[15px] hover:bg-blue-soft-2',

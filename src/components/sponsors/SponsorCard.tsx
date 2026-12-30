@@ -22,7 +22,7 @@ export function SponsorCard({ sponsor }: { sponsor: SponsorView }) {
           loading="lazy"
         />
         <div className="min-w-0">
-          <h2 className="break-words font-display text-[22px] font-semibold leading-tight text-navy-deep">
+          <h2 className="break-words font-display text-[22px] font-semibold leading-tight text-heading">
             {name}
           </h2>
           {category && <p className="mt-0.5 text-[15px] text-muted">{category}</p>}

@@ -23,6 +23,8 @@
   --color-surface: #ffffff; /* fondo de página y de tarjetas */
   --color-link: #134c92; /* texto azul sobre fondo claro */
   --color-ink-soft: #3a4a60;
+  --color-heading: #051733; /* títulos en navy sobre fondo claro */
+  --color-heading-2: #09203e;
   --color-sky-ink: #136a8f;
   --color-amber-ink: #8a4b06;
   --color-blue-soft-2: #cfeaf7;
@@ -87,6 +89,8 @@
     --color-text: #e6edf6;
     --color-muted: #a2b2c8;
     --color-ink-soft: #c3cfdf;
+    --color-heading: #f1f5fb;
+    --color-heading-2: #f1f5fb;
     --color-border: #24344e;
     --color-line-soft: #1a2740;
     --color-blue-tint: #15294a;

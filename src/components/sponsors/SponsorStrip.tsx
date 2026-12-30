@@ -19,7 +19,7 @@ export function SponsorStrip({ sponsors }: { sponsors: SponsorView[] }) {
             </p>
             <h2
               id="sponsor-strip"
-              className="font-display text-[clamp(26px,3.4vw,32px)] font-medium text-navy-deep"
+              className="font-display text-[clamp(26px,3.4vw,32px)] font-medium text-heading"
             >
               Gracias a quienes sostienen esta página
             </h2>

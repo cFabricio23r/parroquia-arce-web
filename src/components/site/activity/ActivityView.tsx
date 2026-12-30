@@ -21,7 +21,7 @@ export function ActivityView({
           <p className="mb-3 text-xs font-bold uppercase tracking-[.16em] text-link">
             Nuestra comunidad
           </p>
-          <h1 className="font-display text-4xl font-medium text-navy-deep md:text-5xl">
+          <h1 className="font-display text-4xl font-medium text-heading md:text-5xl">
             La vida de la parroquia
           </h1>
           <p className="mt-4 max-w-xl leading-relaxed text-muted">

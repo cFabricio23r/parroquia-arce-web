@@ -18,8 +18,8 @@ import { fixedImg } from '@/lib/image'
  * grande.
  */
 const tints: Record<Variant, string> = {
-  blue: 'bg-blue-tint text-navy',
-  sky: 'bg-sky-tint text-navy',
+  blue: 'bg-blue-tint text-heading-2',
+  sky: 'bg-sky-tint text-heading-2',
   amber: 'bg-amber-soft text-navy',
   live: 'bg-amber text-white',
 }

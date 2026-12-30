@@ -15,7 +15,7 @@ export function ReflectionFeature({ reflection: r }: { reflection: ReflectionVie
             <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-link">
               Reflexión de la semana
             </p>
-            <h2 className="font-display text-[clamp(30px,4vw,44px)] font-medium leading-[1.05] text-navy">
+            <h2 className="font-display text-[clamp(30px,4vw,44px)] font-medium leading-[1.05] text-heading-2">
               Una palabra para tu semana
             </h2>
           </div>
@@ -57,7 +57,7 @@ export function ReflectionFeature({ reflection: r }: { reflection: ReflectionVie
             <p className="text-[14px] text-muted">Semana del {weekRangeLabel(r.weekOf)}</p>
             {r.quote ? (
               <>
-                <p className="font-display text-[clamp(24px,3vw,34px)] italic leading-[1.2] text-navy">
+                <p className="font-display text-[clamp(24px,3vw,34px)] italic leading-[1.2] text-heading-2">
                   «{r.quote}»{r.quoteRef ? ` ${r.quoteRef}` : ''}
                 </p>
                 <div aria-hidden="true" className="h-[3px] w-11 rounded-sm bg-amber" />
@@ -67,7 +67,7 @@ export function ReflectionFeature({ reflection: r }: { reflection: ReflectionVie
               </>
             ) : (
               <>
-                <p className="font-display text-[clamp(24px,3vw,34px)] leading-[1.2] text-navy">
+                <p className="font-display text-[clamp(24px,3vw,34px)] leading-[1.2] text-heading-2">
                   {r.title}
                 </p>
                 <div aria-hidden="true" className="h-[3px] w-11 rounded-sm bg-amber" />
