@@ -21,7 +21,7 @@ export function AppPromo({ download }: { download: AppDownload }) {
               id="app-promo-titulo"
               className="font-display text-[clamp(24px,2.8vw,32px)] font-medium leading-[1.1]"
             >
-              La parroquia, <em className="italic text-blue">en tu celular</em>
+              La parroquia, <em className="italic text-link">en tu celular</em>
             </h2>
             <p className="mt-2 max-w-[52ch] text-[16px] text-muted">
               Radio en vivo, horarios, oración y la vida de la comunidad. Ya podés descargarla para

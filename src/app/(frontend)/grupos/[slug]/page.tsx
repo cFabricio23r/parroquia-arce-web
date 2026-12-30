@@ -102,16 +102,18 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
       />
       <section
         className="border-b border-line-soft"
-        style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
+        style={{
+          background: 'linear-gradient(180deg, var(--color-bg-soft), var(--color-surface))',
+        }}
       >
         <Container>
           <div className="pb-10 pt-[54px]">
             <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-muted">
-              <Link href="/" className="hover:text-blue">
+              <Link href="/" className="hover:text-link">
                 Inicio
               </Link>
               <span className="opacity-50">/</span>
-              <Link href="/grupos" className="hover:text-blue">
+              <Link href="/grupos" className="hover:text-link">
                 Grupos
               </Link>
               <span className="opacity-50">/</span>
@@ -247,7 +249,7 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
             </aside>
           </div>
           <div className="mt-12 border-t border-line-soft pt-6">
-            <Link href="/grupos" className="text-[15.5px] font-bold text-blue">
+            <Link href="/grupos" className="text-[15.5px] font-bold text-link">
               ← Volver a los grupos
             </Link>
           </div>

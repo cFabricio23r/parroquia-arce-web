@@ -18,7 +18,7 @@ export function ActivityView({
     <>
       <section className="border-b border-line-soft bg-bg-soft py-12 md:py-16">
         <Container>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[.16em] text-blue">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[.16em] text-link">
             Nuestra comunidad
           </p>
           <h1 className="font-display text-4xl font-medium text-navy-deep md:text-5xl">

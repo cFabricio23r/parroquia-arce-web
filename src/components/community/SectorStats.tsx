@@ -55,7 +55,7 @@ export function SectorStats({
       className={`grid ${cols} gap-px overflow-hidden rounded-xl border border-border bg-border max-[760px]:grid-cols-2`}
     >
       {stats.map((s) => (
-        <div key={s.label} className="bg-white px-6 py-5">
+        <div key={s.label} className="bg-surface px-6 py-5">
           <dd className="font-display text-[34px] font-medium leading-none">{s.value}</dd>
           <dt className="mt-2 text-[13px] font-bold uppercase tracking-[.1em] text-muted">
             {s.label}

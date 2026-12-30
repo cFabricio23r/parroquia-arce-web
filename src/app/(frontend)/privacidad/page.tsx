@@ -73,7 +73,7 @@ export default function PrivacidadPage() {
               Escribinos a{' '}
               <a
                 href={`mailto:${PRIVACY_EMAIL}`}
-                className="font-semibold text-blue underline underline-offset-4"
+                className="font-semibold text-link underline underline-offset-4"
               >
                 {PRIVACY_EMAIL}
               </a>{' '}

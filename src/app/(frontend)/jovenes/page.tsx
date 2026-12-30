@@ -115,7 +115,7 @@ export default async function JovenesPage() {
   const channels = (onDark: boolean) => {
     const plain = onDark
       ? 'border-[1.5px] border-white/40 text-white hover:border-white hover:bg-white/10'
-      : 'border-[1.5px] border-border bg-white text-text hover:border-sky hover:text-blue'
+      : 'border-[1.5px] border-border bg-surface text-text hover:border-sky hover:text-link'
     return (
       <div className="flex flex-wrap gap-3">
         {whatsapp && (
@@ -203,7 +203,7 @@ export default async function JovenesPage() {
             <section className="pt-7">
               <Container>
                 {youth?.eyebrow && (
-                  <p className="mb-3 text-[13.5px] font-bold uppercase tracking-[.1em] text-blue">
+                  <p className="mb-3 text-[13.5px] font-bold uppercase tracking-[.1em] text-link">
                     {youth.eyebrow}
                   </p>
                 )}
@@ -220,14 +220,14 @@ export default async function JovenesPage() {
             <h2 className={h2}>Lo que viene</h2>
             <Link
               href="/eventos?tipo=jovenes"
-              className="whitespace-nowrap text-[15.5px] font-bold text-blue"
+              className="whitespace-nowrap text-[15.5px] font-bold text-link"
             >
               Ver la agenda de jóvenes →
             </Link>
           </div>
 
           {events.length === 0 ? (
-            <p className="rounded-lg border border-border bg-white p-6 text-muted">
+            <p className="rounded-lg border border-border bg-surface p-6 text-muted">
               Por ahora no hay actividades de jóvenes en la agenda. Mirá la agenda parroquial para
               ver todo lo que viene.
             </p>
@@ -241,9 +241,9 @@ export default async function JovenesPage() {
                     <Link
                       href={`/eventos/${e.slug}`}
                       prefetch={false}
-                      className="card-hover group flex h-full items-center gap-4 rounded-lg border border-border bg-white p-4 sm:gap-5 sm:p-5"
+                      className="card-hover group flex h-full items-center gap-4 rounded-lg border border-border bg-surface p-4 sm:gap-5 sm:p-5"
                     >
-                      <span className="flex h-[72px] w-[72px] flex-none flex-col items-center justify-center gap-1 rounded-md bg-blue-tint text-blue">
+                      <span className="flex h-[72px] w-[72px] flex-none flex-col items-center justify-center gap-1 rounded-md bg-blue-tint text-link">
                         <span className="font-display text-[28px] font-semibold leading-none">
                           {svParts(at).day}
                         </span>
@@ -252,13 +252,13 @@ export default async function JovenesPage() {
                         </span>
                       </span>
                       <span className="min-w-0">
-                        <span className="block font-display text-[20px] font-semibold leading-[1.15] group-hover:text-blue">
+                        <span className="block font-display text-[20px] font-semibold leading-[1.15] group-hover:text-link">
                           {e.title}
                         </span>
                         <span className="mt-1 block text-[15.5px] text-muted">
                           <span className="capitalize">{svDate(at, { weekday: 'long' })}</span>
                           {' · '}
-                          <strong className="font-bold text-blue">{e.time}</strong>
+                          <strong className="font-bold text-link">{e.time}</strong>
                           {e.place && ` · ${e.place}`}
                         </span>
                       </span>
@@ -286,7 +286,7 @@ export default async function JovenesPage() {
                   <Reveal key={g.id}>
                     <Link
                       href={`/grupos/${g.slug}`}
-                      className="card-hover group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white"
+                      className="card-hover group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface"
                     >
                       <div className="relative aspect-[16/10]">
                         <MediaImage
@@ -294,7 +294,7 @@ export default async function JovenesPage() {
                           sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
                         />
                         {sector && (
-                          <span className="absolute left-3 top-3 rounded-pill bg-white/95 px-3 py-[6px] text-[13px] font-bold leading-none text-blue">
+                          <span className="absolute left-3 top-3 rounded-pill bg-white/95 px-3 py-[6px] text-[13px] font-bold leading-none text-link">
                             {sector}
                           </span>
                         )}
@@ -307,7 +307,7 @@ export default async function JovenesPage() {
                           <p className="mt-2 text-[15.5px] leading-[1.5] text-muted">{g.summary}</p>
                         )}
                         {(when || g.meeting?.place) && (
-                          <div className="mt-3 flex flex-col gap-2 text-[15px] font-semibold text-[#3A4A60]">
+                          <div className="mt-3 flex flex-col gap-2 text-[15px] font-semibold text-ink-soft">
                             {when && (
                               <span className="flex items-center gap-[9px]">
                                 <Icon
@@ -325,7 +325,7 @@ export default async function JovenesPage() {
                             )}
                           </div>
                         )}
-                        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[15.5px] font-bold text-blue">
+                        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[15.5px] font-bold text-link">
                           Conocer el grupo
                           <Icon
                             name="arrow"
@@ -352,7 +352,7 @@ export default async function JovenesPage() {
                   href={instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="whitespace-nowrap text-[15.5px] font-bold text-blue"
+                  className="whitespace-nowrap text-[15.5px] font-bold text-link"
                 >
                   Ver en Instagram →
                 </a>

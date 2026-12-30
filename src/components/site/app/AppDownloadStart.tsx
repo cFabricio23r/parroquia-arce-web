@@ -28,7 +28,7 @@ export function AppDownloadStart({ download }: { download: Ready }) {
       <Container>
         <h1 className="font-display text-[clamp(34px,5vw,56px)] font-medium leading-[1.04]">
           {store ? 'Te llevamos a ' : 'Tu descarga '}
-          <em className="italic text-blue">{store ? 'Google Play' : 'está por empezar'}</em>
+          <em className="italic text-link">{store ? 'Google Play' : 'está por empezar'}</em>
         </h1>
         <p className="mt-3 max-w-[56ch] text-[17px] text-muted">
           {store
@@ -48,7 +48,7 @@ export function AppDownloadStart({ download }: { download: Ready }) {
             <ol className="mt-4 grid gap-4 md:grid-cols-2">
               {/* El primer paso ("Tocá Descargar") ya lo hizo. */}
               {STEPS.slice(1).map((step, i) => (
-                <li key={step} className="flex gap-4 rounded-xl bg-white p-[18px_22px]">
+                <li key={step} className="flex gap-4 rounded-xl bg-surface p-[18px_22px]">
                   <span
                     aria-hidden="true"
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue text-[16px] font-bold text-white"

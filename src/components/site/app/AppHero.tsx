@@ -70,7 +70,7 @@ export function AppHero({
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <a
                       href={`#${TESTERS_ANCHOR}`}
-                      className="inline-flex min-h-14 items-center justify-center gap-[10px] rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft"
+                      className="inline-flex min-h-14 items-center justify-center gap-[10px] rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-white/90"
                     >
                       <svg
                         aria-hidden="true"
@@ -92,7 +92,7 @@ export function AppHero({
                 ) : (
                   <a
                     href={DOWNLOAD_PAGE}
-                    className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft sm:w-auto"
+                    className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-white/90 sm:w-auto"
                   >
                     {store ? 'Descargar en Google Play' : 'Descargar para Android'}
                   </a>

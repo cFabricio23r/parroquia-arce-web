@@ -49,7 +49,7 @@ export default async function SectoresPage() {
                 <Reveal key={s.id}>
                   <Link
                     href={`/sectores/${s.slug}`}
-                    className="card-hover group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white"
+                    className="card-hover group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface"
                   >
                     <div
                       className={
@@ -63,7 +63,7 @@ export default async function SectoresPage() {
                       )}
                       {s.number != null && (
                         <span
-                          className={`${typeof s.cover === 'object' && s.cover?.url ? 'absolute left-[14px] top-[14px]' : 'inline-flex'} rounded-pill bg-white/[.92] px-[13px] py-[5px] font-display text-[15px] font-semibold text-blue`}
+                          className={`${typeof s.cover === 'object' && s.cover?.url ? 'absolute left-[14px] top-[14px]' : 'inline-flex'} rounded-pill bg-white/[.92] px-[13px] py-[5px] font-display text-[15px] font-semibold text-link`}
                         >
                           Sector {s.number}
                         </span>
@@ -88,11 +88,11 @@ export default async function SectoresPage() {
                       )}
                       <div className="mt-auto pt-[18px]">
                         {s.chapelName && (
-                          <p className="mb-[10px] text-[14px] font-bold text-blue">
+                          <p className="mb-[10px] text-[14px] font-bold text-link">
                             {s.chapelName}
                           </p>
                         )}
-                        <span className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-blue">
+                        <span className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-link">
                           Conocer más
                           <Icon
                             name="arrow"

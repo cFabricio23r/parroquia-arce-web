@@ -12,21 +12,21 @@ export function ReflectionFeature({ reflection: r }: { reflection: ReflectionVie
       <Container>
         <div className="mb-[26px] flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-blue">
+            <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-link">
               Reflexión de la semana
             </p>
             <h2 className="font-display text-[clamp(30px,4vw,44px)] font-medium leading-[1.05] text-navy">
               Una palabra para tu semana
             </h2>
           </div>
-          <Link href="/reflexiones" className="text-[15px] font-semibold text-blue hover:underline">
+          <Link href="/reflexiones" className="text-[15px] font-semibold text-link hover:underline">
             Ver reflexiones anteriores →
           </Link>
         </div>
 
         <Link
           href={`/reflexiones/${r.slug}`}
-          className="flex flex-wrap overflow-hidden rounded-[26px] border border-line-soft bg-white shadow-[0_12px_28px_-14px_rgba(5,23,51,.18),0_3px_8px_rgba(5,23,51,.05)] transition-shadow hover:shadow-lg"
+          className="flex flex-wrap overflow-hidden rounded-[26px] border border-line-soft bg-surface shadow-[0_12px_28px_-14px_rgba(5,23,51,.18),0_3px_8px_rgba(5,23,51,.05)] transition-shadow hover:shadow-lg"
         >
           <div className="flex min-h-[260px] flex-[1_1_340px] flex-col justify-between gap-8 bg-navy p-[clamp(24px,4vw,40px)]">
             <PreacherBadge

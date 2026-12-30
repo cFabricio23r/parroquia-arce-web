@@ -6,7 +6,7 @@ import { SocialIcon } from '@/components/ui/SocialIcon'
 import { shareUrl, whatsappShareUrl } from '@/lib/share'
 
 const pill =
-  'inline-flex min-h-11 items-center gap-2 rounded-pill border-[1.5px] border-border bg-white px-[18px] py-[10px] text-[15px] font-bold leading-none text-text [transition:transform_.12s,border-color_.2s,color_.2s] hover:border-sky hover:text-blue active:translate-y-px [&_svg]:h-[18px] [&_svg]:w-[18px]'
+  'inline-flex min-h-11 items-center gap-2 rounded-pill border-[1.5px] border-border bg-surface px-[18px] py-[10px] text-[15px] font-bold leading-none text-text [transition:transform_.12s,border-color_.2s,color_.2s] hover:border-sky hover:text-link active:translate-y-px [&_svg]:h-[18px] [&_svg]:w-[18px]'
 
 /**
  * «Compartir»: en el celular abre el menú del teléfono (WhatsApp, Instagram,

@@ -44,7 +44,7 @@ export function AppInstall({ download }: { download: AppDownload }) {
                 Descargar para Android
               </a>
             </div>
-            <ol className="rounded-xl border border-border bg-white p-[8px_22px] shadow-sm">
+            <ol className="rounded-xl border border-border bg-surface p-[8px_22px] shadow-sm">
               {STEPS.map((step, i) => (
                 <li
                   key={step}
@@ -52,7 +52,7 @@ export function AppInstall({ download }: { download: AppDownload }) {
                 >
                   <span
                     aria-hidden="true"
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-tint text-[16px] font-bold text-blue"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-tint text-[16px] font-bold text-link"
                   >
                     {i + 1}
                   </span>

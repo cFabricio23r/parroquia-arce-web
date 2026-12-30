@@ -56,7 +56,7 @@ const TOUR: TourItem[] = [
 
 export function AppTour() {
   return (
-    <section aria-labelledby="app-tour-titulo" className="bg-white py-[clamp(48px,6vw,88px)]">
+    <section aria-labelledby="app-tour-titulo" className="bg-surface py-[clamp(48px,6vw,88px)]">
       <Container>
         <p className="text-[13.5px] font-bold uppercase tracking-[.12em] text-sky">Un recorrido</p>
         <h2
@@ -73,7 +73,7 @@ export function AppTour() {
               key={item.label}
               className="w-[78vw] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none"
             >
-              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
                 {/* La captura asoma desde abajo del panel: se ve la parte de arriba de la pantalla. */}
                 <div
                   className="flex h-[300px] justify-center overflow-hidden px-6 pt-7"

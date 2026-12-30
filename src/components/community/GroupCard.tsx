@@ -26,7 +26,7 @@ export function GroupCard({ group, as: Heading = 'h3' }: { group: Group; as?: 'h
   return (
     <Link
       href={`/grupos/${group.slug}`}
-      className="card-hover group flex h-full flex-col rounded-lg border border-border bg-white p-6 sm:p-7"
+      className="card-hover group flex h-full flex-col rounded-lg border border-border bg-surface p-6 sm:p-7"
     >
       <div className="flex items-start justify-between gap-3">
         <CardMark
@@ -47,13 +47,13 @@ export function GroupCard({ group, as: Heading = 'h3' }: { group: Group; as?: 'h
       {(when || meeting?.place) && (
         <div className="mt-[14px] flex flex-col gap-2">
           {when && (
-            <div className="flex items-center gap-[9px] text-[15px] font-semibold text-[#3A4A60]">
+            <div className="flex items-center gap-[9px] text-[15px] font-semibold text-ink-soft">
               <Icon name="clock" className="h-[15px] w-[15px] flex-none text-sky" />
               {when}
             </div>
           )}
           {meeting?.place && (
-            <div className="flex items-center gap-[9px] text-[15px] font-semibold text-[#3A4A60]">
+            <div className="flex items-center gap-[9px] text-[15px] font-semibold text-ink-soft">
               <Icon name="pin" className="h-[15px] w-[15px] flex-none text-sky" />
               {meeting.place}
             </div>
@@ -68,7 +68,7 @@ export function GroupCard({ group, as: Heading = 'h3' }: { group: Group; as?: 'h
             {count} {group.perseverance?.label || 'miembros que perseveran'}
           </p>
         )}
-        <span className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-blue">
+        <span className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-link">
           Conocer más
           <Icon
             name="arrow"

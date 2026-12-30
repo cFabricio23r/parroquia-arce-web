@@ -69,7 +69,7 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
 
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="flex flex-col rounded-lg bg-white p-5 text-text">
+              <li key={step.title} className="flex flex-col rounded-lg bg-surface p-5 text-text">
                 <span
                   aria-hidden="true"
                   className="grid h-10 w-10 place-items-center rounded-full bg-blue font-display text-[19px] font-semibold text-white"

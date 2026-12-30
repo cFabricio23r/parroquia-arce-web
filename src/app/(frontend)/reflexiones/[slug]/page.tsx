@@ -29,17 +29,14 @@ export async function generateMetadata({
   return pageMetadata({
     title: r.title,
     description:
-      r.quote || `${r.title}. Reflexión de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
+      r.quote ||
+      `${r.title}. Reflexión de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
     path: `/reflexiones/${slug}`,
     ogType: 'article',
   })
 }
 
-export default async function ReflexionDetalle({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function ReflexionDetalle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const r = await getReflectionBySlug(slug)
   if (!r) notFound()
@@ -52,7 +49,10 @@ export default async function ReflexionDetalle({
       <section className="bg-navy text-white">
         <Container>
           <div className="pb-[72px] pt-8 sm:pt-[54px]">
-            <nav aria-label="Migas de pan" className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-white/70">
+            <nav
+              aria-label="Migas de pan"
+              className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-white/70"
+            >
               <Link href="/" className="hover:text-white">
                 Inicio
               </Link>
@@ -119,7 +119,7 @@ export default async function ReflexionDetalle({
                     </li>
                   ))}
                 </ul>
-                <Link href="/reflexiones" className="text-[15.5px] font-bold text-blue">
+                <Link href="/reflexiones" className="text-[15.5px] font-bold text-link">
                   Ver todas las reflexiones →
                 </Link>
               </aside>

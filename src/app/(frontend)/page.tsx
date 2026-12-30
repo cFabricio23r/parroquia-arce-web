@@ -373,7 +373,7 @@ export default async function HomePage() {
               <Reveal key={title} className="h-full">
                 <Link
                   href={href}
-                  className="card-hover group flex h-full items-start gap-4 rounded-lg border border-border bg-white p-5"
+                  className="card-hover group flex h-full items-start gap-4 rounded-lg border border-border bg-surface p-5"
                 >
                   <div
                     className="grid h-12 w-12 shrink-0 place-items-center rounded-md text-white"
@@ -410,15 +410,15 @@ export default async function HomePage() {
         <Container>
           <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-[clamp(32px,4.2vw,52px)] font-medium leading-[1.04] tracking-[-.01em]">
-              Próximas <em className="italic text-blue">actividades</em>
+              Próximas <em className="italic text-link">actividades</em>
             </h2>
-            <Link href="/eventos" className="whitespace-nowrap text-[15.5px] font-bold text-blue">
+            <Link href="/eventos" className="whitespace-nowrap text-[15.5px] font-bold text-link">
               Ver toda la agenda →
             </Link>
           </Reveal>
           <div className="grid grid-cols-[1.5fr_1fr] items-stretch gap-6 max-[1040px]:grid-cols-1">
             <Reveal>
-              <div className="rounded-lg border border-border bg-white p-3">
+              <div className="rounded-lg border border-border bg-surface p-3">
                 {/* Sin eventos cargados la caja quedaba en blanco. */}
                 {eventos.length === 0 && (
                   <div className="p-5">
@@ -431,7 +431,7 @@ export default async function HomePage() {
                     </p>
                     <Link
                       href={hasMisas ? '/horarios' : '/actividad'}
-                      className="mt-3 inline-flex min-h-11 items-center font-bold text-blue"
+                      className="mt-3 inline-flex min-h-11 items-center font-bold text-link"
                     >
                       {hasMisas ? 'Ver horarios de misa →' : 'Ver la actividad reciente →'}
                     </Link>
@@ -445,7 +445,7 @@ export default async function HomePage() {
                       i > 0 ? 'border-t border-line-soft' : ''
                     }`}
                   >
-                    <span className="grid h-16 w-16 flex-none place-items-center rounded-md bg-blue-tint text-center text-blue">
+                    <span className="grid h-16 w-16 flex-none place-items-center rounded-md bg-blue-tint text-center text-link">
                       <span className="block font-display text-[26px] font-semibold leading-none">
                         {d}
                       </span>
@@ -454,7 +454,7 @@ export default async function HomePage() {
                       </span>
                     </span>
                     <div>
-                      <h4 className="font-display text-[19px] font-semibold group-hover:text-blue">
+                      <h4 className="font-display text-[19px] font-semibold group-hover:text-link">
                         {title}
                       </h4>
                       <p className="text-[15px] text-muted">{loc}</p>
@@ -520,7 +520,7 @@ export default async function HomePage() {
         <Container>
           <Reveal className="mb-10 max-w-[640px]">
             <h2 className="font-display text-[clamp(32px,4.2vw,52px)] font-medium leading-[1.04] tracking-[-.01em]">
-              Sumate a la <em className="italic text-blue">vida parroquial</em>
+              Sumate a la <em className="italic text-link">vida parroquial</em>
             </h2>
             <p className="mt-3 text-[18px] text-muted">
               Encontrá tu sector, participá en un grupo y crecé en la fe siguiendo a Jesús en
@@ -529,18 +529,18 @@ export default async function HomePage() {
           </Reveal>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
             <h3 className="font-display text-[24px] font-medium">Sectores y ermitas</h3>
-            <Link href="/sectores" className="whitespace-nowrap text-[15.5px] font-bold text-blue">
+            <Link href="/sectores" className="whitespace-nowrap text-[15.5px] font-bold text-link">
               Ver todos los sectores →
             </Link>
           </div>
           {featuredSector && (
             <Reveal>
-              <div className="grid grid-cols-2 items-stretch gap-8 overflow-hidden rounded-xl border border-border bg-white max-[1040px]:grid-cols-1">
+              <div className="grid grid-cols-2 items-stretch gap-8 overflow-hidden rounded-xl border border-border bg-surface max-[1040px]:grid-cols-1">
                 <div className="relative min-h-[280px]">
                   <MediaImage cover={featuredSector.cover} />
                 </div>
                 <div className="flex flex-col p-9">
-                  <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-blue">
+                  <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-link">
                     Sector destacado
                   </span>
                   <h3 className="my-3 font-display text-[28px] font-medium">
@@ -573,7 +573,7 @@ export default async function HomePage() {
 
           <div className="mb-4 mt-12 flex flex-wrap items-center justify-between gap-4">
             <h3 className="font-display text-[24px] font-medium">Grupos y ministerios</h3>
-            <Link href="/grupos" className="whitespace-nowrap text-[15.5px] font-bold text-blue">
+            <Link href="/grupos" className="whitespace-nowrap text-[15.5px] font-bold text-link">
               Ver todos los grupos →
             </Link>
           </div>
@@ -619,14 +619,14 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-8 max-[1040px]:grid-cols-1">
             <Reveal>
               <h2 className="mb-[26px] font-display text-[clamp(32px,4.2vw,52px)] font-medium leading-[1.04] tracking-[-.01em]">
-                Noticias y <em className="italic text-blue">formación</em>
+                Noticias y <em className="italic text-link">formación</em>
               </h2>
               <div className="flex flex-col gap-[14px]">
                 {noticias.map(([variant, cat, dt, title, desc, slug]) => (
                   <Link
                     key={title}
                     href={`/noticias/${slug}`}
-                    className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border border-border bg-white p-[18px_20px] [transition:transform_.16s,box-shadow_.2s,border-color_.2s] hover:-translate-y-1 hover:border-line-soft hover:shadow-md"
+                    className="grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border border-border bg-surface p-[18px_20px] [transition:transform_.16s,box-shadow_.2s,border-color_.2s] hover:-translate-y-1 hover:border-line-soft hover:shadow-md"
                   >
                     <Badge variant={variant} className="self-start">
                       {cat}
@@ -644,7 +644,7 @@ export default async function HomePage() {
             </Reveal>
             <Reveal>
               <h2 className="mb-[26px] font-display text-[clamp(32px,4.2vw,52px)] font-medium leading-[1.04] tracking-[-.01em]">
-                Transmisiones y <em className="italic text-blue">multimedia</em>
+                Transmisiones y <em className="italic text-link">multimedia</em>
               </h2>
               <Link
                 href={youtubeUrl ?? '/radio'}
@@ -705,7 +705,7 @@ export default async function HomePage() {
               {hasMisas && (
                 <Reveal>
                   <div className="rounded-xl border border-border bg-blue-soft p-[30px]">
-                    <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-blue">
+                    <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-link">
                       Horarios de misa
                     </span>
                     <h3 className="mb-5 mt-3 font-display text-[30px] font-medium leading-[1.05]">
@@ -715,10 +715,10 @@ export default async function HomePage() {
                       {misas.map((m) => (
                         <div
                           key={m.id}
-                          className="flex flex-wrap items-baseline justify-between gap-3 rounded-md bg-white p-[16px_20px]"
+                          className="flex flex-wrap items-baseline justify-between gap-3 rounded-md bg-surface p-[16px_20px]"
                         >
                           <span className="font-semibold">{m.label}</span>
-                          <span className="text-right font-extrabold text-blue">
+                          <span className="text-right font-extrabold text-link">
                             <ScheduleTimes value={m.time} />
                           </span>
                         </div>
@@ -730,8 +730,8 @@ export default async function HomePage() {
 
               {hasDevociones ? (
                 <Reveal>
-                  <div className="rounded-xl border border-border bg-white p-[30px]">
-                    <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-blue">
+                  <div className="rounded-xl border border-border bg-surface p-[30px]">
+                    <span className="text-[13.5px] font-bold uppercase tracking-[.15em] text-link">
                       Durante la semana
                     </span>
                     <h3 className="mb-5 mt-3 font-display text-[30px] font-medium leading-[1.05]">
@@ -744,7 +744,7 @@ export default async function HomePage() {
                           <span className="text-[15.5px] text-muted">
                             {d.kind === 'confesion' && !d.detail ? 'Confesiones · ' : ''}
                             {d.label} ·{' '}
-                            <b className="font-extrabold text-blue">
+                            <b className="font-extrabold text-link">
                               <ScheduleTimes value={d.time} />
                             </b>
                           </span>
@@ -759,7 +759,7 @@ export default async function HomePage() {
                     {sacramentos.map((s) => (
                       <div
                         key={s.title}
-                        className="flex flex-col gap-3 rounded-lg border border-border bg-white p-6"
+                        className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-6"
                       >
                         <span
                           className="grid h-12 w-12 place-items-center rounded-[13px] bg-blue font-display text-[20px] font-semibold text-white"

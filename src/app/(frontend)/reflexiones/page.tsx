@@ -37,19 +37,24 @@ export default async function ReflexionesPage({
     <>
       <section
         className="border-b border-line-soft"
-        style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
+        style={{
+          background: 'linear-gradient(180deg, var(--color-bg-soft), var(--color-surface))',
+        }}
       >
         <Container>
           <div className="pb-8 pt-8 sm:pb-12 sm:pt-[54px]">
-            <nav aria-label="Migas de pan" className="mb-[18px] flex items-center gap-[9px] text-[14.5px] text-muted">
-              <Link href="/" className="hover:text-blue">
+            <nav
+              aria-label="Migas de pan"
+              className="mb-[18px] flex items-center gap-[9px] text-[14.5px] text-muted"
+            >
+              <Link href="/" className="hover:text-link">
                 Inicio
               </Link>
               <span className="opacity-50">/</span>
               <span aria-current="page">Reflexiones</span>
             </nav>
             <h1 className="font-display text-[clamp(40px,5.4vw,68px)] font-medium leading-[1.02]">
-              Reflexión de la <em className="italic text-blue">semana</em>
+              Reflexión de la <em className="italic text-link">semana</em>
             </h1>
             <p className="mt-4 max-w-[60ch] text-[19px] text-muted">
               Cada semana, un hermano de la escuela de predicadores comparte una reflexión sobre la
@@ -113,7 +118,7 @@ export default async function ReflexionesPage({
                 <div className="mt-10 text-center">
                   <Link
                     href={`/reflexiones?pagina=${page + 1}`}
-                    className="inline-flex h-12 items-center rounded-full border border-border px-6 font-bold text-blue hover:bg-blue-tint"
+                    className="inline-flex h-12 items-center rounded-full border border-border px-6 font-bold text-link hover:bg-blue-tint"
                   >
                     Ver más reflexiones
                   </Link>

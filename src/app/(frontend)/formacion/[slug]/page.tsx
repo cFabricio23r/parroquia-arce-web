@@ -45,7 +45,8 @@ export async function generateMetadata({
   return pageMetadata({
     title: item.title,
     description:
-      item.excerpt || `${item.title}. Formación de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
+      item.excerpt ||
+      `${item.title}. Formación de la Parroquia Inmaculada Concepción de María, Ciudad Arce.`,
     path: `/formacion/${item.slug}`,
     image: item.cover,
     ogType: 'article',
@@ -64,16 +65,18 @@ export default async function FormacionDetalle({ params }: { params: Promise<{ s
     <article>
       <section
         className="border-b border-line-soft"
-        style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
+        style={{
+          background: 'linear-gradient(180deg, var(--color-bg-soft), var(--color-surface))',
+        }}
       >
         <Container>
           <div className="pb-10 pt-[54px]">
             <div className="mb-[18px] flex flex-wrap items-center gap-[9px] text-[14.5px] text-muted">
-              <Link href="/" className="hover:text-blue">
+              <Link href="/" className="hover:text-link">
                 Inicio
               </Link>
               <span className="opacity-50">/</span>
-              <Link href="/noticias" className="hover:text-blue">
+              <Link href="/noticias" className="hover:text-link">
                 Formación
               </Link>
               <span className="opacity-50">/</span>
@@ -81,7 +84,9 @@ export default async function FormacionDetalle({ params }: { params: Promise<{ s
             </div>
             <div className="flex flex-wrap gap-2">
               {item.audience && (
-                <Badge variant={audienceVariant(item.audience)}>{audienceLabel(item.audience)}</Badge>
+                <Badge variant={audienceVariant(item.audience)}>
+                  {audienceLabel(item.audience)}
+                </Badge>
               )}
               {item.category && (
                 <Badge variant="sky">{formationCategoryLabel(item.category)}</Badge>
@@ -129,7 +134,7 @@ export default async function FormacionDetalle({ params }: { params: Promise<{ s
               </div>
             )}
             <div className="mt-12 border-t border-line-soft pt-6">
-              <Link href="/noticias" className="text-[15.5px] font-bold text-blue">
+              <Link href="/noticias" className="text-[15.5px] font-bold text-link">
                 ← Volver a formación
               </Link>
             </div>

@@ -22,7 +22,7 @@ export function PageHero({
   return (
     <section
       className="border-b border-line-soft"
-      style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), #fff)' }}
+      style={{ background: 'linear-gradient(180deg, var(--color-bg-soft), var(--color-surface))' }}
     >
       <script
         type="application/ld+json"
@@ -35,7 +35,7 @@ export function PageHero({
               <span key={i} className="flex items-center gap-[9px]">
                 {i > 0 && <span className="opacity-50">/</span>}
                 {c.href ? (
-                  <Link href={c.href} className="hover:text-blue">
+                  <Link href={c.href} className="hover:text-link">
                     {c.label}
                   </Link>
                 ) : (
@@ -45,7 +45,7 @@ export function PageHero({
             ))}
           </div>
           <h1 className="font-display text-[clamp(40px,5.4vw,68px)] font-medium leading-[1.02] tracking-[-.01em]">
-            {title} <em className="italic text-blue">{emphasis}</em>
+            {title} <em className="italic text-link">{emphasis}</em>
           </h1>
           <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-muted sm:text-[19px]">
             {lead}

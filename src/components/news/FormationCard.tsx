@@ -8,7 +8,7 @@ export function FormationCard({ item }: { item: Formation }) {
   return (
     <Link
       href={`/formacion/${item.slug}`}
-      className="group flex flex-col overflow-hidden rounded-lg border border-border bg-white transition-transform duration-200 hover:-translate-y-0.5"
+      className="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-transform duration-200 hover:-translate-y-0.5"
     >
       <div className="relative h-[160px]">
         <MediaImage cover={item.cover} sizes="(max-width: 768px) 100vw, 400px" />

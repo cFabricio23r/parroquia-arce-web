@@ -52,7 +52,7 @@ export default async function EventosPage() {
       <section className="py-[clamp(36px,6vw,72px)]">
         <Container>
           {docs.length === 0 ? (
-            <div className="rounded-lg border border-border bg-white p-6 sm:p-9">
+            <div className="rounded-lg border border-border bg-surface p-6 sm:p-9">
               <h2 className="font-display text-[26px] font-medium">Estamos preparando la agenda</h2>
               <p className="mt-2 max-w-[56ch] text-muted">
                 Pronto compartiremos las próximas actividades de la comunidad. Mientras tanto, podés

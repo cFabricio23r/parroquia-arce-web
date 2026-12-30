@@ -28,7 +28,7 @@ export function ActivityNotice({ notice }: { notice: ActiveNotice | null }) {
       aria-labelledby="activity-notice-title"
       className="mb-8 rounded-2xl border border-blue/20 bg-blue-tint p-6 md:p-8"
     >
-      <p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-blue">
+      <p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-link">
         Aviso parroquial
       </p>
       <h2
@@ -45,7 +45,7 @@ export function ActivityNotice({ notice }: { notice: ActiveNotice | null }) {
           href={notice.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-block min-h-11 py-3 font-semibold text-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-blue"
+          className="mt-4 inline-block min-h-11 py-3 font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-blue"
         >
           Más información <span aria-hidden="true">↗</span>
           <span className="sr-only"> (abre en otra pestaña)</span>

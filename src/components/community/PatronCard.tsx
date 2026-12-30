@@ -57,7 +57,7 @@ export function PatronCard({
               href={imageSource}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block text-[13px] text-blue underline"
+              className="mt-1 inline-block text-[13px] text-link underline"
             >
               Fuente y licencia de la imagen
             </a>

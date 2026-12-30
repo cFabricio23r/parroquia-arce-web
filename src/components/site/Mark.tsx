@@ -19,7 +19,11 @@ export function Mark({
       aria-hidden={src ? undefined : true}
     >
       {src ? (
-        <img {...fixedImg(src, 96)} alt={alt} className="h-full w-full rounded-[13px] object-contain" />
+        <img
+          {...fixedImg(src, 96)}
+          alt={alt}
+          className="h-full w-full rounded-[13px] object-contain"
+        />
       ) : (
         <svg viewBox="0 0 24 24" fill="none" className="h-[25px] w-[25px]">
           <path d="M12 2.5 8.5 6v3.2c-1.6.5-3 1.4-3 1.4V21h6.5V2.5Z" fill="#fff" opacity={0.95} />

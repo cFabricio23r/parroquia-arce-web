@@ -60,9 +60,9 @@ export default async function ContactoPage() {
               {(contact.address || contact.mapUrl) && (
                 <section
                   aria-labelledby="parish-location"
-                  className="mt-6 rounded-lg border border-border bg-white p-6 sm:p-8"
+                  className="mt-6 rounded-lg border border-border bg-surface p-6 sm:p-8"
                 >
-                  <div className="mb-3 flex items-center gap-3 text-blue">
+                  <div className="mb-3 flex items-center gap-3 text-link">
                     <Icon name="pin" className="h-6 w-6" />
                     <h2 id="parish-location" className="font-display text-[26px] font-medium">
                       Cómo llegar
@@ -75,7 +75,7 @@ export default async function ContactoPage() {
                   )}
                   <p className="mb-5 text-muted">
                     Teléfono:{' '}
-                    <a href={`tel:${PARISH_PHONE_INTL}`} className="font-semibold text-blue">
+                    <a href={`tel:${PARISH_PHONE_INTL}`} className="font-semibold text-link">
                       {PARISH_PHONE}
                     </a>
                   </p>
@@ -91,7 +91,7 @@ export default async function ContactoPage() {
               {hours.length > 0 && (
                 <section
                   aria-labelledby="office-hours"
-                  className="rounded-lg border border-border bg-white p-6 sm:p-8"
+                  className="rounded-lg border border-border bg-surface p-6 sm:p-8"
                 >
                   <h2 id="office-hours" className="mb-4 font-display text-[26px] font-medium">
                     Horario de oficina
@@ -103,7 +103,7 @@ export default async function ContactoPage() {
                         className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-line-soft py-3 last:border-b-0"
                       >
                         <dt className="font-semibold">{h.label}</dt>
-                        <dd className="max-w-full font-semibold text-blue">{h.hours}</dd>
+                        <dd className="max-w-full font-semibold text-link">{h.hours}</dd>
                       </div>
                     ))}
                   </dl>
@@ -123,7 +123,7 @@ export default async function ContactoPage() {
                           href={c.url!}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="card-hover flex items-center gap-4 rounded-lg border border-border bg-white p-5"
+                          className="card-hover flex items-center gap-4 rounded-lg border border-border bg-surface p-5"
                         >
                           <span
                             className="grid h-12 w-12 shrink-0 place-items-center rounded-md text-white"
@@ -139,7 +139,7 @@ export default async function ContactoPage() {
                               {channelDescription(c.label, meta?.description ?? '')}
                             </p>
                           </div>
-                          <Icon name="arrow" className="ml-auto h-5 w-5 shrink-0 text-blue" />
+                          <Icon name="arrow" className="ml-auto h-5 w-5 shrink-0 text-link" />
                         </a>
                       )
                     })}

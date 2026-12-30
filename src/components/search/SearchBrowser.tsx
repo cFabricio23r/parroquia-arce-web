@@ -67,7 +67,7 @@ export function SearchBrowser({ items }: { items: SearchItem[] }) {
             value={query}
             onChange={(e) => update(e.target.value)}
             placeholder="Un grupo, un sector, una actividad…"
-            className="h-[58px] w-full rounded-pill border-[1.5px] border-border bg-white pl-[54px] pr-5 text-[17px] text-text placeholder:text-muted focus:border-blue"
+            className="h-[58px] w-full rounded-pill border-[1.5px] border-border bg-surface pl-[54px] pr-5 text-[17px] text-text placeholder:text-muted focus:border-blue"
           />
         </div>
       </form>
@@ -89,7 +89,7 @@ export function SearchBrowser({ items }: { items: SearchItem[] }) {
               {SEARCH_KINDS[group.kind]}{' '}
               <span className="text-[15px] font-normal text-muted">({group.items.length})</span>
             </h2>
-            <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-white">
+            <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-surface">
               {shown.map((item) => (
                 <li key={`${item.kind}-${item.href}`}>
                   <Link
@@ -97,7 +97,7 @@ export function SearchBrowser({ items }: { items: SearchItem[] }) {
                     prefetch={false}
                     className="group block px-5 py-4 hover:bg-bg-soft"
                   >
-                    <span className="block font-display text-[19px] font-semibold leading-[1.2] group-hover:text-blue">
+                    <span className="block font-display text-[19px] font-semibold leading-[1.2] group-hover:text-link">
                       {item.title}
                     </span>
                     {item.detail && (
@@ -113,7 +113,7 @@ export function SearchBrowser({ items }: { items: SearchItem[] }) {
               <button
                 type="button"
                 onClick={() => setExpanded((list) => [...list, group.kind])}
-                className="mt-3 inline-flex min-h-11 items-center rounded-pill border border-border bg-white px-5 text-[15px] font-bold text-blue hover:bg-blue-tint"
+                className="mt-3 inline-flex min-h-11 items-center rounded-pill border border-border bg-surface px-5 text-[15px] font-bold text-link hover:bg-blue-tint"
               >
                 Ver los {group.items.length}
               </button>

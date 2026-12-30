@@ -25,7 +25,7 @@ export function SectorGroups({ groups }: { groups?: (number | Group)[] | null })
           <li key={g.id}>
             <Link
               href={`/grupos/${g.slug}`}
-              className="group -mx-2 flex items-center justify-between gap-3 rounded-md px-2 py-[7px] font-semibold text-blue transition-colors hover:bg-blue-tint"
+              className="group -mx-2 flex items-center justify-between gap-3 rounded-md px-2 py-[7px] font-semibold text-link transition-colors hover:bg-blue-tint"
             >
               <span className="min-w-0">{g.name}</span>
               <Icon

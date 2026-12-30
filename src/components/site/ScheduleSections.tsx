@@ -37,9 +37,9 @@ export function ScheduleSections({
                 id="misas-titulo"
                 className="font-display text-[clamp(28px,3.4vw,40px)] font-medium leading-[1.05]"
               >
-                Misas de la <em className="italic text-blue">semana</em>
+                Misas de la <em className="italic text-link">semana</em>
               </h2>
-              <div className="mt-7 overflow-hidden rounded-xl border border-border bg-white">
+              <div className="mt-7 overflow-hidden rounded-xl border border-border bg-surface">
                 {misas.map((m, i) => (
                   <div
                     key={m.id}
@@ -48,7 +48,7 @@ export function ScheduleSections({
                     }`}
                   >
                     <span className="font-semibold">{m.label}</span>
-                    <span className="text-[18px] font-extrabold leading-relaxed text-blue">
+                    <span className="text-[18px] font-extrabold leading-relaxed text-link">
                       <ScheduleTimes value={m.time} />
                     </span>
                   </div>
@@ -73,7 +73,7 @@ export function ScheduleSections({
                 id="semana-titulo"
                 className="font-display text-[clamp(28px,3.4vw,40px)] font-medium leading-[1.05]"
               >
-                Durante la <em className="italic text-blue">semana</em>
+                Durante la <em className="italic text-link">semana</em>
               </h2>
               <p className="mt-3 max-w-[60ch] text-muted">
                 Momentos de oración y confesión fuera de la misa.
@@ -82,9 +82,9 @@ export function ScheduleSections({
                 {devociones.map((d) => (
                   <div
                     key={d.id}
-                    className="flex flex-col gap-2 rounded-lg border border-border bg-white p-6"
+                    className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-6"
                   >
-                    <span className="text-[13px] font-bold uppercase tracking-[.14em] text-blue">
+                    <span className="text-[13px] font-bold uppercase tracking-[.14em] text-link">
                       {d.kind === 'confesion' ? 'Confesiones' : 'Devoción'}
                     </span>
                     {/* Sin `detail` no se dibuja titulo: el rotulo de arriba ya
@@ -94,7 +94,7 @@ export function ScheduleSections({
                     )}
                     <p className="text-[15px]">
                       <b>{d.label}</b> ·{' '}
-                      <span className="text-[18px] font-extrabold leading-relaxed text-blue">
+                      <span className="text-[18px] font-extrabold leading-relaxed text-link">
                         <ScheduleTimes value={d.time} />
                       </span>
                     </p>
@@ -113,7 +113,7 @@ export function ScheduleSections({
               {/* Una sola columna con ancho maximo, NO un grid de dos con la
                   derecha vacia: ese es justamente el hueco que esta obra arregla
                   en la home. */}
-              <div className="max-w-[560px] rounded-lg border border-border bg-white p-[26px]">
+              <div className="max-w-[560px] rounded-lg border border-border bg-surface p-[26px]">
                 <h2
                   id="oficina-titulo"
                   className="mb-[14px] font-display text-[22px] font-semibold"
@@ -128,7 +128,7 @@ export function ScheduleSections({
                     }`}
                   >
                     <span>{day}</span>
-                    <b className="text-blue">{time}</b>
+                    <b className="text-link">{time}</b>
                   </div>
                 ))}
                 {mapUrl && (
@@ -136,7 +136,7 @@ export function ScheduleSections({
                     href={mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-block font-bold text-blue"
+                    className="mt-5 inline-block font-bold text-link"
                   >
                     Cómo llegar →
                   </a>
@@ -158,13 +158,13 @@ export function ScheduleSections({
                 id="sacramentos-titulo"
                 className="font-display text-[clamp(28px,3.4vw,40px)] font-medium leading-[1.05]"
               >
-                Preparación de <em className="italic text-blue">sacramentos</em>
+                Preparación de <em className="italic text-link">sacramentos</em>
               </h2>
               <div className="mt-7 grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
                 {sacramentos.map((s) => (
                   <div
                     key={s.title}
-                    className="flex flex-col gap-3 rounded-lg border border-border bg-white p-6"
+                    className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-6"
                   >
                     <span
                       className="grid h-12 w-12 place-items-center rounded-[13px] bg-blue font-display text-[20px] font-semibold text-white"
