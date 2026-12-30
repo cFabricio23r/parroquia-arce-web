@@ -243,10 +243,31 @@ export function Header({
               </div>
             )}
 
+            <Link
+              href="/buscar"
+              aria-label="Buscar"
+              aria-current={isActive('/buscar') ? 'page' : undefined}
+              className="ml-auto grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[11px] text-blue hover:bg-blue-tint lg:ml-0"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+            </Link>
+
             <button
               ref={triggerRef}
               aria-controls="mobile-menu"
-              className="ml-auto grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[11px] bg-blue-tint lg:hidden"
+              className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[11px] bg-blue-tint lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={open}
               onClick={() => setOpen(true)}
