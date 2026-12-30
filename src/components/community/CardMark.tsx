@@ -20,7 +20,7 @@ import { fixedImg } from '@/lib/image'
 const tints: Record<Variant, string> = {
   blue: 'bg-blue-tint text-heading-2',
   sky: 'bg-sky-tint text-heading-2',
-  amber: 'bg-amber-soft text-navy',
+  amber: 'bg-amber-soft text-heading-2',
   live: 'bg-amber text-white',
 }
 
