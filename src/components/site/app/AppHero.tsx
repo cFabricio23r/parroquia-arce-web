@@ -9,6 +9,8 @@ import { DOWNLOAD_PAGE, formatAppMeta, type AppDownload } from '@/lib/app-downlo
 // el telefono de quien escanea el QR el boton queda arriba del celular.
 // Sin descarga lista no da 404: ofrece la radio y los horarios.
 
+const HIGHLIGHTS = ['Radio en vivo', 'Evangelio del día', 'Agenda', 'Sectores y grupos']
+
 export function AppHero({ download }: { download: AppDownload }) {
   const meta = download.ready ? formatAppMeta(download) : null
   const store = download.ready && download.store === true
@@ -40,6 +42,16 @@ export function AppHero({ download }: { download: AppDownload }) {
                 <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-white/80 sm:text-[19px]">
                   El Evangelio del día, los horarios de misa y la radio parroquial, siempre a mano.
                 </p>
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Lo que trae la app">
+                  {HIGHLIGHTS.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-pill border border-white/20 bg-white/10 px-[14px] py-[7px] text-[14.5px] font-semibold text-white"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
                 <a
                   href={DOWNLOAD_PAGE}
                   className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-pill bg-white px-[30px] py-[17px] text-center text-[17px] font-bold text-blue [transition:background_.2s] hover:bg-bg-soft sm:w-auto"
@@ -105,12 +117,23 @@ export function AppHero({ download }: { download: AppDownload }) {
             )}
           </div>
 
-          <div className="flex justify-center lg:justify-end">
+          {/* Dos celulares: el de atrás es adorno (sin texto alternativo) y solo en escritorio. */}
+          <div className="relative flex justify-center lg:justify-end lg:pr-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky/25 blur-[80px]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute right-[230px] top-14 hidden w-[230px] -rotate-6 opacity-90 lg:block"
+            >
+              <PhoneMockup src="/img/app/radio.jpg" alt="" edgeTop="#23a9c4" />
+            </div>
             <PhoneMockup
               src="/img/app/inicio.jpg"
               alt="Pantalla de inicio de la app: Evangelio del día, próxima misa y la radio."
               loading="eager"
-              className="w-[min(300px,72vw)]"
+              className="relative w-[min(280px,72vw)] lg:rotate-3"
             />
           </div>
         </div>

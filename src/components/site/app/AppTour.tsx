@@ -3,8 +3,7 @@ import { Reveal } from '@/components/news/Reveal'
 import { PhoneMockup } from '@/components/site/app/PhoneMockup'
 
 // Recorrido de cuatro bloques por lo que trae la app, con capturas reales.
-// Fondo blanco; los bloques alternan lado del celular en escritorio (impares a
-// la derecha). En el celular siempre va texto arriba y captura debajo.
+// Cuatro tarjetas: en escritorio en una fila, en el celular se deslizan de costado.
 
 type TourItem = {
   label: string
@@ -57,54 +56,64 @@ const TOUR: TourItem[] = [
 
 export function AppTour() {
   return (
-    <section aria-labelledby="app-tour-titulo" className="bg-white py-[clamp(48px,6vw,80px)]">
+    <section aria-labelledby="app-tour-titulo" className="bg-white py-[clamp(48px,6vw,88px)]">
       <Container>
+        <p className="text-[13.5px] font-bold uppercase tracking-[.12em] text-sky">Un recorrido</p>
         <h2
           id="app-tour-titulo"
-          className="font-display text-[clamp(28px,3.4vw,40px)] font-medium leading-[1.05]"
+          className="mt-2 font-display text-[clamp(28px,3.4vw,40px)] font-medium leading-[1.05]"
         >
           Qué trae la app
         </h2>
 
-        <div className="mt-10 space-y-16 lg:mt-14 lg:space-y-24">
-          {TOUR.map((item, index) => {
-            const phoneRight = index % 2 === 0
-            return (
-              <Reveal key={item.label}>
-                <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-                  <div className={phoneRight ? 'lg:order-1' : 'lg:order-2'}>
-                    <h3 className="font-display text-[clamp(24px,2.8vw,32px)] font-medium leading-[1.1]">
-                      {item.label}
-                    </h3>
-                    <p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-muted">
-                      {item.phrase}
-                    </p>
-                    <ul className="mt-5 space-y-2 text-[16px] leading-snug">
-                      {item.details.map((detail) => (
-                        <li key={detail} className="flex gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue"
-                          />
-                          <span>{detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div
-                    className={`flex justify-center ${phoneRight ? 'lg:order-2' : 'lg:order-1'}`}
-                  >
-                    <PhoneMockup
-                      src={item.src}
-                      alt={item.alt}
-                      edgeTop={item.edgeTop}
-                      className="w-[min(260px,70vw)] lg:w-[300px]"
-                    />
-                  </div>
-                </article>
-              </Reveal>
-            )
-          })}
+        {/* Celular: fila que se desliza de costado. Escritorio: cuatro columnas. */}
+        <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-12 lg:grid-cols-4">
+          {TOUR.map((item) => (
+            <Reveal
+              key={item.label}
+              className="w-[78vw] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none"
+            >
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                {/* La captura asoma desde abajo del panel: se ve la parte de arriba de la pantalla. */}
+                <div
+                  className="flex h-[300px] justify-center overflow-hidden px-6 pt-7"
+                  style={{ background: 'linear-gradient(180deg, #eaf3fb 0%, #dff4fc 100%)' }}
+                >
+                  <PhoneMockup
+                    src={item.src}
+                    alt={item.alt}
+                    edgeTop={item.edgeTop}
+                    className="w-[210px] shrink-0"
+                  />
+                </div>
+                <div className="flex-1 p-[22px]">
+                  <h3 className="font-display text-[24px] font-medium leading-[1.1]">
+                    {item.label}
+                  </h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-muted">{item.phrase}</p>
+                  <ul className="mt-4 space-y-2 text-[15.5px] leading-snug">
+                    {item.details.map((detail) => (
+                      <li key={detail} className="flex gap-[10px]">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="mt-[3px] h-4 w-4 shrink-0 text-ok"
+                        >
+                          <path d="m5 12.5 4.5 4.5L19 7.5" />
+                        </svg>
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>
