@@ -6,7 +6,7 @@ import { PLAY_STORE_URL, TESTING_DAYS, TESTING_URL } from '@/lib/app-testers'
 // quien la usa decide si se muestra (ver `showTesters`).
 
 const action =
-  'mt-3 inline-flex min-h-11 items-center gap-2 rounded-pill bg-blue px-[18px] text-[15px] font-bold text-white [transition:background_.2s] hover:bg-blue-700'
+  'mt-3 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-pill bg-blue px-[18px] text-[15px] font-bold text-white [transition:background_.2s] hover:bg-blue-700'
 
 function Action({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -24,17 +24,17 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
     {
       title: 'Unite al grupo',
       text: 'Con la misma cuenta de Google que usás en Play Store en tu celular.',
-      action: groupUrl ? { href: groupUrl, label: 'Unite al grupo de verificadores' } : undefined,
+      action: groupUrl ? { href: groupUrl, label: 'Unirme al grupo' } : undefined,
     },
     {
       title: 'Aceptá la prueba',
       text: 'En la página de Google Play, tocá el botón para ser verificador.',
-      action: { href: TESTING_URL, label: 'Aceptá ser verificador' },
+      action: { href: TESTING_URL, label: 'Aceptar la prueba' },
     },
     {
       title: 'Instalala',
       text: 'Si el enlace todavía no abre, esperá unos minutos y probá de nuevo.',
-      action: { href: PLAY_STORE_URL, label: 'Instalá la app desde Google Play' },
+      action: { href: PLAY_STORE_URL, label: 'Abrir Google Play' },
     },
     {
       title: `Dejala ${TESTING_DAYS} días`,

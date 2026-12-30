@@ -11,15 +11,15 @@ const group = 'https://groups.google.com/g/ejemplo'
 describe('probar la app en Google Play', () => {
   it('muestra los pasos con el grupo y el enlace de aceptar', () => {
     render(<AppPageBody download={apk} testers={{ groupUrl: group }} />)
-    expect(screen.getByRole('link', { name: /Unite al grupo/ }).getAttribute('href')).toBe(group)
-    expect(screen.getByRole('link', { name: /Aceptá ser verificador/ }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: /Unirme al grupo/ }).getAttribute('href')).toBe(group)
+    expect(screen.getByRole('link', { name: /Aceptar la prueba/ }).getAttribute('href')).toBe(
       TESTING_URL,
     )
   })
 
   it('sin grupo todavía, el primer paso no lleva a ningún lado', () => {
     render(<AppPageBody download={apk} testers={{ groupUrl: '' }} />)
-    expect(screen.queryByRole('link', { name: /Unite al grupo/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Unirme al grupo/ })).toBeNull()
   })
 
   it('no sale si no se pide ni cuando la app ya está abierta en Google Play', () => {
