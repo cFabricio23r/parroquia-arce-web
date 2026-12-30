@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
+import { ShareButton } from '@/components/site/ShareButton'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { MediaImage } from '@/components/news/MediaImage'
@@ -100,6 +101,7 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
             <h1 className="mt-3 max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">
               {item.title}
             </h1>
+            <ShareButton title={item.title} path={`/eventos/${item.slug}`} className="mt-5" />
           </div>
         </Container>
       </section>
@@ -127,13 +129,17 @@ export default async function EventoDetalle({ params }: { params: Promise<{ slug
                 <h2 className="mb-4 font-display text-[20px] font-medium">Detalles</h2>
                 <dl className="flex flex-col gap-4 text-[15.5px]">
                   <div>
-                    <dt className="font-bold uppercase tracking-[.1em] text-[13px] text-muted">Cuándo</dt>
+                    <dt className="font-bold uppercase tracking-[.1em] text-[13px] text-muted">
+                      Cuándo
+                    </dt>
                     {/* `capitalize` ponia mayuscula en cada palabra: "5 De Julio De 2026". */}
                     <dd className="mt-1 first-letter:uppercase">{fecha}</dd>
                     <dd className="text-muted">{hora}</dd>
                   </div>
                   <div>
-                    <dt className="font-bold uppercase tracking-[.1em] text-[13px] text-muted">Dónde</dt>
+                    <dt className="font-bold uppercase tracking-[.1em] text-[13px] text-muted">
+                      Dónde
+                    </dt>
                     <dd className="mt-1">{item.locationName}</dd>
                   </div>
                 </dl>

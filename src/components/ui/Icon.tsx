@@ -10,6 +10,7 @@ export type IconName =
   | 'chat'
   | 'mail'
   | 'link'
+  | 'share'
   | 'cross'
   | 'heart'
   | 'book'
@@ -54,6 +55,13 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2.2" />
       <path d="m3.8 7 7.2 5.2a1.7 1.7 0 0 0 2 0L20.2 7" />
+    </>
+  ),
+  share: (
+    <>
+      <path d="M12 15V4" />
+      <path d="m8 8 4-4 4 4" />
+      <path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
     </>
   ),
   link: (

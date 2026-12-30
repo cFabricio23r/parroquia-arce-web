@@ -12,6 +12,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
+import { ShareButton } from '@/components/site/ShareButton'
 import { Container } from '@/components/ui/Container'
 import { TeamList } from '@/components/community/TeamList'
 import { PhotoGallery } from '@/components/community/PhotoGallery'
@@ -204,6 +205,7 @@ export default async function SectorDetalle({ params }: { params: Promise<{ slug
               <h1 className="max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">
                 {item.name}
               </h1>
+              <ShareButton title={item.name} path={`/sectores/${item.slug}`} className="mt-5" />
             </div>
             {/* El numero ya esta en el nombre: sin insignia ni nombre repetido. */}
             {sectorSummary(item.name, item.summary) && (

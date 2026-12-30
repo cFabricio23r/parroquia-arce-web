@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import config from '@/payload.config'
+import { ShareButton } from '@/components/site/ShareButton'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { MediaImage } from '@/components/news/MediaImage'
@@ -120,6 +121,7 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
               <h1 className="max-w-[24ch] text-balance font-display text-[clamp(34px,4.6vw,58px)] font-medium leading-[1.03]">
                 {item.name}
               </h1>
+              <ShareButton title={item.name} path={`/grupos/${item.slug}`} className="mt-5" />
             </div>
             {item.summary && (
               <p className="mt-4 max-w-[60ch] text-[19px] text-muted">{item.summary}</p>
@@ -196,29 +198,32 @@ export default async function GrupoDetalle({ params }: { params: Promise<{ slug:
                   <dl className="flex flex-col gap-4 text-[15.5px]">
                     {meeting?.day && (
                       <div>
-                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">Día</dt>
+                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">
+                          Día
+                        </dt>
                         <dd className="mt-1">{meeting.day}</dd>
                       </div>
                     )}
                     {meeting?.time && (
                       <div>
-                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">Hora</dt>
+                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">
+                          Hora
+                        </dt>
                         <dd className="mt-1">{meeting.time}</dd>
                       </div>
                     )}
                     {meeting?.place && (
                       <div>
-                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">Lugar</dt>
+                        <dt className="text-[13px] font-bold uppercase tracking-[.1em] text-muted">
+                          Lugar
+                        </dt>
                         <dd className="mt-1">{meeting.place}</dd>
                       </div>
                     )}
                   </dl>
                 </div>
               )}
-              <PerseveranceStat
-                count={item.perseverance?.count}
-                label={item.perseverance?.label}
-              />
+              <PerseveranceStat count={item.perseverance?.count} label={item.perseverance?.label} />
               <TeamList members={item.team} />
               <PatronCard patron={item.patron} feasts={item.patronalFeasts} />
               {hasContact(item.contact) && (
