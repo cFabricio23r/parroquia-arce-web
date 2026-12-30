@@ -136,7 +136,10 @@ export async function Footer() {
           </section>
         </Reveal>
         <div className="border-t border-white/15 py-5 text-[13px] leading-relaxed text-[#A9BCD8]">
-          © {new Date().getUTCFullYear()} Parroquia Inmaculada Concepción de María · Ciudad Arce.
+          © {new Date().getUTCFullYear()} Parroquia Inmaculada Concepción de María · Ciudad Arce.{' '}
+          <Link href="/privacidad" className="underline underline-offset-4 hover:text-white">
+            Privacidad
+          </Link>
         </div>
       </Container>
     </footer>

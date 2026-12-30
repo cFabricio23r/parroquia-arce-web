@@ -22,6 +22,7 @@ const STATIC_PATHS = [
   '/actividad',
   '/contacto',
   '/app',
+  '/privacidad',
 ]
 
 type Collection = 'sectors' | 'groups' | 'news' | 'events' | 'reflections' | 'formation'
