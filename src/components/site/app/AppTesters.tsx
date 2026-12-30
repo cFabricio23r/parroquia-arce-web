@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Container } from '@/components/ui/Container'
-import { PLAY_STORE_URL, TESTING_DAYS, TESTING_URL } from '@/lib/app-testers'
+import { PLAY_STORE_URL, TESTERS_ANCHOR, TESTING_DAYS, TESTING_URL } from '@/lib/app-testers'
 
 // Invitación a probar la app en Google Play (prueba cerrada). Presentacional:
 // quien la usa decide si se muestra (ver `showTesters`).
@@ -23,7 +23,7 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
   const steps: Step[] = [
     {
       title: 'Unite al grupo',
-      text: 'Con la misma cuenta de Google que usás en Play Store en tu celular.',
+      text: 'Con tu cuenta de Google de Play Store, tocá «Unirse al grupo», arriba. Si dice que no tenés permiso, es normal.',
       action: groupUrl ? { href: groupUrl, label: 'Unirme al grupo' } : undefined,
     },
     {
@@ -43,20 +43,25 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
   ]
 
   return (
-    <section aria-labelledby="app-probar-titulo" className="bg-bg-soft py-[clamp(40px,5vw,72px)]">
+    <section
+      id={TESTERS_ANCHOR}
+      aria-labelledby="app-probar-titulo"
+      className="scroll-mt-24 bg-navy-deep pb-[clamp(44px,6vw,80px)] text-white"
+    >
       <Container>
-        <div className="rounded-xl border border-border bg-white p-[clamp(22px,3.4vw,44px)] shadow-md">
-          <p className="inline-flex items-center gap-2 rounded-pill bg-amber-soft px-[13px] py-[5px] text-[13.5px] font-bold text-[#8A4B06]">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber" />
+        {/* Sigue el azul de arriba: se lee como parte de la apertura, no como una sección más. */}
+        <div className="rounded-xl border border-white/15 bg-white/[.06] p-[clamp(22px,3.4vw,44px)]">
+          <p className="inline-flex items-center gap-2 rounded-pill bg-amber px-[13px] py-[5px] text-[13.5px] font-bold text-navy-deep">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-navy-deep" />
             En prueba en Google Play
           </p>
           <h2
             id="app-probar-titulo"
             className="mt-4 font-display text-[clamp(28px,3.4vw,40px)] font-medium leading-[1.05]"
           >
-            Ayudanos a llevarla a <em className="italic text-blue">Google Play</em>
+            Ayudanos a llevarla a <em className="italic text-sky-light">Google Play</em>
           </h2>
-          <p className="mt-3 max-w-[64ch] text-[17px] leading-relaxed text-muted">
+          <p className="mt-3 max-w-[64ch] text-[17px] leading-relaxed text-white/80">
             La app ya está en Google Play, pero en prueba. Antes de abrirla a todos, Google pide que
             un grupo de personas la use durante {TESTING_DAYS} días. Si tenés un celular Android,
             podés ser una de ellas.
@@ -64,7 +69,7 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
 
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step.title} className="flex flex-col rounded-lg bg-bg-soft p-5">
+              <li key={step.title} className="flex flex-col rounded-lg bg-white p-5 text-text">
                 <span
                   aria-hidden="true"
                   className="grid h-10 w-10 place-items-center rounded-full bg-blue font-display text-[19px] font-semibold text-white"
@@ -84,7 +89,7 @@ export function AppTesters({ groupUrl }: { groupUrl: string }) {
             ))}
           </ol>
 
-          <ul className="mt-7 grid gap-x-8 gap-y-2 text-[15px] leading-relaxed text-muted lg:grid-cols-3">
+          <ul className="mt-7 grid gap-x-8 gap-y-2 text-[15px] leading-relaxed text-white/75 lg:grid-cols-3">
             <li>Solo para celulares Android, con una cuenta de Google de El Salvador.</li>
             <li>
               Si ya tenés la app descargada desde esta página, borrala después de instalar la de

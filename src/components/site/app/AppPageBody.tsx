@@ -14,12 +14,14 @@ export function AppPageBody({
   /** Grupo de verificadores de Google Play; `undefined` = sin sección. */
   testers?: { groupUrl: string }
 }) {
+  // Con la app ya abierta en Google Play, o sin descarga, no hay prueba que anunciar arriba.
+  const showTesters = testers !== undefined && !(download.ready && download.store)
   return (
     <>
-      <AppHero download={download} />
+      <AppHero download={download} testers={showTesters} />
       {/* Arriba del recorrido: es lo que hoy más se le pide a la gente. Con la app ya
           abierta en Google Play no hace falta anotarse. */}
-      {testers && !(download.ready && download.store) && <AppTesters groupUrl={testers.groupUrl} />}
+      {testers && showTesters && <AppTesters groupUrl={testers.groupUrl} />}
       <AppTour />
       <AppInstall download={download} />
     </>

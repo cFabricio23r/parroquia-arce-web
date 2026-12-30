@@ -12,6 +12,9 @@ export const TESTER_GROUP_URL: string =
 export const TESTING_URL = 'https://play.google.com/apps/testing/org.parroquiaarce.app'
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=org.parroquiaarce.app'
 
+/** Ancla de la sección con los pasos: el botón de arriba lleva ahí. */
+export const TESTERS_ANCHOR = 'probar'
+
 /** Días seguidos que Google pide de prueba antes de abrir la app a todos. */
 export const TESTING_DAYS = 14
 
