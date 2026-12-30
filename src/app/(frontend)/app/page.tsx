@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { AppPageBody } from '@/components/site/app/AppPageBody'
 import { deriveAppDownload } from '@/lib/app-download'
+import { showTesters, TESTER_GROUP_URL } from '@/lib/app-testers'
 import { appJsonLd, jsonLdString, pageMetadata } from '@/lib/seo'
 
 const description =
@@ -36,7 +37,10 @@ export default async function AppPage() {
           dangerouslySetInnerHTML={{ __html: jsonLdString(appJsonLd(download.version)) }}
         />
       )}
-      <AppPageBody download={download} />
+      <AppPageBody
+        download={download}
+        testers={showTesters() ? { groupUrl: TESTER_GROUP_URL } : undefined}
+      />
     </>
   )
 }

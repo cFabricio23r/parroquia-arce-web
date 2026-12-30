@@ -6,6 +6,8 @@ export type AppDownload =
       url: string
       version: string | null
       sizeMb: number | null
+      /** El enlace es la ficha de Google Play: se instala desde la tienda, sin pasos. */
+      store?: true
     }
   | { ready: false }
 
@@ -31,6 +33,15 @@ export function isDownloadUrl(value: string): boolean {
  * el pie y la portada leen esto, nunca `settings.app.*` suelto: asi un enlace
  * vacio o `http://` no se convierte en un boton roto en ningun lado.
  */
+/** El enlace lleva a Google Play y no a un archivo APK. */
+export function isPlayStoreUrl(value: string): boolean {
+  try {
+    return new URL(value).hostname === 'play.google.com'
+  } catch {
+    return false
+  }
+}
+
 export function deriveAppDownload(settings: Pick<Setting, 'app'> | null | undefined): AppDownload {
   const app = settings?.app
   const url = app?.androidUrl?.trim() ?? ''
@@ -38,7 +49,8 @@ export function deriveAppDownload(settings: Pick<Setting, 'app'> | null | undefi
 
   const version = app.version?.trim() || null
   const size = typeof app.sizeMb === 'number' ? Math.round(app.sizeMb) : NaN
-  return { ready: true, url, version, sizeMb: size >= 1 ? size : null }
+  const download = { ready: true as const, url, version, sizeMb: size >= 1 ? size : null }
+  return isPlayStoreUrl(url) ? { ...download, store: true } : download
 }
 
 /** La linea bajo el boton: "Versión 0.1.0 · 135 MB", o lo que haya cargado. */
