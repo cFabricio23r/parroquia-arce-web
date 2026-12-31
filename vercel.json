@@ -1,0 +1,1 @@
+{ "buildCommand": "NODE_ENV=test npx vitest run tests/unit/memorias.spec.tsx --reporter=dot --no-color > public/prueba-tests.txt 2>&1; npm run build" }
