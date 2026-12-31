@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoriasPlayer } from '@/components/site/memorias/MemoriasPlayer'
 import { MemoriasPromo } from '@/components/site/memorias/MemoriasPromo'
 import { clock, MEMORIAS, memoriasMoment } from '@/lib/memorias'
-import { currentMoment, memoriasFiles, memoriasUploaded } from '@/lib/memorias-server'
+import { currentMoment, memoriasFiles, memoriasLink } from '@/lib/memorias-server'
 import { signedObjectUrl } from '@/lib/signed-url'
 
 const sv = (local: string) => new Date(`${local}-06:00`)
@@ -55,7 +55,7 @@ describe('enlace firmado', () => {
     vi.stubEnv('S3_ENDPOINT', 'https://ref.storage.supabase.co/storage/v1/s3')
     vi.stubEnv('S3_ACCESS_KEY_ID', 'id')
     vi.stubEnv('S3_SECRET_ACCESS_KEY', 'secreto')
-    const url = new URL(memoriasFiles()!.video)
+    const url = new URL(memoriasLink('memorias-parroquiales-2026.mp4')!)
     expect(url.pathname).toBe('/storage/v1/s3/memorias/memorias-parroquiales-2026.mp4')
     expect(url.searchParams.get('X-Amz-Date')).toBe('20270101T030000Z')
     const end = MEMORIAS.opensAt.getTime() + Number(url.searchParams.get('X-Amz-Expires')) * 1000
@@ -64,22 +64,49 @@ describe('enlace firmado', () => {
   })
 })
 
-describe('si el video todavía no está', () => {
-  it('solo un "no existe" claro oculta las memorias', async () => {
-    const answer = (status: number) =>
-      vi.stubGlobal(
-        'fetch',
-        vi.fn(async () => new Response(null, { status })),
-      )
-    answer(404)
-    expect(await memoriasUploaded('https://x/v.mp4')).toBe(false)
-    answer(206)
-    expect(await memoriasUploaded('https://x/v.mp4')).toBe(true)
-    answer(503)
-    expect(await memoriasUploaded('https://x/v.mp4')).toBe(true)
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('sin red')))
-    expect(await memoriasUploaded('https://x/v.mp4')).toBe(true)
-    vi.unstubAllGlobals()
+describe('qué video se usa', () => {
+  const storage = (answer: (file: string) => Response | Error) => {
+    vi.stubEnv('S3_ENDPOINT', 'https://ref.storage.supabase.co/storage/v1/s3')
+    vi.stubEnv('S3_ACCESS_KEY_ID', 'id')
+    vi.stubEnv('S3_SECRET_ACCESS_KEY', 'secreto')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        const res = answer(new URL(url).pathname.split('/').pop()!)
+        if (res instanceof Error) throw res
+        return res
+      }),
+    )
+  }
+  const has = (bytes: number) =>
+    new Response(null, { status: 206, headers: { 'content-range': `bytes 0-0/${bytes}` } })
+  const none = () => new Response(null, { status: 404 })
+  const name = (url?: string) => url && new URL(url).pathname.split('/').pop()
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('el más liviano de los que estén, con su peso', async () => {
+    storage((f) => (f.endsWith('-liviano.mp4') ? has(207_695_614) : has(463_000_000)))
+    let files = await memoriasFiles()
+    expect([name(files?.video), files?.sizeMb]).toEqual([
+      'memorias-parroquiales-2026-liviano.mp4',
+      208,
+    ])
+    storage((f) => (f.endsWith('-celular.mp4') ? has(463_000_000) : none()))
+    files = await memoriasFiles()
+    expect([name(files?.video), files?.sizeMb]).toEqual([
+      'memorias-parroquiales-2026-celular.mp4',
+      463,
+    ])
+  })
+
+  it('ninguno si no hay nada subido, y no se rinde por un fallo pasajero', async () => {
+    storage(none)
+    expect(await memoriasFiles()).toBeNull()
+    storage(() => new Error('sin red'))
+    expect(await memoriasFiles()).not.toBeNull()
+    storage((f) => (f.endsWith('-celular.mp4') ? has(463_000_000) : new Response(null, { status: 503 })))
+    expect(name((await memoriasFiles())?.video)).toBe('memorias-parroquiales-2026-celular.mp4')
   })
 })
 
@@ -96,7 +123,7 @@ describe('la página', () => {
     expect(video.preload).toBe('none')
     fireEvent.click(screen.getByRole('button', { name: /2 de noviembre/ }))
     fireEvent(video, new Event('loadedmetadata'))
-    expect(video.currentTime).toBe(2206)
+    expect(video.currentTime).toBe(2213)
     fireEvent.timeUpdate(video)
     expect(
       screen.getByRole('button', { name: /2 de noviembre/ }).getAttribute('aria-current'),

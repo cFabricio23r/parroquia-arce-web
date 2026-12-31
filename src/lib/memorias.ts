@@ -6,7 +6,8 @@
  * cualquier direccion que no existe, y no hay rastro en la portada, el menu ni
  * el mapa del sitio.
  *
- * Los tiempos de `sections` son los del video. Si cambia el video, cambian.
+ * Los tiempos de `sections` son los de la version de 58:41 (30 de diciembre). Si
+ * cambia el video, cambian.
  */
 export const MEMORIAS = {
   path: '/memorias',
@@ -17,24 +18,31 @@ export const MEMORIAS = {
   lastDay: 'miércoles 6 de enero',
   // Bucket PRIVADO: sin enlace firmado, Storage no entrega nada.
   bucket: 'memorias',
-  video: 'memorias-parroquiales-2026.mp4',
+  // Los nombres con que salen de la computadora, del mas liviano al mas pesado.
+  // Se usa el primero que este subido.
+  videos: [
+    'memorias-parroquiales-2026-liviano.mp4',
+    'memorias-parroquiales-2026-celular.mp4',
+    'memorias-parroquiales-2026.mp4',
+  ],
   poster: 'memorias-parroquiales-2026.jpg',
-  duration: '58 minutos',
-  sizeMb: 160,
+  duration: 'casi una hora',
   sections: [
     { at: 0, name: 'Inicio' },
     { at: 30, name: 'En memoria' },
-    { at: 138, name: 'Palabras del Padre Edgardo' },
-    { at: 288, name: 'Enero y febrero' },
-    { at: 524, name: 'Cuaresma y Semana Santa' },
-    { at: 1012, name: 'De Pascua a Pentecostés' },
-    { at: 1434, name: 'De junio a septiembre' },
-    { at: 1979, name: 'Octubre' },
-    { at: 2206, name: '2 de noviembre' },
-    { at: 2286, name: 'Inmaculada Concepción' },
-    { at: 2649, name: 'Adviento y posadas' },
-    { at: 2984, name: 'Navidad' },
-    { at: 3434, name: 'Cierre' },
+    { at: 145, name: 'Palabras del Padre Edgardo' },
+    { at: 295, name: 'Enero y febrero' },
+    { at: 531, name: 'Cuaresma y Semana Santa' },
+    { at: 1019, name: 'De Pascua a Pentecostés' },
+    { at: 1441, name: 'De junio a septiembre' },
+    { at: 1986, name: 'Octubre' },
+    { at: 2213, name: '2 de noviembre' },
+    { at: 2293, name: 'Inmaculada Concepción' },
+    { at: 2656, name: 'Adviento y posadas' },
+    { at: 3033, name: 'Navidad' },
+    { at: 3281, name: 'Vigilia de la Zona 1' },
+    { at: 3464, name: 'Convivencias de la IAM' },
+    { at: 3477, name: 'Cierre' },
   ],
 } as const
 
