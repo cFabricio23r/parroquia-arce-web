@@ -6,6 +6,11 @@ import { clock, MEMORIAS, memoriasMoment } from '@/lib/memorias'
 import { currentMoment, memoriasFiles, memoriasLink } from '@/lib/memorias-server'
 import { signedObjectUrl } from '@/lib/signed-url'
 
+const partes = [
+  { at: 0, name: 'Inicio' },
+  { at: 2213, name: '2 de noviembre' },
+]
+
 const sv = (local: string) => new Date(`${local}-06:00`)
 
 afterEach(() => {
@@ -118,7 +123,7 @@ describe('la página', () => {
   })
 
   it('no baja el video hasta que lo tocan y salta a cada parte', () => {
-    render(<MemoriasPlayer src="/v.mp4" poster={null} sections={MEMORIAS.sections} />)
+    render(<MemoriasPlayer src="/v.mp4" poster={null} sections={partes} />)
     const video = screen.getByLabelText<HTMLVideoElement>(/video de las memorias/i)
     expect(video.preload).toBe('none')
     fireEvent.click(screen.getByRole('button', { name: /2 de noviembre/ }))
@@ -130,8 +135,14 @@ describe('la página', () => {
     ).toBe('true')
   })
 
+  it('sin tiempos confirmados muestra el video sin la lista', () => {
+    render(<MemoriasPlayer src="/v.mp4" poster={null} sections={[]} />)
+    expect(screen.getByLabelText(/video de las memorias/i)).toBeTruthy()
+    expect(screen.queryByText('Ir a una parte')).toBeNull()
+  })
+
   it('avisa si el video no carga', () => {
-    render(<MemoriasPlayer src={null} poster={null} sections={MEMORIAS.sections} />)
+    render(<MemoriasPlayer src={null} poster={null} sections={partes} />)
     expect(screen.getByRole('alert').textContent).toContain('No pudimos cargar el video')
   })
 

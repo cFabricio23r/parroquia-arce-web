@@ -6,8 +6,7 @@
  * cualquier direccion que no existe, y no hay rastro en la portada, el menu ni
  * el mapa del sitio.
  *
- * Los tiempos de `sections` son los de la version de 58:41 (30 de diciembre). Si
- * cambia el video, cambian.
+ * Los tiempos de `sections` son los del video subido. Si cambia el video, cambian.
  */
 export const MEMORIAS = {
   path: '/memorias',
@@ -27,24 +26,10 @@ export const MEMORIAS = {
   ],
   poster: 'memorias-parroquiales-2026.jpg',
   duration: 'casi una hora',
-  sections: [
-    { at: 0, name: 'Inicio' },
-    { at: 30, name: 'En memoria' },
-    { at: 145, name: 'Palabras del Padre Edgardo' },
-    { at: 295, name: 'Enero y febrero' },
-    { at: 531, name: 'Cuaresma y Semana Santa' },
-    { at: 1019, name: 'De Pascua a Pentecostés' },
-    { at: 1441, name: 'De junio a septiembre' },
-    { at: 1986, name: 'Octubre' },
-    { at: 2213, name: '2 de noviembre' },
-    { at: 2293, name: 'Inmaculada Concepción' },
-    { at: 2656, name: 'Adviento y posadas' },
-    { at: 3033, name: 'Navidad' },
-    { at: 3281, name: 'Vigilia de la Zona 1' },
-    { at: 3464, name: 'Convivencias de la IAM' },
-    { at: 3477, name: 'Cierre' },
-  ],
-} as const
+  // Vacia mientras no esten los tiempos de la version final: sin lista es mejor
+  // que con saltos a la parte equivocada.
+  sections: [] as MemoriasSection[],
+}
 
 export type MemoriasMoment = 'antes' | 'abierto' | 'despues'
 export type MemoriasSection = { at: number; name: string }
