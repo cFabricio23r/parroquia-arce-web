@@ -32,7 +32,7 @@ import { SponsorStrip } from '@/components/sponsors/SponsorStrip'
 import { getActiveSponsors } from '@/lib/sponsors'
 import { jsonLdString, parishJsonLd, websiteJsonLd } from '@/lib/seo'
 import { MemoriasPromo } from '@/components/site/memorias/MemoriasPromo'
-import { currentMoment, memoriasFiles, memoriasUploaded } from '@/lib/memorias-server'
+import { currentMoment, memoriasFiles } from '@/lib/memorias-server'
 
 export const metadata: Metadata = {
   // absolute: el titulo de la portada es lo que Google muestra como nombre del
@@ -192,9 +192,7 @@ export default async function HomePage() {
     deriveSchedule(contactGlobal)
   const massSlots = upcomingMasses(misas, massEventsRes.docs, now)
 
-  const memoriasLinks = currentMoment(now) === 'abierto' ? memoriasFiles(now) : null
-  const memorias =
-    memoriasLinks && (await memoriasUploaded(memoriasLinks.video)) ? memoriasLinks : null
+  const memorias = currentMoment(now) === 'abierto' ? await memoriasFiles(now) : null
 
   // Accesos rapidos. La tarjeta de misas solo entra si hay horarios cargados;
   // las columnas se derivan del conteo para no dejar un hueco cuando son 3.

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { MemoriasPlayer } from '@/components/site/memorias/MemoriasPlayer'
 import { MEMORIAS } from '@/lib/memorias'
-import { currentMoment, isPreview, memoriasFiles, memoriasUploaded } from '@/lib/memorias-server'
+import { currentMoment, isPreview, memoriasFiles } from '@/lib/memorias-server'
 import { pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site-url'
 
@@ -62,8 +62,8 @@ export default async function MemoriasPage({ searchParams }: Props) {
     )
   }
 
-  const files = memoriasFiles()
-  if (!isPreview() && !(files && (await memoriasUploaded(files.video)))) notFound()
+  const files = await memoriasFiles()
+  if (!files && !isPreview()) notFound()
 
   return (
     <section className="bg-navy pb-[clamp(40px,6vw,80px)] text-white">
@@ -99,7 +99,8 @@ export default async function MemoriasPage({ searchParams }: Props) {
             Compartir por WhatsApp
           </a>
           <p className="max-w-[48ch] text-[15.5px] text-[#d2e2f4]">
-            Completo gasta unos {MEMORIAS.sizeMb} MB. Si usás datos, mejor miralo con wifi.
+            {files?.sizeMb ? `Completo gasta unos ${files.sizeMb} MB. ` : 'Es un video largo. '}
+            Si usás datos, mejor miralo con wifi.
           </p>
         </div>
       </Container>
