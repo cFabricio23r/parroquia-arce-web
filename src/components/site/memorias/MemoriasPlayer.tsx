@@ -38,7 +38,13 @@ export function MemoriasPlayer({
   }
 
   return (
-    <div className="grid gap-x-10 gap-y-8 min-[961px]:grid-cols-[minmax(0,1.9fr)_minmax(280px,1fr)]">
+    <div
+      className={
+        sections.length
+          ? 'grid gap-x-10 gap-y-8 min-[961px]:grid-cols-[minmax(0,1.9fr)_minmax(280px,1fr)]'
+          : 'max-w-[960px]'
+      }
+    >
       <div>
         <video
           ref={ref}
@@ -66,26 +72,28 @@ export function MemoriasPlayer({
           </p>
         )}
       </div>
-      <div>
-        <h2 className="font-display text-[26px] font-medium leading-tight text-white">
-          Ir a una parte
-        </h2>
-        <ol className="mt-3 min-[961px]:max-h-[430px] min-[961px]:overflow-y-auto">
-          {sections.map((s, i) => (
-            <li key={s.at} className="border-t border-white/15 first:border-t-0">
-              <button
-                type="button"
-                onClick={() => goTo(s.at)}
-                aria-current={i === current ? 'true' : undefined}
-                className="flex min-h-12 w-full items-center gap-4 rounded-sm px-2 py-2 text-left text-[16px] text-white hover:bg-white/10 aria-[current]:bg-white/15 aria-[current]:font-bold"
-              >
-                <span className="w-12 flex-none tabular-nums text-sky-light">{clock(s.at)}</span>
-                {s.name}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
+      {sections.length > 0 && (
+        <div>
+          <h2 className="font-display text-[26px] font-medium leading-tight text-white">
+            Ir a una parte
+          </h2>
+          <ol className="mt-3 min-[961px]:max-h-[430px] min-[961px]:overflow-y-auto">
+            {sections.map((s, i) => (
+              <li key={s.at} className="border-t border-white/15 first:border-t-0">
+                <button
+                  type="button"
+                  onClick={() => goTo(s.at)}
+                  aria-current={i === current ? 'true' : undefined}
+                  className="flex min-h-12 w-full items-center gap-4 rounded-sm px-2 py-2 text-left text-[16px] text-white hover:bg-white/10 aria-[current]:bg-white/15 aria-[current]:font-bold"
+                >
+                  <span className="w-12 flex-none tabular-nums text-sky-light">{clock(s.at)}</span>
+                  {s.name}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </div>
   )
 }
