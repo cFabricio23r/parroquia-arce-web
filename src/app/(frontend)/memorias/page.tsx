@@ -9,7 +9,7 @@ import { currentMoment, isPreview, memoriasFiles } from '@/lib/memorias-server'
 import { pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site-url'
 
-// Se decide en cada visita: abre a las 9:00 p. m. en punto, sin esperar cache.
+// Se decide en cada visita: abre a las 11:00 p. m. en punto, sin esperar cache.
 export const dynamic = 'force-dynamic'
 
 type Props = { searchParams: Promise<{ momento?: string | string[] }> }

@@ -356,7 +356,7 @@ export default async function HomePage() {
         )}
       </HeroSlider>
 
-      {/* Memorias Parroquiales 2026: solo del 31 de diciembre, 9 p. m., al 6 de enero. */}
+      {/* Memorias Parroquiales 2026: solo del 31 de diciembre, 11 p. m., al 6 de enero. */}
       {memorias && <MemoriasPromo poster={memorias.poster} />}
 
       {/* Accesos rápidos con imagen */}

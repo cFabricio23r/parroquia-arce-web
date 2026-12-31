@@ -11,8 +11,8 @@
  */
 export const MEMORIAS = {
   path: '/memorias',
-  // Jueves 31 de diciembre de 2026, 9:00 p. m. en El Salvador.
-  opensAt: new Date('2026-12-31T21:00:00-06:00'),
+  // Jueves 31 de diciembre de 2026, 11:00 p. m. en El Salvador.
+  opensAt: new Date('2026-12-31T23:00:00-06:00'),
   // Hasta que termina el miercoles 6 de enero de 2027.
   closesAt: new Date('2027-01-07T00:00:00-06:00'),
   lastDay: 'miércoles 6 de enero',

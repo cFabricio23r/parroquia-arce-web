@@ -19,9 +19,9 @@ afterEach(() => {
 })
 
 describe('cuándo se ven las memorias', () => {
-  it('abre el 31 a las 9:00 p. m. en punto y cierra al terminar el 6 de enero', () => {
-    expect(memoriasMoment(sv('2026-12-31T20:59:59'))).toBe('antes')
-    expect(memoriasMoment(sv('2026-12-31T21:00:00'))).toBe('abierto')
+  it('abre el 31 a las 11:00 p. m. en punto y cierra al terminar el 6 de enero', () => {
+    expect(memoriasMoment(sv('2026-12-31T22:59:59'))).toBe('antes')
+    expect(memoriasMoment(sv('2026-12-31T23:00:00'))).toBe('abierto')
     expect(memoriasMoment(sv('2027-01-06T23:59:59'))).toBe('abierto')
     expect(memoriasMoment(sv('2027-01-07T00:00:00'))).toBe('despues')
   })
@@ -62,7 +62,7 @@ describe('enlace firmado', () => {
     vi.stubEnv('S3_SECRET_ACCESS_KEY', 'secreto')
     const url = new URL(memoriasLink('memorias-parroquiales-2026.mp4')!)
     expect(url.pathname).toBe('/storage/v1/s3/memorias/memorias-parroquiales-2026.mp4')
-    expect(url.searchParams.get('X-Amz-Date')).toBe('20270101T030000Z')
+    expect(url.searchParams.get('X-Amz-Date')).toBe('20270101T050000Z')
     const end = MEMORIAS.opensAt.getTime() + Number(url.searchParams.get('X-Amz-Expires')) * 1000
     expect(end).toBe(MEMORIAS.closesAt.getTime())
     expect(url.href).not.toContain('secreto')
