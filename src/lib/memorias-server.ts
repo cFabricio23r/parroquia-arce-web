@@ -63,8 +63,7 @@ async function check(url: string): Promise<Check> {
  * otro responde, se sigue adelante con el dudoso.
  */
 export async function memoriasFiles(now = new Date()): Promise<MemoriasFiles | null> {
-  const poster = memoriasLink(MEMORIAS.poster, now)
-  if (!poster) return null
+  if (!memoriasLink(MEMORIAS.videos[0], now)) return null
   const found = await Promise.all(
     MEMORIAS.videos.map(async (file) => {
       const video = memoriasLink(file, now)!
@@ -72,5 +71,5 @@ export async function memoriasFiles(now = new Date()): Promise<MemoriasFiles | n
     }),
   )
   const pick = found.find((f) => f.state === 'esta') ?? found.find((f) => f.state === 'duda')
-  return pick ? { video: pick.video, poster, sizeMb: pick.sizeMb } : null
+  return pick ? { video: pick.video, poster: MEMORIAS.poster, sizeMb: pick.sizeMb } : null
 }
