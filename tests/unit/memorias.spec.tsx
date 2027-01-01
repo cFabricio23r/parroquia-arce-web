@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { existsSync } from 'node:fs'
 import { MemoriasPlayer } from '@/components/site/memorias/MemoriasPlayer'
 import { MemoriasPromo } from '@/components/site/memorias/MemoriasPromo'
 import { clock, MEMORIAS, memoriasMoment } from '@/lib/memorias'
@@ -112,6 +113,12 @@ describe('qué video se usa', () => {
     expect(await memoriasFiles()).not.toBeNull()
     storage((f) => (f.endsWith('-celular.mp4') ? has(463_000_000) : new Response(null, { status: 503 })))
     expect(name((await memoriasFiles())?.video)).toBe('memorias-parroquiales-2026-celular.mp4')
+  })
+})
+
+describe('la imagen de portada', () => {
+  it('existe en la web', () => {
+    expect(existsSync(`public${MEMORIAS.poster}`)).toBe(true)
   })
 })
 

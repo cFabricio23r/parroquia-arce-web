@@ -25,7 +25,8 @@ export const MEMORIAS = {
     'memorias-parroquiales-2026-celular.mp4',
     'memorias-parroquiales-2026.mp4',
   ],
-  poster: 'memorias-parroquiales-2026.jpg',
+  // Va con la web y no en el bucket: es solo el titulo, sin nadie reconocible.
+  poster: '/img/memorias-parroquiales-2026.jpg',
   duration: 'casi una hora',
   // Version de 54:47, del 31 de diciembre.
   sections: [
